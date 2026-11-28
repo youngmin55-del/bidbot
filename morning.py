@@ -7,6 +7,7 @@ from bidbot import DOCS, KST, parse_dt
 
 data = json.loads((DOCS / "data.json").read_text(encoding="utf-8"))
 meta, results = data["meta"], data["items"]
+meta["_outcomes"] = data.get("outcomes", [])
 now = datetime.now(KST)
 page = os.environ.get("PAGE_URL", "")
 if not str(meta.get("updated", "")).startswith(now.strftime("%Y-%m-%d")) and not meta.get("error"):
