@@ -2,7 +2,7 @@ name: 매일 아침 입찰공고 수집
 
 on:
   schedule:
-    - cron: "47 21 * * *"   # 매일 아침 06:47 (한국시간)
+    - cron: "17 21 * * *"   # 매일 아침 06:17 (한국시간) 수집 — 알림은 8시 '아침 8시 알림'이 보냄
   push:                     # 코드·설정이 바뀌면 바로 한 번 실행
     branches: [main]
     paths: ["bidbot.py", "config.json", "template.html"]
