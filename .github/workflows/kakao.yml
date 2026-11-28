@@ -1,0 +1,47 @@
+name: 카카오톡 연결
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kakao
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    if: github.event.issue.title == 'kakao-connect' && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography
+      - name: 카카오톡 연결
+        env:
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_CODE: ${{ github.event.issue.body }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python kakao.py
+      - name: 연결 정보 저장
+        run: |
+          git config user.name "bidbot"
+          git config user.email "bidbot@users.noreply.github.com"
+          git add .kakao_token
+          git commit -m "카카오톡 연결"
+          git pull --rebase -X theirs origin main || true
+          git push
+      - name: 요청 정리
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue edit ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "처리 완료 (코드 삭제됨)"
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
