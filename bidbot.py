@@ -266,7 +266,7 @@ def windows(now, days, step_days=None):
     return out
 
 
-def fetch_range(api, op, params, b, e, rows=100, max_pages=60, depth=0):
+def fetch_range(api, op, params, b, e, rows=100, max_pages=300, depth=0):
     """기간 조회. '입력범위값 초과'면 기간을 반으로 나눠 다시 조회"""
     try:
         return api.get_all(op, {**params, "inqryBgnDt": b, "inqryEndDt": e}, rows=rows, max_pages=max_pages)
@@ -432,7 +432,12 @@ def collect(api, now, stats):
         if inline:
             rnames = [s.strip() for s in inline.replace("/", ",").split(",") if s.strip()]
         else:
-            rows = rgn.get(no, []) if rgn is not None else (per_notice(api, OP_RGN, it) if detail_ok else [])
+            rows = rgn.get(no, []) if rgn is not None else []
+            if not rows and detail_ok:
+                try:
+                    rows = per_notice(api, OP_RGN, it)
+                except Exception:
+                    rows = []
             rnames = [r.get("prtcptPsblRgnNm", "") for r in rows if r.get("prtcptPsblRgnNm")]
         if rnames and not any(CFG["region"] in n for n in rnames):
             continue
@@ -453,7 +458,7 @@ def collect(api, now, stats):
         bsis, rng = None, list(CFG["default_price_range"])
         if rows:
             r = rows[-1]
-            bsis = num(r.get("bsisAmt"))
+            bsis = num(first(r, "bssamt", "bsisAmt"))
             lo, hi = num(r.get("rsrvtnPrceRngBgnRate")), num(r.get("rsrvtnPrceRngEndRate"))
             rng = [lo if lo is not None else rng[0], hi if hi is not None else rng[1]]
 
