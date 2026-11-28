@@ -1,0 +1,44 @@
+name: 화면·아이콘만 다시 만들기
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - name: 아이콘 만들기
+        run: python icons.py
+      - name: 화면 만들기
+        run: python render.py
+      - name: 저장
+        run: |
+          git config user.name "bidbot"
+          git config user.email "bidbot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "화면·아이콘 갱신 [skip ci]"
+          git pull --rebase -X theirs origin main || true
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
