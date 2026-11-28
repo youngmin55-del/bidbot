@@ -304,9 +304,7 @@
   "rate_stats": {
     "enabled": true,
     "base_urls": [
-      "https://apis.data.go.kr/1230000/as/ScsbidInfoService02",
-      "https://apis.data.go.kr/1230000/as/ScsbidInfoService",
-      "https://apis.data.go.kr/1230000/ScsbidInfoService"
+      "https://apis.data.go.kr/1230000/as/ScsbidInfoService"
     ],
     "initial_days": 56,
     "keep_days": 180,

@@ -53,8 +53,8 @@ def first(d, *keys):
 
 # ───────────────────────── API ─────────────────────────
 class Api:
-    def __init__(self, key, bases, label):
-        self.key, self.bases, self.label = key, bases, label
+    def __init__(self, key, bases, label, suffixes=("02", "")):
+        self.key, self.bases, self.label, self.suffixes = key, bases, label, suffixes
         self.base = None        # 성공한 (주소, 기능명 접미사)
         self.calls = 0
 
@@ -101,7 +101,7 @@ class Api:
 
     def get(self, op, params):
         """주소 후보 × 기능명(…02 / 예전 이름) 조합을 차례로 시도하고, 성공한 조합을 기억"""
-        combos = [self.base] if self.base else [(b, s) for s in ("02", "") for b in self.bases]
+        combos = [self.base] if self.base else [(b, s) for s in self.suffixes for b in self.bases]
         errors = []
         for b, suf in combos:
             try:
@@ -317,7 +317,7 @@ def update_stats(key, now, stats):
     cfg = CFG.get("rate_stats", {})
     if not cfg.get("enabled", True) or not key:
         return stats, None
-    api = Api(key, cfg["base_urls"], "낙찰정보")
+    api = Api(key, cfg["base_urls"], "낙찰정보", suffixes=("", "02"))
     budget = int(cfg.get("max_calls_per_run", 500))
     recs = stats.setdefault("records", {})
     days = 3 if len(recs) >= 200 else int(cfg.get("initial_days", 56))
