@@ -150,3 +150,20 @@ def notify(results, meta, page_url, parse_dt, now):
         print("카카오톡 알림 전송 완료")
     except Exception as e:
         print(f"::warning::카카오톡 알림 실패 - {e}")
+
+
+def early_connect():
+    """처음 연결할 때만: 인증 코드(10분 유효)를 수집 전에 바로 토큰으로 바꿔 저장하고 시험 메시지 발송"""
+    code = os.environ.get("KAKAO_CODE", "").strip()
+    page = os.environ.get("PAGE_URL", "")
+    if not code:
+        return
+    token = connect(code, page.rstrip("/") + "/kakao.html")
+    send(token, {"object_type": "text", "link": {"web_url": page, "mobile_web_url": page},
+                 "button_title": "앱 열기",
+                 "text": "[입찰알리미] 카카오톡 연결 완료!\n10분쯤 뒤 오늘 공고 요약이 이어서 옵니다.\n내일부터는 매일 아침 7시 전후로 보내드립니다."})
+    print("카카오톡 연결 완료, 시험 메시지 발송")
+
+
+if __name__ == "__main__":
+    early_connect()
