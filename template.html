@@ -63,6 +63,7 @@
     <input type="number" id="rate" step="0.1" min="97" max="103">%
   </div>
 </header>
+<div id="err" style="display:none;margin:12px auto 0;max-width:720px;padding:10px 14px;border-radius:10px;background:#fff1ec;color:#a03a12;font-size:13px;line-height:1.5"></div>
 <main id="list"></main>
 <footer>
   투찰금액 = 기초금액 × 사정률 × 낙찰하한율 (원 미만 절상). 사정률은 개찰 때 정해지는 예정가격이 기초금액의 몇 %일지에 대한 가정입니다.
@@ -124,6 +125,8 @@ function card(it){
 
 function render(){
   const m = DATA.meta;
+  const er = document.getElementById("err");
+  if (m.error) { er.style.display = "block"; er.textContent = "오늘 수집 실패 — 아래는 직전 목록입니다. " + m.error; }
   document.getElementById("meta").textContent =
     `${m.updated} 기준 · 진행중 ${m.count}건 · 신규 ${m.new}건 (검토 ${m.scanned}건)`;
   document.getElementById("tabs").innerHTML = CATS.map(c => {

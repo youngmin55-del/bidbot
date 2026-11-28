@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -51,9 +52,14 @@ class Api:
                     raw = r.read().decode("utf-8", "replace")
                 self.calls += 1
                 break
+            except urllib.error.HTTPError as e:  # 서버가 보낸 거절 사유를 그대로 남김
+                body = e.read().decode("utf-8", "replace").strip().replace("\n", " ")
+                if e.code in (401, 403) or attempt == 2:
+                    raise RuntimeError(f"HTTP {e.code} {e.reason} | {base} | {body[:300] or '(본문 없음)'}")
+                time.sleep(2 + attempt * 3)
             except Exception as e:  # 일시 장애는 재시도
                 if attempt == 2:
-                    raise
+                    raise RuntimeError(f"{type(e).__name__}: {e} | {base}")
                 time.sleep(2 + attempt * 3)
         if raw.lstrip().startswith("<"):
             raise RuntimeError(f"API 오류 응답(XML): {raw[:300]}")
@@ -72,15 +78,15 @@ class Api:
 
     def get(self, op, params):
         bases = [self.base] if self.base else CFG["base_urls"]
-        last = None
+        errors = []
         for b in bases:
             try:
                 res = self._get(b, op, params)
                 self.base = b
                 return res
             except Exception as e:
-                last = e
-        raise last
+                errors.append(str(e))
+        raise RuntimeError(" // ".join(errors))
 
     def get_all(self, op, params, rows=999, max_pages=30):
         out, page = [], 1
@@ -409,12 +415,14 @@ def won(v):
     return f"{int(round(v)):,}원" if v else "-"
 
 
-def telegram(results, page_url):
+def telegram(results, page_url, error=None):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
         return
     new = [r for r in results if r["new"]]
     lines = [f"📋 오늘의 부산 건축 용역 공고: 신규 {len(new)}건 / 진행중 {len(results)}건"]
+    if error:
+        lines = [f"⚠️ 오늘 공고 수집 실패: {error[:300]}"]
     for r in new[:15]:
         p = ""
         if r["prices"]:
@@ -428,6 +436,29 @@ def telegram(results, page_url):
         urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=20)
     except Exception as e:
         print("텔레그램 전송 실패:", e)
+
+
+def explain(msg):
+    """API 오류를 사람이 읽을 수 있는 안내로"""
+    hints = []
+    if "SERVICE_KEY_IS_NOT_REGISTERED" in msg or "등록되지 않은" in msg or "NOT_REGISTERED" in msg:
+        hints.append("인증키가 아직 활성화되지 않았거나 이 API(입찰공고정보서비스)에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요.")
+    elif "SERVICE_ACCESS_DENIED" in msg or "PERMISSION_DENIED" in msg:
+        hints.append("이 API에 대한 활용신청 승인 상태를 공공데이터포털 마이페이지에서 확인하세요.")
+    elif "403" in msg and "(본문 없음)" in msg:
+        hints.append("조달청 서버가 해외(GitHub) 접속을 막았을 가능성이 큽니다. 윈도우 PC에서 실행하는 방식으로 바꿔야 할 수 있습니다.")
+    elif "401" in msg or "403" in msg:
+        hints.append("인증키 값을 확인하세요. Secrets에는 '일반 인증키(Decoding)'를 넣어야 합니다.")
+    return (" ".join(hints) + " [원문] " + msg)[:900]
+
+
+def previous_items(now):
+    """수집 실패 시 직전 목록을 유지(마감 지난 공고 제외)"""
+    try:
+        old = json.loads((DOCS / "data.json").read_text(encoding="utf-8")).get("items", [])
+    except Exception:
+        return []
+    return [r for r in old if not parse_dt(r.get("close")) or parse_dt(r.get("close")) >= now]
 
 
 def main():
@@ -444,14 +475,20 @@ def main():
             sys.exit("G2B_API_KEY 환경변수(공공데이터포털 인증키)가 필요합니다.")
         api = Api(key)
 
-    results, scanned = collect(api, now)
-    if not mock:
-        results += collect_extra(api.key, now, {r["no"] for r in results})
-        results.sort(key=lambda x: x["close"] or "9")
+    error = None
+    try:
+        results, scanned = collect(api, now)
+        if not mock:
+            results += collect_extra(api.key, now, {r["no"] for r in results})
+            results.sort(key=lambda x: x["close"] or "9")
+    except Exception as e:
+        error = explain(str(e))
+        print("::error::수집 실패 - " + error)
+        results, scanned = previous_items(now), 0
     seen = merge_history(results, today)
     meta = {"updated": now.strftime("%Y-%m-%d %H:%M"), "scanned": scanned,
             "count": len(results), "new": sum(r["new"] for r in results),
-            "region": CFG["region"], "calls": api.calls,
+            "region": CFG["region"], "calls": api.calls, "error": error,
             "groups": {g: sum(1 for r in results if r["group"] == g)
                        for g in [x["name"] for x in CFG["agency_groups"]] + ["기타"]}}
     DOCS.mkdir(exist_ok=True)
@@ -462,7 +499,7 @@ def main():
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print(f"전체 {scanned}건 중 대상 {len(results)}건 (신규 {meta['new']}건), API 호출 {api.calls}회")
     if not mock:
-        telegram(results, os.environ.get("PAGE_URL", ""))
+        telegram(results, os.environ.get("PAGE_URL", ""), error)
 
 
 if __name__ == "__main__":
