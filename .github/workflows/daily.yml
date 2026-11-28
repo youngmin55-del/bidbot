@@ -5,7 +5,7 @@ on:
     - cron: "47 21 * * *"   # 매일 아침 06:47 (한국시간)
   push:                     # 코드·설정이 바뀌면 바로 한 번 실행
     branches: [main]
-    paths: ["bidbot.py", "kakao.py", "config.json", "template.html"]
+    paths: ["bidbot.py", "config.json", "template.html"]
   workflow_dispatch:        # Actions 화면의 'Run workflow' 버튼으로 바로 실행
     inputs:
       kakao_code:
@@ -35,6 +35,15 @@ jobs:
           python-version: "3.12"
       - name: 준비
         run: pip install --quiet cryptography
+      - name: 카카오톡 연결 (처음 한 번만)
+        if: ${{ inputs.kakao_code != '' }}
+        env:
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_CODE: ${{ inputs.kakao_code }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python kakao.py
       - name: 공고 수집
         env:
           G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
@@ -42,7 +51,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          KAKAO_CODE: ${{ inputs.kakao_code }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python bidbot.py
       - name: 결과 저장 (신규 표시용 기록·통계·카카오 토큰)
