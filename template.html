@@ -105,7 +105,7 @@ function card(it){
   let bid = "";
   if (it.prices && it.bsis && it.lower){
     const rec = it.prices.recommend;
-    const r = myRate || (rec ? rec.rate : it.prices.targets[Math.floor(it.prices.targets.length/2)].rate);
+    const r = myRate || (rec ? rec.rate : 99.84);   // 통계 전 기본 사정률
     const label = myRate ? "내 사정률" : "추천 사정률";
     const rows = it.prices.targets.map(t => `<tr><td>사정률 ${t.rate}%</td><td>${won(t.price)}</td></tr>`).join("");
     const why = myRate ? "직접 입력한 사정률로 계산"
