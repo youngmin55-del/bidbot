@@ -1,0 +1,38 @@
+name: 아침 8시 알림
+
+on:
+  schedule:
+    - cron: "55 22 * * *"   # 매일 아침 07:55 (한국시간) → 8시 전후 도착
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kakao
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography
+      - name: 알림 보내기
+        env:
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python morning.py
+      - name: 토큰 저장
+        run: |
+          git config user.name "bidbot"
+          git config user.email "bidbot@users.noreply.github.com"
+          git add .kakao_token
+          git diff --cached --quiet || git commit -m "카카오 토큰 갱신 [skip ci]"
+          git pull --rebase -X theirs origin main || true
+          git push
