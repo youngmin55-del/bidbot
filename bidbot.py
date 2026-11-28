@@ -844,6 +844,11 @@ def main():
             kakao.notify(results, meta, page, parse_dt, now)
         except ImportError as e:
             print("카카오 모듈 없음:", e)
+        try:
+            import ntfy
+            ntfy.notify(results, meta, page, parse_dt, now)
+        except ImportError as e:
+            print("ntfy 모듈 없음:", e)
 
 
 if __name__ == "__main__":
