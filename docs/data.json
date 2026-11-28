@@ -1,12 +1,14 @@
 {
  "meta": {
-  "updated": "2026-11-28 09:39",
-  "scanned": 3128,
+  "updated": "2026-11-28 18:05",
+  "scanned": 0,
   "count": 75,
   "new": 75,
   "region": "부산",
-  "calls": 509,
-  "error": null,
+  "calls": 1,
+  "error": "인증키가 아직 활성화되지 않았거나 이 API에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요. [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // 조달청 오류 07: 입력범위값 초과 에러 | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // HTTP 403 Forbidden | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\",       \"returnAuthMsg\": \"등록되지 않은 서비스키\",       \"returnReasonCode\": \"30\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc | {   \"OpenA",
+  "stats_n": 0,
+  "stats_error": " [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ScsbidInfoService/getOpengResu",
   "groups": {
    "철도": 0,
    "경찰": 0,
