@@ -386,6 +386,8 @@ def update_stats(key, now, stats):
                         if v is None or "win" in v or not wr or not 50 < wr < 120:
                             continue
                         v["win"] = round(wr, 4)
+                        v["amt"] = num(first(r, "sucsfbidAmt", "scsbidAmt")) or None
+                        v["winner"] = str(first(r, "bidwinnrNm", "sucsfbidCorpNm", "bidwinrNm", "scsbidCorpNm"))[:30]
                         lw = num(first(r, "sucsfbidLwltRate"))
                         v["lw"] = lw if lw and 50 < lw < 100 else None
                         won_n += 1
@@ -756,6 +758,45 @@ def won(v):
     return f"{int(round(v)):,}원" if v else "-"
 
 
+def track_outcomes(results, stats, now):
+    """앱에 띄웠던 공고를 기억해 두었다가, 개찰 뒤 실제 낙찰금액과 추천 투찰금액을 비교"""
+    path = DOCS / "tracked.json"
+    try:
+        tracked = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        tracked = {}
+    for r in results:
+        rec = (r.get("prices") or {}).get("recommend")
+        if r.get("bsis") and r.get("lower") and rec and not r.get("bsis_est"):
+            tracked[r["no"]] = {"name": r["name"], "org": r.get("demand") or r.get("org") or "",
+                                "bsis": r["bsis"], "lower": r["lower"], "rec_price": rec["price"],
+                                "rec_rate": rec["rate"], "open": r.get("open") or "", "url": r.get("url", "")}
+    recs = stats.get("records", {})
+    cut = (now - timedelta(days=30)).strftime("%Y-%m-%d")
+    tracked = {k: v for k, v in tracked.items() if (v.get("open") or "9") >= cut}
+    path.write_text(json.dumps(tracked, ensure_ascii=False, indent=1), encoding="utf-8")
+    out = []
+    for no, t in tracked.items():
+        rr = recs.get(no)
+        if not rr or not rr.get("win"):
+            continue
+        a, w = rr["rate"], rr["win"]
+        plan = t["bsis"] * a / 100                     # 예정가격
+        floor = plan * t["lower"] / 100                # 하한 금액
+        amt = rr.get("amt") or plan * w / 100          # 낙찰금액
+        if t["rec_price"] < floor:
+            verdict = "하한 미달"
+        elif t["rec_price"] < amt:
+            verdict = "추천가였으면 낙찰"
+        else:
+            verdict = "낙찰가보다 높음"
+        out.append({**t, "no": no, "rate": round(a, 3), "win_rate": w, "amt": round(amt),
+                    "winner": rr.get("winner", ""), "verdict": verdict, "date": rr.get("date", "")})
+    out.sort(key=lambda x: x.get("open") or x.get("date") or "", reverse=True)
+    week = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+    return [o for o in out if (o.get("open") or o.get("date") or "9") >= week][:20]
+
+
 def telegram(results, page_url, error=None):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
@@ -841,6 +882,7 @@ def main():
         print("::error::수집 실패 - " + error)
         results, scanned = previous_items(now), 0
     seen = merge_history(results, today)
+    outcomes = track_outcomes(results, stats, now) if not mock else []
     meta = {"updated": now.strftime("%Y-%m-%d %H:%M"), "scanned": scanned,
             "count": len(results), "new": sum(r["new"] for r in results),
             "region": CFG["region"], "calls": api.calls, "error": error,
@@ -849,13 +891,14 @@ def main():
             "groups": {g: sum(1 for r in results if r["group"] == g)
                        for g in [x["name"] for x in CFG["agency_groups"]] + ["기타"]}}
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "data.json").write_text(json.dumps({"meta": meta, "items": results, "seen": seen},
+    (DOCS / "data.json").write_text(json.dumps({"meta": meta, "items": results, "seen": seen, "outcomes": outcomes},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
     if not mock:
         (DOCS / "stats.json").write_text(json.dumps(stats, ensure_ascii=False), encoding="utf-8")
         (DOCS / "api_sample.json").write_text(json.dumps(SAMPLES, ensure_ascii=False, indent=1), encoding="utf-8")
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
-    html = tpl.replace("/*__DATA__*/null", json.dumps({"meta": meta, "items": results}, ensure_ascii=False))
+    html = tpl.replace("/*__DATA__*/null", json.dumps({"meta": meta, "items": results, "outcomes": outcomes},
+                                                      ensure_ascii=False))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print(f"전체 {scanned}건 중 대상 {len(results)}건 (신규 {meta['new']}건), "
           f"API 호출 {api.calls}회, 사정률 통계 {meta['stats_n']}건")
