@@ -16,11 +16,10 @@
   <button onclick="go()">카카오 로그인으로 연결하기</button>
 </div>
 <div id="done" class="step" style="display:none">
-  <p>② 아래 <b>인증 코드</b>를 복사하세요. 10분 안에 사용해야 합니다.</p>
-  <div class="code" id="code"></div>
-  <button class="ok" onclick="navigator.clipboard.writeText(document.getElementById('code').textContent).then(()=>this.textContent='복사됨 ✓')">코드 복사</button>
-  <p style="margin-top:16px">③ GitHub <b>Actions → 매일 아침 입찰공고 수집 → Run workflow</b>에서 <b>kakao_code</b> 칸에 붙여 넣고 실행하면, 카카오톡으로 ‘연결 완료’ 메시지가 옵니다.</p>
-  <a class="btn ok" id="gh" href="#">GitHub Actions 열기</a>
+  <p>② 카카오 동의가 끝났습니다. 아래 버튼을 누르면 GitHub 화면이 열립니다.</p>
+  <a class="btn ok" id="gh" href="#">GitHub로 연결 정보 보내기</a>
+  <p style="margin-top:14px">③ 열린 GitHub 화면에서 초록색 <b>Create</b>(또는 Submit new issue) 버튼만 누르세요. 복사·붙여넣기는 필요 없습니다. 1~2분 안에 카카오톡으로 ‘연결 완료’ 메시지가 옵니다.</p>
+  <p style="font-size:13px">코드는 10분 동안만 유효하니 바로 눌러 주세요.</p>
 </div>
 <script>
 const here = location.origin + location.pathname;
@@ -34,9 +33,8 @@ const q = new URLSearchParams(location.search);
 if (q.get("code")) {
   document.getElementById("start").style.display = "none";
   document.getElementById("done").style.display = "block";
-  document.getElementById("code").textContent = q.get("code");
   const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
-  document.getElementById("gh").href = `https://github.com/${owner}/${repo}/actions/workflows/daily.yml`;
+  document.getElementById("gh").href = `https://github.com/${owner}/${repo}/issues/new?title=kakao-connect&body=${encodeURIComponent(q.get("code"))}`;
 } else if (q.get("error")) {
   document.getElementById("start").insertAdjacentHTML("afterbegin", `<p style="color:#c33">카카오 오류: ${q.get("error_description")||q.get("error")}</p>`);
 }
