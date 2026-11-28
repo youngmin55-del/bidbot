@@ -570,6 +570,8 @@ def collect(api, now, stats):
             "org": org, "demand": demand,
             "posted": it.get("bidNtceDt", ""), "close": it.get("bidClseDt", ""),
             "open": it.get("opengDt", ""),
+            "dates": {k: it[k] for k in ("pqApplDocRcptDt", "bidQlfctRgstDt", "tpEvalApplClseDt", "arsltReqstdocRcptDt",
+                                          "bidClseDt", "dcmtgOprtnDt", "opengDt") if it.get(k)},
             "reg_close": first(it, "bidQlfctRgstDt", "bidPrtcptRgstClseDt", "prtcptRgstClseDt"),
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
             "range": rng, "lower": lower, "lower_src": lower_src,
