@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated": "2026-11-28 19:51",
-  "scanned": 5522,
+  "updated": "2026-11-28 20:10",
+  "scanned": 0,
   "count": 47,
   "new": 47,
   "region": "부산",
-  "calls": 308,
-  "error": null,
-  "stats_n": 0,
-  "stats_error": "인증키가 아직 활성화되지 않았거나 이 API에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요. [원문] HTTP 403 Forbidden | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\",       \"returnAuthMsg\": \"등록되지 않은 서비스키\",       \"returnReasonCode\": \"30\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengRes",
+  "calls": 229,
+  "error": " [원문] HTTP 429 Too Many Requests | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoLicenseLimit02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR\",       \"returnAuthMsg\": \"일일 서비스 요청제한 횟수 초과 에러\",       \"returnReasonCode\": \"22\"",
+  "stats_n": 3176,
+  "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 0,
