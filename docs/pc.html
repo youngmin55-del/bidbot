@@ -142,6 +142,7 @@ function outcomes(o) {
       <td class="${x.verdict === "추천가였으면 낙찰" ? "v-ok" : x.verdict === "하한 미달" ? "v-bad" : ""}">${esc(x.verdict)}</td></tr>`).join("") + `</tbody></table></details>`;
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+  d.items = d.items.filter(i => i.method !== "설계공모");   // 설계공모는 compe.html에서만
   D = d; const m = d.meta;
   document.getElementById("meta").innerHTML = `${esc(m.updated)} 기준 · 진행중 ${m.count}건 · 신규 ${m.new}건${m.stats_n ? ` · 낙찰 통계 ${m.stats_n}건` : ""}<br><a href="./" style="color:inherit">모바일 화면</a>`;
   if (m.error) { const e = document.getElementById("err"); e.style.display = "block";
