@@ -37,6 +37,7 @@ OP_BSIS = "getBidPblancListInfoServcBsisAmount"
 OP_RGN = "getBidPblancListInfoPrtcptPsblRgn"
 OP_LCNS = "getBidPblancListInfoLicenseLimit"
 OP_PREPAR = "getOpengResultListInfoServcPreparPcDetail"   # 낙찰정보: 용역 복수예비가격 상세
+OP_WIN = "getScsbidListSttusServc"                          # 낙찰정보: 용역 낙찰자(낙찰률)
 
 SAMPLES = {}   # API 응답 견본(필드명 확인용) → docs/api_sample.json
 FMT = "%Y%m%d%H%M"
@@ -356,6 +357,38 @@ def update_stats(key, now, stats):
     except Exception as ex:
         err = str(ex)[:400]
         print(f"[낙찰정보] 수집 실패: {err}")
+    # 낙찰자 투찰률(예정가격 대비 %) → "그 사정률로 썼으면 낙찰됐을까" 분석용
+    won_n = 0
+    if not err and any("win" not in v for v in recs.values()):
+        wbudget = api.calls + int(cfg.get("max_win_calls_per_run", 300))
+        try:
+            for b, e in windows(now, days, cfg.get("window_days", 1)):
+                page = 1
+                while api.calls < wbudget:
+                    try:
+                        items, total = api.get(OP_WIN, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e,
+                                                        "pageNo": page, "numOfRows": 100})
+                    except RuntimeError as ex:
+                        if "입력범위" in str(ex):
+                            break
+                        raise
+                    for r in items:
+                        v = recs.get(r.get("bidNtceNo"))
+                        wr = num(first(r, "sucsfbidRate", "scsbidRate"))
+                        if v is None or "win" in v or not wr or not 50 < wr < 120:
+                            continue
+                        v["win"] = round(wr, 4)
+                        lw = num(first(r, "sucsfbidLwltRate"))
+                        v["lw"] = lw if lw and 50 < lw < 100 else None
+                        won_n += 1
+                    if page * 100 >= total or not items:
+                        break
+                    page += 1
+                if api.calls >= wbudget:
+                    break
+        except Exception as ex:
+            print(f"[낙찰정보] 낙찰자 조회 실패: {str(ex)[:300]}")
+    print(f"[낙찰정보] 낙찰률 {won_n}건 연결")
     cut = (now - timedelta(days=int(cfg.get("keep_days", 180)))).strftime("%Y-%m-%d")
     stats["records"] = {k: v for k, v in recs.items() if v.get("date", "9") >= cut}
     stats["last"] = now.strftime("%Y-%m-%d %H:%M")
@@ -363,26 +396,56 @@ def update_stats(key, now, stats):
     return stats, err
 
 
-def recommend_rate(stats, demand, org):
-    """같은 수요기관 → 같은 기관그룹(부산) → 같은 기관그룹 → 전체 순으로 중앙값"""
-    recs = list(stats.get("records", {}).values())
-    if not recs:
+def best_rate(rows, lower):
+    """과거 낙찰 건마다 '내가 사정률 x로 썼다면 낙찰됐나'를 따져 가장 많이 이기는 x
+    유효: x ≥ 실제 사정률 a (하한 이상) / 1등: 내 금액 < 낙찰자 금액 ⇔ x < a × 낙찰률 ÷ 하한율"""
+    iv = []
+    for r in rows:
+        lw = r.get("lw") or lower
+        a, hi = r["rate"], r["rate"] * r["win"] / lw
+        if hi >= a and hi - a < 6:
+            iv.append((a, hi))
+    if len(iv) < 5:
         return None
+    scores = [(i / 100, sum(1 for a, hi in iv if a <= i / 100 < hi)) for i in range(9700, 10301)]
+    best = max(k for _, k in scores)
+    i0 = next(i for i, (_, k) in enumerate(scores) if k == best)
+    i1 = i0
+    while i1 + 1 < len(scores) and scores[i1 + 1][1] == best:
+        i1 += 1
+    bx = scores[(i0 + i1) // 2][0]   # 가장 많이 이기는 구간의 가운데
+    return bx, best, len(iv)
+
+
+def recommend_rate(stats, demand, org, lower=None):
+    """과거 낙찰 결과로 '가장 많이 낙찰됐을 사정률'을 고름. 같은 수요기관 → 부산 같은 그룹 → 같은 그룹 → 전체"""
+    recs = list(stats.get("records", {}).values())
+    fb = float(CFG.get("default_rate", 99.84))
+    fallback = {"rate": fb, "n": 0, "basis": "기본값", "q1": fb, "q3": fb}
+    if not recs:
+        return fallback
     region = CFG["region"]
     grp = agency_group(demand, org)
     tiers = [
-        (f"{demand or org} 최근", lambda r: r["org"] and r["org"] == (demand or org), 5),
-        (f"{region} {grp} 최근", lambda r: region in (r["org"] or "") and agency_group(r["org"]) == grp, 10),
-        (f"{grp} 전체 최근", lambda r: agency_group(r["org"]) == grp, 15),
-        ("전체 용역 최근", lambda r: True, 30),
+        (f"{demand or org}", lambda r: r["org"] and r["org"] == (demand or org), 5),
+        (f"{region} {grp}", lambda r: region in (r["org"] or "") and agency_group(r["org"]) == grp, 10),
+        (f"{grp}", lambda r: agency_group(r["org"]) == grp, 15),
+        ("전체 용역", lambda r: True, 30),
     ]
     for label, f, need in tiers:
-        rates = sorted(r["rate"] for r in recs if f(r))
+        rows = [r for r in recs if f(r)]
+        wins = [r for r in rows if r.get("win")]
+        if lower and len(wins) >= need:
+            res = best_rate(wins, lower)
+            if res:
+                x, k, n = res
+                return {"rate": x, "n": n, "wins": k, "basis": f"{label} 낙찰", "q1": x, "q3": x}
+        rates = sorted(r["rate"] for r in rows)
         if len(rates) >= need:
             q = statistics.quantiles(rates, n=4) if len(rates) >= 4 else [rates[0], 0, rates[-1]]
             return {"rate": round(statistics.median(rates), 3), "n": len(rates),
-                    "basis": label, "q1": round(q[0], 3), "q3": round(q[-1], 3)}
-    return None
+                    "basis": f"{label} 사정률", "q1": round(q[0], 3), "q3": round(q[-1], 3)}
+    return fallback
 
 
 # ───────────────────────── 공고 수집 ─────────────────────────
@@ -470,7 +533,7 @@ def collect(api, now, stats):
         est = False
         if not bsis and (budget or presmpt):  # 기초금액 미공개 → 추정
             bsis, est = (budget or presmpt * 1.1), True
-        rec = recommend_rate(stats, demand, org) if price_based else None
+        rec = recommend_rate(stats, demand, org, lower) if price_based else None
         results.append({
             "no": no, "ord": it.get("bidNtceOrd", ""),
             "name": name, "cat": classify(name),
@@ -554,7 +617,7 @@ def collect_extra(key, now, seen_nos, stats):
             lower, lower_src = lower_limit({}, presmpt, (g(r, "org"),))
             method, price_based = method_of({"cntrctCnclsMthdNm": g(r, "method"), "bidNtceNm": name})
             rng = CFG["default_price_range"]
-            rec = recommend_rate(stats, g(r, "org"), "") if price_based else None
+            rec = recommend_rate(stats, g(r, "org"), "", lower) if price_based else None
             out.append({
                 "no": no, "ord": "", "name": name, "cat": cat,
                 "group": src.get("group") or agency_group(g(r, "org")), "source": src["name"],
