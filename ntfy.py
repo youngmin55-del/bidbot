@@ -5,7 +5,7 @@ import urllib.request
 TOPIC = "dls-bid-7e3b18dda5b5"
 
 
-def push(message, title="DLS 입찰시스템", click="", priority=4):
+def push(message, title="디엘에스건축사사무소 입찰시스템", click="", priority=4):
     data = {"topic": TOPIC, "title": title, "message": message[:3500], "priority": priority, "tags": ["office"]}
     if click:
         data["click"] = click
@@ -19,7 +19,7 @@ def notify(results, meta, page_url, parse_dt, now):
     try:
         import kakao
         head = kakao.messages(results, meta, page_url, parse_dt, now)[0]["text"]
-        lines = [head.replace("[DLS 입찰시스템] ", "")]
+        lines = [head.replace("[디엘에스건축사사무소 입찰시스템] ", "")]
         new = [r for r in results if r.get("new")]
         for r in new[:8]:
             p = (r.get("prices") or {}).get("recommend")
