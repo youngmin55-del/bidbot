@@ -28,7 +28,7 @@ WEEK = "월화수목금토일"
 
 def _fernet():
     from cryptography.fernet import Fernet
-    seed = (os.environ.get("KAKAO_REST_KEY", "") + os.environ.get("G2B_API_KEY", "")).encode()
+    seed = (os.environ.get("KAKAO_REST_KEY", "").strip() + os.environ.get("G2B_API_KEY", "").strip()).encode()
     return Fernet(base64.urlsafe_b64encode(hashlib.sha256(seed).digest()))
 
 
@@ -44,9 +44,9 @@ def _post(url, data, token=None):
 
 
 def _client():
-    d = {"client_id": os.environ["KAKAO_REST_KEY"]}
-    if os.environ.get("KAKAO_CLIENT_SECRET"):
-        d["client_secret"] = os.environ["KAKAO_CLIENT_SECRET"]
+    d = {"client_id": os.environ["KAKAO_REST_KEY"].strip()}
+    if os.environ.get("KAKAO_CLIENT_SECRET", "").strip():
+        d["client_secret"] = os.environ["KAKAO_CLIENT_SECRET"].strip()
     return d
 
 
@@ -158,6 +158,9 @@ def early_connect():
     page = os.environ.get("PAGE_URL", "")
     if not code:
         return
+    k = os.environ.get("KAKAO_REST_KEY", "")
+    print(f"점검: REST 키 {len(k.strip())}자(정상 32자), 앞뒤 공백 {'있음' if k != k.strip() else '없음'}, "
+          f"영문숫자만 {'예' if k.strip().isalnum() else '아니오'}, 인증코드 {len(code)}자")
     token = connect(code, page.rstrip("/") + "/kakao.html")
     send(token, {"object_type": "text", "link": {"web_url": page, "mobile_web_url": page},
                  "button_title": "앱 열기",
