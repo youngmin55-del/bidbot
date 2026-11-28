@@ -87,7 +87,7 @@ let myRate = null; try { myRate = parseFloat(localStorage.getItem("myRate")) || 
 const priceOf = it => {
   if (!(it.prices && it.bsis && it.lower)) return null;
   const rec = it.prices.recommend;
-  const r = myRate || (rec ? rec.rate : it.prices.targets[Math.floor(it.prices.targets.length / 2)].rate);
+  const r = myRate || (rec ? rec.rate : 99.84);   // 통계 전 기본 사정률
   return { r, p: Math.ceil(it.bsis * r / 100 * it.lower / 100), rec };
 };
 const dday = s => {
