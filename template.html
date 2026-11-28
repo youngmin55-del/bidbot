@@ -50,6 +50,7 @@
   .bid tr.rec td{font-weight:700;color:var(--new)}
   .note{font-size:12.5px;color:var(--sub);margin-top:8px}
   .warn{color:var(--new)}
+  a.go.bid{background:#111;color:#fff;border-color:#111}
   a.go{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
   .empty{text-align:center;color:var(--sub);padding:60px 20px}
   footer{color:var(--sub);font-size:11.5px;padding:0 16px 30px;max-width:720px;margin:0 auto;line-height:1.6}
@@ -141,7 +142,7 @@ function card(it){
       <dt>면허</dt><dd>${it.license}</dd>
     </dl>
     ${bid}
-    <a class="go" href="${it.url}" target="_blank" rel="noopener">${it.source==="나라장터"?"나라장터 공고 보기":"발주기관 시스템에서 보기"} ↗</a>
+    ${it.source==="나라장터" ? `<a class="go bid" href="${it.url}" target="_blank" rel="noopener" onclick="try{navigator.clipboard.writeText('${it.no}')}catch(e){}">투찰하기 ↗</a><div class="why" style="text-align:center;margin-top:4px">누르면 공고번호 ${it.no}가 복사됩니다 · 나라장터 입찰진행 화면 공고번호 칸에 붙여넣기</div>` : `<a class="go" href="${it.url}" target="_blank" rel="noopener">발주기관 시스템에서 보기 ↗</a>`}
   </div>`;
 }
 
