@@ -595,11 +595,12 @@ def collect_extra(key, now, seen_nos, stats):
         except Exception as e:
             print(f"[{src['name']}] 수집 실패: {e}")
             continue
+        SAMPLES[src["name"]] = rows[:2]
         g = lambda r, k: str(r.get(f.get(k) or "", "") or "").strip()
         n = 0
         for r in rows:
             no, name = g(r, "no"), g(r, "name")
-            if not no or not name or no in seen_nos:
+            if not no or not name or no in seen_nos or (g(r, "g2b") and g(r, "g2b") in seen_nos):
                 continue
             cat = classify(name)
             if not cat or excluded(name):
@@ -621,7 +622,7 @@ def collect_extra(key, now, seen_nos, stats):
             out.append({
                 "no": no, "ord": "", "name": name, "cat": cat,
                 "group": src.get("group") or agency_group(g(r, "org")), "source": src["name"],
-                "org": g(r, "org"), "demand": "", "posted": g(r, "posted"),
+                "org": (src.get("org_prefix", "") + g(r, "org")).strip(), "demand": "", "posted": g(r, "posted"),
                 "close": g(r, "close"), "open": g(r, "open"), "reg_close": g(r, "reg_close"),
                 "presmpt": presmpt, "budget": None, "bsis": bsis, "bsis_est": est,
                 "range": rng, "lower": lower, "lower_src": lower_src,
@@ -634,6 +635,64 @@ def collect_extra(key, now, seen_nos, stats):
             seen_nos.add(no)
             n += 1
         print(f"[{src['name']}] {len(rows)}건 중 {n}건 추가")
+    return out
+
+
+def collect_korail(now, seen_nos, stats):
+    """코레일 전자조달 첫 화면의 공개 검색(로그인 불필요)으로 진행 중인 용역 공고"""
+    cfg = CFG.get("korail", {})
+    if not cfg.get("enabled"):
+        return []
+    rows = {}
+    for kw in cfg.get("keywords", ["설계", "감리", "건설사업관리", "건축"]):
+        body = urllib.parse.urlencode({
+            "p": json.dumps([{"value_string": kw, "name": "I_DESCRIPTION"}], ensure_ascii=False),
+            "fn": json.dumps({"ZFUNCNM": "ZMME_EBID_MAIN_0002"})}).encode()
+        try:
+            req = urllib.request.Request("https://ebid.korail.com/comnRfc.do", data=body, headers={
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest", "User-Agent": "Mozilla/5.0",
+                "Referer": "https://ebid.korail.com/main.do"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(json.loads(r.read().decode("utf-8", "replace"))["data"])
+        except Exception as e:
+            print(f"[코레일] '{kw}' 조회 실패: {str(e)[:200]}")
+            continue
+        for part in data.get("itab", []):
+            if isinstance(part.get("value"), list):
+                for it in part["value"]:
+                    if it.get("gubun") == "입찰" and it.get("zzbidtypecode_t") == "용역":
+                        rows[it.get("zzbidinv")] = it
+    SAMPLES["코레일"] = list(rows.values())[:2]
+    out = []
+    lower, lower_src = lower_limit({}, None, ("한국철도공사",))
+    for no, it in rows.items():
+        name = re.sub(r"\s+", " ", it.get("description", "")).strip()
+        if not no or no in seen_nos or "취소공고" in name:
+            continue
+        cat = classify(name)
+        if not cat or excluded(name):
+            continue
+        d, t = it.get("zzbid_edat", ""), it.get("zzbid_etim", "")
+        close = f"{d[:4]}-{d[4:6]}-{d[6:8]} {t[:5]}" if len(d) == 8 and d != "00000000" else ""
+        if close and parse_dt(close) and parse_dt(close) < now:
+            continue
+        o, ot = it.get("zzopen_dat", ""), it.get("zzopen_tim", "")
+        opn = f"{o[:4]}-{o[4:6]}-{o[6:8]} {ot[:5]}" if len(o) == 8 and o != "00000000" else ""
+        out.append({
+            "no": no, "ord": it.get("zzstnum", ""), "name": name, "cat": cat,
+            "group": "철도", "source": "코레일 전자조달", "org": "한국철도공사", "demand": "",
+            "posted": "", "close": close, "open": opn, "reg_close": "",
+            "presmpt": None, "budget": None, "bsis": None, "bsis_est": False,
+            "range": CFG["default_price_range"], "lower": lower, "lower_src": lower_src,
+            "method": it.get("batxt", "") or "확인필요",
+            "price_based": False, "prices": None,
+            "region": "공고문 확인", "license": "공고문 확인",
+            "local": any(a in name for a in CFG.get("region_aliases", [CFG["region"]])),
+            "url": "https://ebid.korail.com",
+        })
+        seen_nos.add(no)
+    print(f"[코레일] 용역 {len(rows)}건 중 {len(out)}건 추가")
     return out
 
 
@@ -742,7 +801,9 @@ def main():
     try:
         results, scanned = collect(api, now, stats)
         if not mock:
-            results += collect_extra(key, now, {r["no"] for r in results}, stats)
+            seen_nos = {r["no"] for r in results}
+            results += collect_extra(key, now, seen_nos, stats)
+            results += collect_korail(now, seen_nos, stats)
             results.sort(key=lambda x: x["close"] or "9")
     except Exception as e:
         error = explain(str(e))
