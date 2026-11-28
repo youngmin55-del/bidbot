@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디엘에스건축사사무소 입찰시스템 · PC</title>
+<link rel="icon" type="image/png" href="favicon.png?v=4">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F6F4F0">
+<style>
+  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28;--ok:#1f7a3a;--bad:#a03a12}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:18px 28px 12px}
+  .top{display:flex;align-items:flex-end;gap:16px}
+  h1{margin:0;font-size:26px;letter-spacing:-.5px;font-weight:800}
+  h1 small{font-size:15px;font-weight:500;margin-left:8px}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:6px;vertical-align:top}
+  .meta{color:var(--sub);font-size:13px;margin-left:auto;text-align:right}
+  .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px}
+  .seg{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+  .seg button{border:0;background:transparent;padding:6px 12px;font:inherit;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--ink)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .bar label{display:flex;align-items:center;gap:6px}
+  input[type=number],input[type=search]{font:inherit;padding:5px 8px;border:1px solid #bbb;border-radius:6px;background:#fff}
+  input[type=search]{width:220px}
+  main{padding:16px 28px 40px}
+  #err{display:none;margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fff1ec;color:var(--bad)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{position:sticky;top:0;background:#efece6;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;user-select:none}
+  th.num,td.num{text-align:right;white-space:nowrap}
+  tr:hover td{background:#faf8f4}
+  td.name a{color:var(--ink);font-weight:600;text-decoration:none}
+  td.name a:hover{text-decoration:underline}
+  .org{color:var(--sub);font-size:12.5px}
+  .b{display:inline-block;font-size:11.5px;border:1px solid #cfcac0;border-radius:4px;padding:0 5px;margin-right:4px;color:#444}
+  .b.new{background:var(--acc);border-color:var(--acc);color:#fff}
+  .price{font-weight:800;font-size:15px}
+  .why{color:var(--sub);font-size:11.5px}
+  .soon{color:var(--acc);font-weight:700}
+  details{background:var(--card);border:1px solid var(--line);margin:0 0 14px;padding:10px 14px}
+  summary{font-weight:700;cursor:pointer}
+  .v-ok{color:var(--ok);font-weight:700}.v-bad{color:var(--bad);font-weight:700}
+  footer{color:var(--sub);font-size:12px;padding:0 28px 30px;line-height:1.6}
+  .copy{cursor:pointer;border-bottom:1px dashed #999}
+  a.bidbtn{display:inline-block;white-space:nowrap;background:#111;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:700;font-size:13px}
+  a.bidbtn.gray{background:#fff;color:#111;border:1px solid #111}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>디엘에스건축사사무소<small>입찰시스템</small><span class="dot"></span></h1>
+    <div class="meta" id="meta">불러오는 중…</div>
+  </div>
+  <div class="bar">
+    <div class="seg" id="locs"></div>
+    <div class="seg" id="cats"></div>
+    <div class="seg" id="grps"></div>
+    <label><input type="checkbox" id="onlyNew"> 신규만</label>
+    <label>내 사정률 <input type="number" id="rate" step="0.001" min="97" max="103" placeholder="추천" style="width:90px">%</label>
+    <input type="search" id="q" placeholder="공고명·기관 검색">
+  </div>
+</header>
+<main>
+  <div id="err"></div>
+  <div id="outs"></div>
+  <table>
+    <thead><tr>
+      <th data-k="cat">구분</th><th data-k="name">공고명 · 기관</th><th data-k="region">참가지역</th>
+      <th class="num" data-k="bsis">기초금액</th><th class="num" data-k="price">추천 투찰금액</th>
+      <th class="num" data-k="lower">하한율</th><th data-k="reg_close">등록마감</th><th data-k="close">투찰마감</th><th data-k="open">개찰</th><th>투찰</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer>
+  추천 투찰금액 = 기초금액 × 추천 사정률 × 낙찰하한율 (원 미만 절상). 추천 사정률은 최근 실제 낙찰 결과를 분석해 가장 많이 1등을 했을 값입니다. 낙찰을 보장하지 않으며, 하한율·참가자격·면허는 반드시 공고문으로 확인하세요. 금액을 누르면 복사됩니다. '투찰하기'를 누르면 공고번호가 복사되고 나라장터 공고가 열립니다 — 나라장터 입찰 → 입찰진행 화면의 입찰공고번호 칸에 붙여넣으면 바로 그 건이 나옵니다.
+</footer>
+<script>
+const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D = null, loc = "전체", cat = "전체", grp = "전체기관", sortK = "close", sortAsc = true;
+let myRate = null; try { myRate = parseFloat(localStorage.getItem("myRate")) || null; } catch (e) {}
+const priceOf = it => {
+  if (!(it.prices && it.bsis && it.lower)) return null;
+  const rec = it.prices.recommend;
+  const r = myRate || (rec ? rec.rate : it.prices.targets[Math.floor(it.prices.targets.length / 2)].rate);
+  return { r, p: Math.ceil(it.bsis * r / 100 * it.lower / 100), rec };
+};
+const dday = s => {
+  if (!s) return "";
+  const d = new Date(String(s).replace(" ", "T").slice(0, 16) + ":00+09:00");
+  if (isNaN(d) || d < Date.now()) return "";
+  const k = x => Math.floor((x.getTime() + 9 * 3600e3) / 864e5);
+  const n = k(d) - k(new Date());
+  return n <= 0 ? "오늘" : "D-" + n;
+};
+const locF = i => loc === "전체" || (loc === "부산지역" ? i.local : !i.local);
+function seg(id, list, cur, set) {
+  document.getElementById(id).innerHTML = list.map(([v, n]) => `<button class="${v === cur ? "on" : ""}" data-v="${esc(v)}">${esc(v)} ${n}</button>`).join("");
+  document.getElementById(id).onclick = e => { const b = e.target.closest("button"); if (b) { set(b.dataset.v); draw(); } };
+}
+function draw() {
+  const items = D.items, q = document.getElementById("q").value.trim(), onlyNew = document.getElementById("onlyNew").checked;
+  seg("locs", [["전체", items.length], ["부산지역", items.filter(i => i.local).length], ["부산 외", items.filter(i => !i.local).length]], loc, v => loc = v);
+  const base = items.filter(locF);
+  seg("cats", ["전체", "설계", "감리", "연구"].map(c => [c, c === "전체" ? base.length : base.filter(i => i.cat === c).length]), cat, v => cat = v);
+  const gs = ["전체기관", ...new Set(items.map(i => i.group))];
+  seg("grps", gs.map(g => [g, g === "전체기관" ? base.length : base.filter(i => i.group === g).length]).filter(([g, n]) => n || g === "전체기관"), grp, v => grp = v);
+  let rows = base.filter(i => (cat === "전체" || i.cat === cat) && (grp === "전체기관" || i.group === grp) && (!onlyNew || i.new) &&
+    (!q || (i.name + i.org + (i.demand || "")).includes(q)));
+  const val = (i, k) => k === "price" ? (priceOf(i)?.p || 0) : (i[k] ?? "");
+  rows.sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (x > y ? 1 : x < y ? -1 : 0) * (sortAsc ? 1 : -1); });
+  document.getElementById("rows").innerHTML = rows.map(i => {
+    const pr = priceOf(i);
+    const why = !pr ? "" : myRate ? `내 사정률 ${pr.r}%` : (pr.rec && pr.rec.n ? `사정률 ${pr.r}% · ${esc(pr.rec.basis)} ${pr.rec.n}건 분석` : `사정률 ${pr.r}% · 기본값`);
+    const rd = dday(i.reg_close), cd = dday(i.close);
+    return `<tr>
+      <td><span class="b">${esc(i.cat)}</span><br><span class="b">${esc(i.group)}</span>${i.new ? '<br><span class="b new">신규</span>' : ""}</td>
+      <td class="name"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a><div class="org">${esc(i.demand || i.org)}${i.source && i.source !== "나라장터" ? " · " + esc(i.source) : ""} · ${esc(i.method)}</div></td>
+      <td>${esc(i.region)}</td>
+      <td class="num">${won(i.bsis)}${i.bsis_est ? '<div class="why">추정</div>' : ""}</td>
+      <td class="num">${pr ? `<span class="price copy" data-c="${pr.p}" title="눌러서 복사">${won(pr.p)}</span><div class="why">${why}</div>` : `<span class="why">공고문 확인</span>`}</td>
+      <td class="num">${i.lower ? i.lower + "%" : "-"}</td>
+      <td>${esc(String(i.reg_close || "-").slice(0, 16))}${rd ? `<div class="${/오늘|D-1$/.test(rd) ? "soon" : "why"}">등록 ${rd}</div>` : ""}</td>
+      <td>${esc(String(i.close || "-").slice(0, 16))}${cd ? `<div class="${/오늘|D-1$/.test(cd) ? "soon" : "why"}">${cd}</div>` : ""}</td>
+      <td>${esc(String(i.open || "-").slice(0, 16))}</td>
+      <td>${i.source === "나라장터" ? `<a class="bidbtn" href="${esc(i.url)}" target="_blank" rel="noopener" data-no="${esc(i.no)}">투찰하기</a>` : `<a class="bidbtn gray" href="${esc(i.url)}" target="_blank" rel="noopener">기관 시스템</a>`}</td></tr>`;
+  }).join("") || `<tr><td colspan="10" style="text-align:center;color:#888;padding:30px">조건에 맞는 공고가 없습니다</td></tr>`;
+}
+function outcomes(o) {
+  if (!o || !o.length) return;
+  const hit = o.filter(x => x.verdict === "추천가였으면 낙찰").length;
+  document.getElementById("outs").innerHTML = `<details><summary>최근 개찰 결과 ${o.length}건 · 추천가 적중 ${hit}건</summary>
+    <table style="margin-top:8px"><thead><tr><th>공고명 · 기관</th><th>개찰</th><th class="num">낙찰금액</th><th class="num">사정률</th><th class="num">낙찰률</th><th>낙찰자</th><th class="num">추천가</th><th>판정</th></tr></thead><tbody>` +
+    o.map(x => `<tr><td>${esc(x.name)}<div class="org">${esc(x.org)}</div></td><td>${esc(String(x.open || x.date).slice(0, 16))}</td>
+      <td class="num"><b>${won(x.amt)}</b></td><td class="num">${x.rate}%</td><td class="num">${x.win_rate}%</td><td>${esc(x.winner || "")}</td>
+      <td class="num">${won(x.rec_price)}<div class="why">${x.rec_rate}%</div></td>
+      <td class="${x.verdict === "추천가였으면 낙찰" ? "v-ok" : x.verdict === "하한 미달" ? "v-bad" : ""}">${esc(x.verdict)}</td></tr>`).join("") + `</tbody></table></details>`;
+}
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+  D = d; const m = d.meta;
+  document.getElementById("meta").innerHTML = `${esc(m.updated)} 기준 · 진행중 ${m.count}건 · 신규 ${m.new}건${m.stats_n ? ` · 낙찰 통계 ${m.stats_n}건` : ""}<br><a href="./" style="color:inherit">모바일 화면</a>`;
+  if (m.error) { const e = document.getElementById("err"); e.style.display = "block";
+    e.textContent = /429|LIMITED|요청제한/.test(m.error) ? "조달청 하루 조회 한도를 넘어 직전 목록을 보여드립니다. 다음 날 아침에 자동으로 새로 받아옵니다." : "오늘 수집 실패 — 직전 목록입니다. " + String(m.error).slice(0, 160); }
+  outcomes(d.outcomes); draw();
+}).catch(e => document.getElementById("meta").textContent = "목록을 불러오지 못했습니다: " + e);
+const rateEl = document.getElementById("rate");
+if (myRate) rateEl.value = myRate;
+rateEl.oninput = () => { const v = parseFloat(rateEl.value); myRate = (v >= 90 && v <= 110) ? v : null;
+  try { myRate ? localStorage.setItem("myRate", myRate) : localStorage.removeItem("myRate"); } catch (e) {} draw(); };
+document.getElementById("onlyNew").onchange = draw;
+document.getElementById("q").oninput = draw;
+document.querySelector("thead").onclick = e => { const th = e.target.closest("th"); if (!th) return;
+  const k = th.dataset.k; sortAsc = sortK === k ? !sortAsc : true; sortK = k; draw(); };
+document.getElementById("rows").addEventListener("click", e => { const b = e.target.closest("a.bidbtn[data-no]");
+  if (b) { try { navigator.clipboard.writeText(b.dataset.no); } catch (x) {} } });
+document.getElementById("rows").onclick = e => { const c = e.target.closest(".copy"); if (!c) return;
+  navigator.clipboard?.writeText(c.dataset.c); const t = c.textContent; c.textContent = "복사됨"; setTimeout(() => c.textContent = t, 900); };
+</script>
+</body>
+</html>
