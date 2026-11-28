@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "updated": "2026-11-28 09:30",
+  "scanned": 0,
+  "count": 0,
+  "new": 0,
+  "region": "부산",
+  "calls": 0,
+  "error": "인증키가 아직 활성화되지 않았거나 이 API(입찰공고정보서비스)에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요. [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // HTTP 403 Forbidden | https://apis.data.go.kr/1230000/ad/BidPublicInfoService | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\",       \"returnAuthMsg\": \"등록되지 않은 서비스키\",       \"returnReasonCode\": \"30\"     }   } }",
+  "groups": {
+   "철도": 0,
+   "경찰": 0,
+   "국방": 0,
+   "전력·원자력": 0,
+   "지자체·교육청": 0,
+   "공기업": 0,
+   "국가기관": 0,
+   "기타": 0
+  }
+ },
+ "items": [],
+ "seen": {}
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="입찰">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#111111">
+<title>부산 건축 용역 입찰 · 전 기관</title>
+<style>
+  :root{--bg:#f4f4f2;--card:#fff;--ink:#111;--sub:#6b6b6b;--line:#e4e4e0;--acc:#111;--new:#d9480f;--soft:#f0f0ec}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--card:#1a1a1a;--ink:#f2f2f2;--sub:#9a9a9a;--line:#2a2a2a;--acc:#f2f2f2;--new:#ff8a4c;--soft:#232323}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+  h1{font-size:19px;margin:0 0 2px;letter-spacing:-.3px;display:flex;align-items:center}
+  .rf{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:34px;height:34px;font-size:17px;cursor:pointer}
+  .meta{color:var(--sub);font-size:12.5px}
+  .tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13.5px;white-space:nowrap;cursor:pointer}
+  .grp .tab{font-size:12.5px;padding:4px 11px}
+  .b.src{background:none;border:1px dashed var(--line)}
+  .tab.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+  .ctrl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
+  .ctrl input[type=number]{width:72px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px}
+  main{padding:12px 12px 40px;max-width:720px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px}
+  .top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+  .b{border-radius:6px;padding:2px 7px;font-weight:600;background:var(--soft)}
+  .b.new{background:var(--new);color:#fff}
+  .b.dd{margin-left:auto;background:none;border:1px solid var(--line)}
+  .b.dd.urgent{border-color:var(--new);color:var(--new)}
+  .name{font-size:16px;font-weight:650;margin:8px 0 2px;letter-spacing:-.2px;line-height:1.4}
+  .org{color:var(--sub);font-size:13px}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:13.5px}
+  dt{color:var(--sub)} dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .bid{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px}
+  .bid .h{font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+  .bid .main{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 4px;letter-spacing:-.3px}
+  .bid table{width:100%;font-size:12.5px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .bid td{padding:2px 0} .bid td:last-child{text-align:right}
+  .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .warn{color:var(--new)}
+  a.go{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+  .empty{text-align:center;color:var(--sub);padding:60px 20px}
+  footer{color:var(--sub);font-size:11.5px;padding:0 16px 30px;max-width:720px;margin:0 auto;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>부산 건축 용역 입찰<button class="rf" onclick="location.reload()" aria-label="새로고침">↻</button></h1>
+  <div class="meta" id="meta"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="tabs grp" id="grps"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="onlyNew"> 신규만</label>
+    <span style="margin-left:auto">내 사정률</span>
+    <input type="number" id="rate" step="0.1" min="97" max="103">%
+  </div>
+</header>
+<div id="err" style="display:none;margin:12px auto 0;max-width:720px;padding:10px 14px;border-radius:10px;background:#fff1ec;color:#a03a12;font-size:13px;line-height:1.5"></div>
+<main id="list"></main>
+<footer>
+  투찰금액 = 기초금액 × 사정률 × 낙찰하한율 (원 미만 절상). 사정률은 개찰 때 정해지는 예정가격이 기초금액의 몇 %일지에 대한 가정입니다.
+  '추정'은 기초금액이 아직 공개되지 않아 배정예산(또는 추정가격+부가세)으로 계산한 값입니다.
+  낙찰하한율·참가자격·면허는 반드시 공고문으로 다시 확인하세요. '자체조달 연계' 공고(한전·한수원·철도·국방 등)는 발주기관 자체 시스템에서 입찰하며, 하한율·참가지역이 기관 기준과 다를 수 있습니다.
+</footer>
+<script>
+const DATA = {"meta": {"updated": "2026-11-28 09:30", "scanned": 0, "count": 0, "new": 0, "region": "부산", "calls": 0, "error": "인증키가 아직 활성화되지 않았거나 이 API(입찰공고정보서비스)에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요. [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // HTTP 403 Forbidden | https://apis.data.go.kr/1230000/ad/BidPublicInfoService | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\",       \"returnAuthMsg\": \"등록되지 않은 서비스키\",       \"returnReasonCode\": \"30\"     }   } }", "groups": {"철도": 0, "경찰": 0, "국방": 0, "전력·원자력": 0, "지자체·교육청": 0, "공기업": 0, "국가기관": 0, "기타": 0}}, "items": []};
+const CATS = ["전체","설계","감리","연구"];
+let cat = "전체";
+let grp = "전체기관";
+let myRate = null;
+try { myRate = parseFloat(localStorage.getItem("myRate")) || null; } catch(e) {}
+
+const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
+const eok = v => !v ? "-" : v >= 1e8 ? (v/1e8).toFixed(2).replace(/\.?0+$/,"") + "억" : Math.round(v/1e4).toLocaleString("ko-KR") + "만";
+const priceAt = (it, r) => Math.ceil(it.bsis * r / 100 * it.lower / 100);
+
+function dday(s){
+  if(!s) return "";
+  const d = new Date(s.replace(" ", "T").slice(0,16) + ":00+09:00");
+  const diff = Math.ceil((d - Date.now()) / 864e5);
+  return diff <= 0 ? "오늘 마감" : "D-" + diff;
+}
+
+function card(it){
+  const dd = dday(it.close);
+  let bid = "";
+  if (it.prices && it.bsis && it.lower){
+    const r = myRate || it.prices.targets[Math.floor(it.prices.targets.length/2)].rate;
+    const rows = it.prices.targets.map(t => `<tr><td>사정률 ${t.rate}%</td><td>${won(t.price)}</td></tr>`).join("");
+    bid = `<div class="bid">
+      <div class="h"><span>투찰금액 (사정률 ${r}%)${it.bsis_est ? ' · <b class="warn">추정</b>' : ''}</span><span>하한율 ${it.lower}%${it.lower_src==="기준표"?"*":""}</span></div>
+      <div class="main">${won(priceAt(it, r))}</div>
+      <table>${rows}
+        <tr><td>예가범위 하단 ${it.prices.range_low.rate}%</td><td>${won(it.prices.range_low.price)}</td></tr>
+        <tr><td>예가범위 상단 ${it.prices.range_high.rate}%</td><td>${won(it.prices.range_high.price)}</td></tr>
+      </table></div>`;
+  } else {
+    bid = `<div class="note">${it.method} — 가격 하한 투찰 방식이 아니어서 투찰금액을 계산하지 않았습니다.</div>`;
+  }
+  return `<div class="card">
+    <div class="top"><span class="b">${it.cat}</span><span class="b">${it.group}</span>${it.source!=="나라장터"?`<span class="b src">${it.source}</span>`:""}${it.new?'<span class="b new">신규</span>':''}<span class="b">${it.method}</span>
+      <span class="b dd ${/오늘|D-[12]$/.test(dd)?'urgent':''}">${dd}</span></div>
+    <div class="name">${it.name}</div>
+    <div class="org">${it.demand || it.org}${it.demand && it.org && it.demand!==it.org ? " · 공고 "+it.org : ""}</div>
+    <dl>
+      <dt>기초금액</dt><dd>${it.bsis ? won(it.bsis) + (it.bsis_est?" (추정)":"") : "-"}</dd>
+      <dt>추정가격</dt><dd>${eok(it.presmpt)}</dd>
+      <dt>마감</dt><dd>${(it.close||"").slice(0,16)}</dd>
+      <dt>개찰</dt><dd>${(it.open||"").slice(0,16)}</dd>
+      <dt>참가지역</dt><dd>${it.region}</dd>
+      <dt>면허</dt><dd>${it.license}</dd>
+    </dl>
+    ${bid}
+    <a class="go" href="${it.url}" target="_blank" rel="noopener">${it.source==="나라장터"?"나라장터 공고 보기":"발주기관 시스템에서 보기"} ↗</a>
+  </div>`;
+}
+
+function render(){
+  const m = DATA.meta;
+  const er = document.getElementById("err");
+  if (m.error) { er.style.display = "block"; er.textContent = "오늘 수집 실패 — 아래는 직전 목록입니다. " + m.error; }
+  document.getElementById("meta").textContent =
+    `${m.updated} 기준 · 진행중 ${m.count}건 · 신규 ${m.new}건 (검토 ${m.scanned}건)`;
+  document.getElementById("tabs").innerHTML = CATS.map(c => {
+    const n = c==="전체" ? DATA.items.length : DATA.items.filter(i=>i.cat===c).length;
+    return `<button class="tab ${c===cat?'on':''}" data-c="${c}">${c} ${n}</button>`;
+  }).join("");
+  const gs = ["전체기관", ...Object.keys(m.groups||{}).filter(g => m.groups[g] > 0)];
+  document.getElementById("grps").innerHTML = gs.map(g => {
+    const n = g==="전체기관" ? DATA.items.length : m.groups[g];
+    return `<button class="tab ${g===grp?'on':''}" data-g="${g}">${g} ${n}</button>`;
+  }).join("");
+  const onlyNew = document.getElementById("grps").addEventListener("click", e => {
+  const c = e.target.closest(".tab"); if(!c) return; grp = c.dataset.g; render();
+});
+document.getElementById("onlyNew").checked;
+  const items = DATA.items.filter(i => (cat==="전체"||i.cat===cat) && (grp==="전체기관"||i.group===grp) && (!onlyNew||i.new));
+  document.getElementById("list").innerHTML = items.length ? items.map(card).join("")
+    : `<div class="empty">조건에 맞는 공고가 없습니다.</div>`;
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const c = e.target.closest(".tab"); if(!c) return; cat = c.dataset.c; render();
+});
+document.getElementById("onlyNew").addEventListener("change", render);
+const rateEl = document.getElementById("rate");
+if (myRate) rateEl.value = myRate;
+rateEl.addEventListener("input", () => {
+  const v = parseFloat(rateEl.value);
+  myRate = (v >= 90 && v <= 110) ? v : null;
+  try { myRate ? localStorage.setItem("myRate", myRate) : localStorage.removeItem("myRate"); } catch(e) {}
+  render();
+});
+render();
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+</script>
+</body>
+</html>
