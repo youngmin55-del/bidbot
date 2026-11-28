@@ -500,16 +500,23 @@ def collect(api, now, stats):
         detail_ok = i < cap
         # 참가지역
         inline = it.get("prtcptLmtRgnNm") or ""
+        region_known = bool(inline)
         if inline:
             rnames = [s.strip() for s in inline.replace("/", ",").split(",") if s.strip()]
         else:
             rows = rgn.get(no, []) if rgn is not None else []
+            region_known = bool(rows)
             if not rows and detail_ok:
                 try:
                     rows = per_notice(api, OP_RGN, it)
+                    region_known = True
                 except Exception:
                     rows = []
             rnames = [r.get("prtcptPsblRgnNm", "") for r in rows if r.get("prtcptPsblRgnNm")]
+        local_txt = " ".join([name, it.get("dminsttNm", ""), it.get("ntceInsttNm", "")])
+        is_local = any(a in local_txt for a in CFG.get("region_aliases", [CFG["region"]]))
+        if not region_known and not is_local:
+            continue          # 참가지역을 확인 못 한 공고는 부산 기관이 아니면 빼기(엉뚱한 지역 방지)
         if rnames and not any(CFG["region"] in n for n in rnames):
             continue
         if not rnames and not CFG.get("include_nationwide", False):
@@ -518,7 +525,18 @@ def collect(api, now, stats):
                 continue          # 지역제한 없는 타지역 공고는 제외
         region = ", ".join(sorted(set(rnames))) if rnames else ("확인필요(자체조달)" if linked else "전국")
         # 면허
-        rows = lcn.get(no, []) if lcn is not None else (per_notice(api, OP_LCNS, it) if detail_ok else [])
+        lic_known = lcn is not None
+        if lcn is not None:
+            rows = lcn.get(no, [])
+        elif detail_ok:
+            try:
+                rows, lic_known = per_notice(api, OP_LCNS, it), True
+            except Exception:
+                rows = []
+        else:
+            rows = []
+        if not lic_known:
+            continue          # 면허 조건을 확인 못 한 공고는 빼기
         lic = " / ".join(dict.fromkeys(str(first(r, "lcnsLmtNm", "permsnIndstrytyList")) for r in rows
                                        if first(r, "lcnsLmtNm", "permsnIndstrytyList")))
         if lic and CFG["require_architect_license_when_listed"] and \
@@ -619,6 +637,9 @@ def collect_extra(key, now, seen_nos, stats):
             rgn = g(r, "region")
             if rgn and CFG["region"] not in rgn and "전국" not in rgn:
                 continue
+            if not rgn and not any(a in " ".join([name, g(r, "org"), src.get("org_fixed", "")])
+                                   for a in CFG.get("region_aliases", [CFG["region"]])):
+                continue      # 참가지역 정보가 없는 기관 공고는 부산 관련만
             presmpt, bsis = num(g(r, "presmpt")), num(g(r, "bsis"))
             est = False
             if not bsis and presmpt:
@@ -681,6 +702,8 @@ def collect_korail(now, seen_nos, stats):
         cat = classify(name)
         if not cat or excluded(name):
             continue
+        if not any(a in name for a in CFG.get("region_aliases", [CFG["region"]])):
+            continue      # 코레일은 참가지역을 알 수 없어 부산 관련 공고만
         d, t = it.get("zzbid_edat", ""), it.get("zzbid_etim", "")
         close = f"{d[:4]}-{d[4:6]}-{d[6:8]} {t[:5]}" if len(d) == 8 and d != "00000000" else ""
         if close and parse_dt(close) and parse_dt(close) < now:
@@ -836,7 +859,7 @@ def main():
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print(f"전체 {scanned}건 중 대상 {len(results)}건 (신규 {meta['new']}건), "
           f"API 호출 {api.calls}회, 사정률 통계 {meta['stats_n']}건")
-    if not mock:
+    if not mock and not os.environ.get("SKIP_NOTIFY"):
         page = os.environ.get("PAGE_URL", "")
         telegram(results, page, error)
         try:
