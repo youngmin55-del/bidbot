@@ -94,8 +94,8 @@ def messages(results, meta, page_url, parse_dt, now):
     link = {"web_url": page_url, "mobile_web_url": page_url}
     if meta.get("error"):
         return [{"object_type": "text", "link": link, "button_title": "앱 열기",
-                 "text": f"[입찰알리미] {_day(now)}\n오늘 공고 수집에 실패했습니다.\n{meta['error'][:120]}"}]
-    lines = [f"[입찰알리미] {_day(now)} 부산 건축 용역"]
+                 "text": f"[DLS 입찰시스템] {_day(now)}\n오늘 공고 수집에 실패했습니다.\n{meta['error'][:120]}"}]
+    lines = [f"[DLS 입찰시스템] {_day(now)}"]
     for i in range(3):
         d = (now + timedelta(days=i)).date()
         reg = sum(1 for r in results if parse_dt(str(r.get("reg_close") or "")) and parse_dt(str(r["reg_close"])).date() == d)
@@ -139,7 +139,7 @@ def notify(results, meta, page_url, parse_dt, now):
             token = connect(code, page_url.rstrip("/") + "/kakao.html")
             send(token, {"object_type": "text", "link": {"web_url": page_url, "mobile_web_url": page_url},
                          "button_title": "앱 열기",
-                         "text": "[입찰알리미] 카카오톡 연결 완료!\n내일부터 매일 아침 공고 요약을 보내드립니다."})
+                         "text": "[DLS 입찰시스템] 카카오톡 연결 완료!\n내일부터 매일 아침 공고 요약을 보내드립니다."})
         else:
             token = access_token()
             if not token:
@@ -164,7 +164,7 @@ def early_connect():
     token = connect(code, page.rstrip("/") + "/kakao.html")
     send(token, {"object_type": "text", "link": {"web_url": page, "mobile_web_url": page},
                  "button_title": "앱 열기",
-                 "text": "[입찰알리미] 카카오톡 연결 완료!\n10분쯤 뒤 오늘 공고 요약이 이어서 옵니다.\n내일부터는 매일 아침 7시 전후로 보내드립니다."})
+                 "text": "[DLS 입찰시스템] 카카오톡 연결 완료!\n10분쯤 뒤 오늘 공고 요약이 이어서 옵니다.\n내일부터는 매일 아침 7시 전후로 보내드립니다."})
     print("카카오톡 연결 완료, 시험 메시지 발송")
 
 
