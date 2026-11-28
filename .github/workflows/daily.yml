@@ -1,0 +1,47 @@
+name: 매일 아침 입찰공고 수집
+
+on:
+  schedule:
+    - cron: "47 21 * * *"   # 매일 아침 06:47 (한국시간)
+  workflow_dispatch:        # Actions 화면의 'Run workflow' 버튼으로 바로 실행
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 공고 수집
+        env:
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python bidbot.py
+      - name: 결과 저장 (신규 표시용 기록)
+        run: |
+          git config user.name "bidbot"
+          git config user.email "bidbot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "공고 갱신 $(TZ=Asia/Seoul date +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
