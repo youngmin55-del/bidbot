@@ -1,23 +1,23 @@
 {
  "meta": {
-  "updated": "2026-11-28 18:05",
-  "scanned": 0,
-  "count": 75,
-  "new": 75,
+  "updated": "2026-11-28 18:11",
+  "scanned": 5522,
+  "count": 30,
+  "new": 30,
   "region": "부산",
-  "calls": 1,
-  "error": "인증키가 아직 활성화되지 않았거나 이 API에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요. [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // 조달청 오류 07: 입력범위값 초과 에러 | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // HTTP 403 Forbidden | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTERED_ERROR\",       \"returnAuthMsg\": \"등록되지 않은 서비스키\",       \"returnReasonCode\": \"30\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc | {   \"OpenA",
+  "calls": 317,
+  "error": null,
   "stats_n": 0,
-  "stats_error": " [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/ScsbidInfoService/getOpengResu",
+  "stats_error": " [원문] HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoService02/getOpengResultListInfoServcPreparPcDetail02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\",       \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\",       \"returnReasonCode\": \"12\"     }   } } // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpen",
   "groups": {
    "철도": 0,
    "경찰": 0,
-   "국방": 3,
+   "국방": 0,
    "전력·원자력": 0,
-   "지자체·교육청": 37,
-   "공기업": 8,
-   "국가기관": 12,
-   "기타": 15
+   "지자체·교육청": 19,
+   "공기업": 5,
+   "국가기관": 1,
+   "기타": 5
   }
  },
  "items": [
@@ -27,12 +27,13 @@
    "name": "도련일동 마을만들기(종합개발)사업『다목적 커뮤니티센터』 건축감리용역",
    "cat": "감리",
    "group": "공기업",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "한국농어촌공사 제주지역본부",
    "demand": "한국농어촌공사 제주지역본부",
    "posted": "2026-11-26 15:18:45",
    "close": "2026-11-30 11:00:00",
    "open": "2026-11-30 12:00:00",
+   "reg_close": "2026-11-30 11:00",
    "presmpt": 7044545.0,
    "budget": 7749000.0,
    "bsis": 7749000.0,
@@ -69,9 +70,122 @@
      "price": 7093427
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859395&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01863603",
+   "ord": "000",
+   "name": "어은돌권역 거점개발사업 건축공사 감리용역",
+   "cat": "감리",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 충남지역본부 서산.태안지사",
+   "demand": "한국농어촌공사 충남지역본부 서산.태안지사",
+   "posted": "2026-11-28 17:25:04",
+   "close": "2026-11-30 12:00:00",
+   "open": "2026-11-30 13:00:00",
+   "reg_close": "2026-11-29 18:00",
+   "presmpt": 19909091.0,
+   "budget": 21900000.0,
+   "bsis": 21900000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 19555885
+     },
+     {
+      "rate": 100.0,
+      "price": 19654155
+     },
+     {
+      "rate": 100.5,
+      "price": 19752426
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 19261072
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 20047239
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863603&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01851087",
+   "ord": "000",
+   "name": "상주여자고등학교 공간재구조화 사업 설계의도 구현 용역 ",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경상북도교육청 경상북도김천교육지원청",
+   "demand": "경상북도교육청 경상북도김천교육지원청",
+   "posted": "2026-11-24 14:37:51",
+   "close": "2026-11-30 14:00:00",
+   "open": "2026-11-30 15:00:00",
+   "reg_close": "2026-11-29 18:00",
+   "presmpt": 22906364.0,
+   "budget": 25197000.0,
+   "bsis": 25197000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 22499983
+     },
+     {
+      "rate": 100.0,
+      "price": 22613048
+     },
+     {
+      "rate": 100.5,
+      "price": 22726113
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 22160787
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 23065309
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851087&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
@@ -81,12 +195,13 @@
    "name": "사직중학교 식당시설확충 및 기타공사 감리용역(계속비)",
    "cat": "감리",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "부산광역시교육청 부산광역시동래교육지원청",
    "demand": "부산광역시교육청 부산광역시동래교육지원청",
    "posted": "2026-11-25 09:52:34",
    "close": "2026-12-01 10:00:00",
    "open": "2026-12-01 11:00:00",
+   "reg_close": "2026-11-30 18:00",
    "presmpt": 10300000.0,
    "budget": 11330000.0,
    "bsis": 11330000.0,
@@ -124,464 +239,258 @@
     }
    },
    "region": "부산광역시",
+   "local": true,
    "license": "건축사사무소/4817",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01848708&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01855772",
+   "no": "R26BK01852002",
    "ord": "000",
-   "name": "청주시 수곡배수분구 도시침수예방사업(2단계) 기본 및 실시설계용역[PQ 후 가격입찰]",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "충청북도 청주시",
-   "demand": "충청북도 청주시",
-   "posted": "2026-11-25 14:55:28",
-   "close": "2026-12-01 10:00:00",
-   "open": "2026-12-01 11:00:00",
-   "presmpt": 1068181818.0,
-   "budget": 1175000000.0,
-   "bsis": 1175000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 935241544
-     },
-     {
-      "rate": 100.0,
-      "price": 939941250
-     },
-     {
-      "rate": 100.5,
-      "price": 944640957
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 911743013
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 968139488
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855772&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01852801",
-   "ord": "000",
-   "name": "밀양강 둔치 파크골프장 조성사업 기본 및 실시설계용역 집행계획 및 입찰 재공고(긴급)(가격입찰 후 사업수행능력평가)",
+   "name": "(가칭)고덕6중 신축공사 설계의 경제성(VE) 등 검토용역",
    "cat": "설계",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상남도 밀양시",
-   "demand": "경상남도 밀양시",
-   "posted": "2026-11-25 13:58:33",
-   "close": "2026-12-01 12:00:00",
-   "open": "2026-12-01 13:00:00",
-   "presmpt": 642000000.0,
-   "budget": 706200000.0,
-   "bsis": 706200000.0,
+   "source": "나라장터",
+   "org": "경기도교육청",
+   "demand": "경기도교육청",
+   "posted": "2026-11-25 14:23:42",
+   "close": "2026-12-01 10:00:00",
+   "open": "2026-12-01 11:00:00",
+   "reg_close": "2026-11-30 18:00",
+   "presmpt": 34909091.0,
+   "budget": 38400000.0,
+   "bsis": 38400000.0,
    "bsis_est": true,
    "range": [
     -3.0,
     3.0
    ],
-   "lower": 85.495,
+   "lower": 88.0,
    "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 600746862
-     },
-     {
-      "rate": 100.0,
-      "price": 603765690
-     },
-     {
-      "rate": 100.5,
-      "price": 606784519
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 585652720
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 621878661
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852801&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01835666",
-   "ord": "000",
-   "name": "2026-3차 해외환경프로젝트 타당성조사 지원사업 - 알래스카 CCS 5,000TPD CO2 포집 흡수제 적용성 평가 기술용역",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "현대중공업파워시스템(주)",
-   "demand": "현대중공업파워시스템(주)",
-   "posted": "2026-11-26 16:12:44",
-   "close": "2026-12-01 12:00:00",
-   "open": "2026-12-01 13:00:00",
-   "presmpt": 200000000.0,
-   "budget": 220000000.0,
-   "bsis": 220000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
    "method": "수의(견적)",
    "price_based": true,
    "prices": {
     "targets": [
      {
       "rate": 99.5,
-      "price": 194262805
+      "price": 33623040
      },
      {
       "rate": 100.0,
-      "price": 195239000
+      "price": 33792000
      },
      {
       "rate": 100.5,
-      "price": 196215195
+      "price": 33960960
+     }
+    ],
+    "range_low": {
+     "rate": 97.0,
+     "price": 32778240
+    },
+    "range_high": {
+     "rate": 103.0,
+     "price": 34805760
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852002&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01852042",
+   "ord": "000",
+   "name": "(가칭)고덕14초 신축공사 설계의 경제성(VE) 등 검토용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경기도교육청",
+   "demand": "경기도교육청",
+   "posted": "2026-11-25 14:30:42",
+   "close": "2026-12-01 10:00:00",
+   "open": "2026-12-01 11:00:00",
+   "reg_close": "2026-11-30 18:00",
+   "presmpt": 37818182.0,
+   "budget": 41600000.0,
+   "bsis": 41600000.0,
+   "bsis_est": true,
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "lower": 88.0,
+   "lower_src": "공고",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 36424960
+     },
+     {
+      "rate": 100.0,
+      "price": 36608000
+     },
+     {
+      "rate": 100.5,
+      "price": 36791040
+     }
+    ],
+    "range_low": {
+     "rate": 97.0,
+     "price": 35509760
+    },
+    "range_high": {
+     "rate": 103.0,
+     "price": 37706240
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852042&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01856371",
+   "ord": "000",
+   "name": "다이로운-모아복합센터 건립 건축공사 감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "전북특별자치도 익산시 보건소",
+   "demand": "전북특별자치도 익산시 보건소",
+   "posted": "2026-11-25 17:59:35",
+   "close": "2026-12-01 12:00:00",
+   "open": "2026-12-01 14:00:00",
+   "reg_close": "2026-11-30 18:00",
+   "presmpt": 38773636.0,
+   "budget": 42651000.0,
+   "bsis": 42651000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.0,
+   "lower_src": "공고",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 37345216
+     },
+     {
+      "rate": 100.0,
+      "price": 37532880
+     },
+     {
+      "rate": 100.5,
+      "price": 37720545
      }
     ],
     "range_low": {
      "rate": 98.0,
-     "price": 191334220
+     "price": 36782223
     },
     "range_high": {
      "rate": 102.0,
-     "price": 199143780
+     "price": 38283538
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01835666&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856371&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01853518",
+   "no": "R26BK01856481",
    "ord": "000",
-   "name": "[P.Q후 가격입찰] 수정119안전센터 이전신축 공사 감독권한대행 등 건설사업관리용역",
+   "name": "한림초등학교 석면해체 감리용역 수의계약 안내공고",
    "cat": "감리",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시",
-   "demand": "부산광역시 소방재난본부",
-   "posted": "2026-11-26 09:44:42",
-   "close": "2026-12-02 10:00:00",
-   "open": "2026-12-02 11:00:00",
-   "presmpt": 612727273.0,
-   "budget": 674000000.0,
-   "bsis": 674000000.0,
+   "source": "나라장터",
+   "org": "경상남도교육청 경상남도김해교육지원청",
+   "demand": "경상남도교육청 경상남도김해교육지원청",
+   "posted": "2026-11-25 16:32:45",
+   "close": "2026-12-01 14:00:00",
+   "open": "2026-12-01 15:00:00",
+   "reg_close": "2026-11-30 18:00",
+   "presmpt": 5562727.0,
+   "budget": 6119000.0,
+   "bsis": 6119000.0,
    "bsis_est": true,
    "range": [
     -3.0,
     3.0
    ],
-   "lower": 85.495,
+   "lower": 90.0,
    "lower_src": "공고",
-   "method": "적격심사",
+   "method": "수의(견적)",
    "price_based": true,
    "prices": {
     "targets": [
      {
       "rate": 99.5,
-      "price": 573355119
+      "price": 5479565
      },
      {
       "rate": 100.0,
-      "price": 576236300
+      "price": 5507100
      },
      {
       "rate": 100.5,
-      "price": 579117482
+      "price": 5534636
      }
     ],
     "range_low": {
      "rate": 97.0,
-     "price": 558949211
+     "price": 5341887
     },
     "range_high": {
      "rate": 103.0,
-     "price": 593523389
+     "price": 5672313
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853518&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856481&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01858096",
+   "no": "R26BK01855031",
    "ord": "000",
-   "name": "고양창릉 집단에너지시설 건설공사 설계용역(소방)",
-   "cat": "설계",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국지역난방기술주식회사",
-   "demand": "한국지역난방기술주식회사",
-   "posted": "2026-11-26 10:52:48",
-   "close": "2026-12-02 10:00:00",
-   "open": "2026-12-02 11:00:00",
-   "presmpt": 6954960.0,
-   "budget": 7650456.0,
-   "bsis": 7650456.0,
-   "bsis_est": true,
-   "range": [
-    -10.0,
-    0.0
-   ],
-   "lower": 90.0,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 6850984
-     },
-     {
-      "rate": 100.0,
-      "price": 6885411
-     },
-     {
-      "rate": 100.5,
-      "price": 6919838
-     }
-    ],
-    "range_low": {
-     "rate": 90.0,
-     "price": 6196870
-    },
-    "range_high": {
-     "rate": 100.0,
-     "price": 6885411
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858096&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858166",
-   "ord": "000",
-   "name": "고양창릉 집단에너지시설 건설공사 설계용역(배관)",
-   "cat": "설계",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국지역난방기술주식회사",
-   "demand": "한국지역난방기술주식회사",
-   "posted": "2026-11-26 10:58:43",
-   "close": "2026-12-02 10:00:00",
-   "open": "2026-12-02 11:00:00",
-   "presmpt": 115713147.0,
-   "budget": 127284461.0,
-   "bsis": 127284461.0,
-   "bsis_est": true,
-   "range": [
-    -10.0,
-    0.0
-   ],
-   "lower": 90.0,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 113983235
-     },
-     {
-      "rate": 100.0,
-      "price": 114556015
-     },
-     {
-      "rate": 100.5,
-      "price": 115128795
-     }
-    ],
-    "range_low": {
-     "rate": 90.0,
-     "price": 103100414
-    },
-    "range_high": {
-     "rate": 100.0,
-     "price": 114556015
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858166&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858204",
-   "ord": "000",
-   "name": "광양구역전기사업 기본설계용역 (해수 취·배수)",
-   "cat": "설계",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국지역난방기술주식회사",
-   "demand": "한국지역난방기술주식회사",
-   "posted": "2026-11-26 11:02:46",
-   "close": "2026-12-02 10:00:00",
-   "open": "2026-12-02 11:00:00",
-   "presmpt": 215000000.0,
-   "budget": 236500000.0,
-   "bsis": 236500000.0,
-   "bsis_est": true,
-   "range": [
-    -10.0,
-    0.0
-   ],
-   "lower": 90.0,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 211785750
-     },
-     {
-      "rate": 100.0,
-      "price": 212850000
-     },
-     {
-      "rate": 100.5,
-      "price": 213914250
-     }
-    ],
-    "range_low": {
-     "rate": 90.0,
-     "price": 191565000
-    },
-    "range_high": {
-     "rate": 100.0,
-     "price": 212850000
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858204&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858606",
-   "ord": "000",
-   "name": "해보 중블록 노후상수관망 정비사업 기본 및 실시설계 용역(지명경쟁입찰)",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 함평군",
-   "demand": "전남광주통합특별시 함평군",
-   "posted": "2026-11-26 13:23:11",
-   "close": "2026-12-02 10:00:00",
-   "open": "2026-12-02 11:00:00",
-   "presmpt": 2378290909.0,
-   "budget": 2616120000.0,
-   "bsis": 2616120000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2082301369
-     },
-     {
-      "rate": 100.0,
-      "price": 2092765194
-     },
-     {
-      "rate": 100.5,
-      "price": 2103229020
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 2029982239
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 2155548150
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858606&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858688",
-   "ord": "000",
-   "name": "손불(양재천), 대동(정창천) 개선·재해복구사업 통합건설사업관리 용역 (지명경쟁입찰)",
+   "name": "(긴급)신둔초 공간재구조화 리모델링공사 상주감리용역",
    "cat": "감리",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 함평군",
-   "demand": "전남광주통합특별시 함평군",
-   "posted": "2026-11-26 13:30:18",
+   "source": "나라장터",
+   "org": "경기도교육청 경기도이천교육지원청",
+   "demand": "경기도교육청 경기도이천교육지원청",
+   "posted": "2026-11-25 14:19:32",
    "close": "2026-12-02 10:00:00",
    "open": "2026-12-02 11:00:00",
-   "presmpt": 843636364.0,
-   "budget": 928000000.0,
-   "bsis": 928000000.0,
+   "reg_close": "2026-12-01 18:00",
+   "presmpt": 193985455.0,
+   "budget": 213384000.0,
+   "bsis": 213384000.0,
    "bsis_est": true,
    "range": [
     -3.0,
     3.0
    ],
-   "lower": 85.495,
+   "lower": 87.745,
    "lower_src": "공고",
    "method": "적격심사",
    "price_based": true,
@@ -589,101 +498,161 @@
     "targets": [
      {
       "rate": 99.5,
-      "price": 789426632
+      "price": 186297622
      },
      {
       "rate": 100.0,
-      "price": 793393600
+      "price": 187233791
      },
      {
       "rate": 100.5,
-      "price": 797360568
+      "price": 188169960
      }
     ],
     "range_low": {
      "rate": 97.0,
-     "price": 769591792
+     "price": 181616778
     },
     "range_high": {
      "rate": 103.0,
-     "price": 817195408
+     "price": 192850805
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858688&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855031&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01856455",
+   "no": "R26BK01856382",
    "ord": "000",
-   "name": "[PQ후 가격입찰]장양리 시내버스 공영차고지 확장 설계용역",
-   "cat": "설계",
+   "name": "임호중학교 석면해체 감리용역 수의계약 안내 공고",
+   "cat": "감리",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "강원특별자치도 원주시",
-   "demand": "강원특별자치도 원주시",
-   "posted": "2026-11-26 09:32:11",
-   "close": "2026-12-02 14:00:00",
-   "open": "2026-12-02 15:00:00",
-   "presmpt": 171681818.0,
-   "budget": 188850000.0,
-   "bsis": 188850000.0,
+   "source": "나라장터",
+   "org": "경상남도교육청 경상남도김해교육지원청",
+   "demand": "경상남도교육청 경상남도김해교육지원청",
+   "posted": "2026-11-25 16:12:43",
+   "close": "2026-12-02 10:00:00",
+   "open": "2026-12-02 11:00:00",
+   "reg_close": "2026-12-01 18:00",
+   "presmpt": 10962727.0,
+   "budget": 12059000.0,
+   "bsis": 12059000.0,
    "bsis_est": true,
    "range": [
     -3.0,
     3.0
    ],
-   "lower": 86.745,
+   "lower": 90.0,
    "lower_src": "공고",
-   "method": "적격심사",
+   "method": "수의(견적)",
    "price_based": true,
    "prices": {
     "targets": [
      {
       "rate": 99.5,
-      "price": 162998843
+      "price": 10798835
      },
      {
       "rate": 100.0,
-      "price": 163817933
+      "price": 10853100
      },
      {
       "rate": 100.5,
-      "price": 164637023
+      "price": 10907366
      }
     ],
     "range_low": {
      "rate": 97.0,
-     "price": 158903395
+     "price": 10527507
     },
     "range_high": {
      "rate": 103.0,
-     "price": 168732471
+     "price": 11178693
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856455&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856382&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01857157",
+   "no": "R26BK01856484",
    "ord": "000",
-   "name": "울산공항 관리동 및 장비고 신축공사 안전점검 수행기관 지정 공고",
+   "name": "관동중학교 석면해체 감리용역 수의계약 안내 공고",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경상남도교육청 경상남도김해교육지원청",
+   "demand": "경상남도교육청 경상남도김해교육지원청",
+   "posted": "2026-11-25 16:34:46",
+   "close": "2026-12-02 10:00:00",
+   "open": "2026-12-02 11:00:00",
+   "reg_close": "2026-12-01 18:00",
+   "presmpt": 14617272.0,
+   "budget": 16078999.0,
+   "bsis": 16078999.0,
+   "bsis_est": true,
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "lower": 90.0,
+   "lower_src": "공고",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 14398744
+     },
+     {
+      "rate": 100.0,
+      "price": 14471100
+     },
+     {
+      "rate": 100.5,
+      "price": 14543455
+     }
+    ],
+    "range_low": {
+     "rate": 97.0,
+     "price": 14036967
+    },
+    "range_high": {
+     "rate": 103.0,
+     "price": 14905233
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856484&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01856832",
+   "ord": "000",
+   "name": "통영시 도동항 어촌신활력증진사업 건축설계용역",
    "cat": "설계",
    "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "한국공항공사",
-   "demand": "한국공항공사",
-   "posted": "2026-11-25 19:57:01",
-   "close": "2026-12-03 10:00:00",
-   "open": "2026-12-03 11:00:00",
-   "presmpt": 3930000.0,
-   "budget": 4323000.0,
-   "bsis": 4323000.0,
+   "source": "나라장터",
+   "org": "한국어촌어항공단",
+   "demand": "한국어촌어항공단",
+   "posted": "2026-11-25 17:36:56",
+   "close": "2026-12-02 10:00:00",
+   "open": "2026-12-02 11:00:00",
+   "reg_close": "2026-12-01 18:00",
+   "presmpt": 90736364.0,
+   "budget": 99810000.0,
+   "bsis": 99810000.0,
    "bsis_est": true,
    "range": [
     -2.0,
@@ -697,215 +666,55 @@
     "targets": [
      {
       "rate": 99.5,
-      "price": 3774251
+      "price": 87140394
      },
      {
       "rate": 100.0,
-      "price": 3793217
+      "price": 87578285
      },
      {
       "rate": 100.5,
-      "price": 3812183
+      "price": 88016176
      }
     ],
     "range_low": {
      "rate": 98.0,
-     "price": 3717353
+     "price": 85826719
     },
     "range_high": {
      "rate": 102.0,
-     "price": 3869081
+     "price": 89329851
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857157&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856832&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01856528",
+   "no": "R26BK01855839",
    "ord": "000",
-   "name": "광역분기점~석실가압장 송수관로 확충사업 건설사업관리용역 지명경쟁 입찰 공고",
-   "cat": "감리",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "충청북도 청주시",
-   "demand": "충청북도 청주시",
-   "posted": "2026-11-25 16:41:27",
-   "close": "2026-12-03 10:00:00",
-   "open": "2026-12-03 11:00:00",
-   "presmpt": 1260636364.0,
-   "budget": 1386700000.0,
-   "bsis": 1386700000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1103744212
-     },
-     {
-      "rate": 100.0,
-      "price": 1109290665
-     },
-     {
-      "rate": 100.5,
-      "price": 1114837119
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 1076011946
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 1142569385
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856528&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01857448",
-   "ord": "000",
-   "name": "[P.Q 후 가격입찰] 수영만 요트경기장 재개발 민간투자사업 감독 권한대행 등 건설사업관리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시",
-   "demand": "부산광역시 건설본부",
-   "posted": "2026-11-27 10:35:44",
-   "close": "2026-12-03 10:00:00",
-   "open": "2026-12-03 11:00:00",
-   "presmpt": 7294545455.0,
-   "budget": 8024000000.0,
-   "bsis": 8024000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 6386704806
-     },
-     {
-      "rate": 100.0,
-      "price": 6418798800
-     },
-     {
-      "rate": 100.5,
-      "price": 6450892794
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 6226234836
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 6611362764
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857448&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01860664",
-   "ord": "000",
-   "name": "십리대밭교 보행환경디자인사업 감독권한대행 등 건설사업관리용역(긴급)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "울산광역시",
-   "demand": "울산광역시",
-   "posted": "2026-11-27 18:01:21",
-   "close": "2026-12-03 10:00:00",
-   "open": "2026-12-03 14:00:00",
-   "presmpt": 351202727.0,
-   "budget": 386323000.0,
-   "bsis": 386323000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 86.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 333440307
-     },
-     {
-      "rate": 100.0,
-      "price": 335115887
-     },
-     {
-      "rate": 100.5,
-      "price": 336791466
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 328413569
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 341818205
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860664&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861340",
-   "ord": "000",
-   "name": "섬진강 레인보우워크(전망대) 설치사업 감독권한대행 등 건설사업관리 용역(P.Q후 가격 입찰)(긴급)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 구례군",
-   "demand": "전남광주통합특별시 구례군",
-   "posted": "2026-11-27 16:09:41",
+   "name": "(재공고)녹색건축실 그린리모델링 사업 관련 사무기기 임차",
+   "cat": "설계",
+   "group": "기타",
+   "source": "나라장터",
+   "org": "국토안전관리원",
+   "demand": "국토안전관리원",
+   "posted": "2026-11-25 14:50:31",
    "close": "2026-12-03 12:00:00",
    "open": "2026-12-03 13:00:00",
-   "presmpt": 1465454545.0,
-   "budget": 1612000000.0,
-   "bsis": 1612000000.0,
+   "reg_close": "2026-12-02 18:00",
+   "presmpt": 178129240.0,
+   "budget": 195942164.0,
+   "bsis": 195942164.0,
    "bsis_est": true,
    "range": [
     -2.0,
     2.0
    ],
-   "lower": 79.995,
+   "lower": 86.245,
    "lower_src": "공고",
    "method": "적격심사",
    "price_based": true,
@@ -913,263 +722,49 @@
     "targets": [
      {
       "rate": 99.5,
-      "price": 1283071803
+      "price": 168145368
      },
      {
       "rate": 100.0,
-      "price": 1289519400
+      "price": 168990320
      },
      {
       "rate": 100.5,
-      "price": 1295966997
+      "price": 169835271
      }
     ],
     "range_low": {
      "rate": 98.0,
-     "price": 1263729012
+     "price": 165610513
     },
     "range_high": {
      "rate": 102.0,
-     "price": 1315309788
+     "price": 172370126
     }
    },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861340&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855839&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01854550",
-   "ord": "001",
-   "name": "제2서해대교 건설 외 2건 사전타당성조사 용역[가격입찰 후 PQ]",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "충청남도 당진시",
-   "demand": "충청남도 당진시",
-   "posted": "2026-11-25 13:15:52",
-   "close": "2026-12-04 10:00:00",
-   "open": "2026-12-04 11:00:00",
-   "presmpt": 258909091.0,
-   "budget": 284800000.0,
-   "bsis": 284800000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 86.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 245814512
-     },
-     {
-      "rate": 100.0,
-      "price": 247049760
-     },
-     {
-      "rate": 100.5,
-      "price": 248285009
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 239638268
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 254461253
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854550&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01857841",
+   "no": "R26BK01848338",
    "ord": "000",
-   "name": "모도·금호도 도서식수원 개발사업(해저관로) 기본 및 실시설계용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 진도군",
-   "demand": "전남광주통합특별시 진도군",
-   "posted": "2026-11-26 10:22:27",
-   "close": "2026-12-04 14:00:00",
-   "open": "2026-12-04 15:00:00",
-   "presmpt": 768636364.0,
-   "budget": 845500000.0,
-   "bsis": 845500000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 85.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 719245924
-     },
-     {
-      "rate": 100.0,
-      "price": 722860225
-     },
-     {
-      "rate": 100.5,
-      "price": 726474527
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 701174419
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 744546032
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857841&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858587",
-   "ord": "000",
-   "name": "[사업수행능력평가 후 가격입찰 공고]레저케이션 관광스테이 조성사업 건설사업관리 용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 곡성군",
-   "demand": "전남광주통합특별시 곡성군",
-   "posted": "2026-11-26 13:41:56",
-   "close": "2026-12-04 14:00:00",
-   "open": "2026-12-04 15:00:00",
-   "presmpt": 1409469091.0,
-   "budget": 1550416000.0,
-   "bsis": 1550416000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1234054003
-     },
-     {
-      "rate": 100.0,
-      "price": 1240255280
-     },
-     {
-      "rate": 100.5,
-      "price": 1246456556
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 1203047621
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 1277462938
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858587&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858365",
-   "ord": "000",
-   "name": "삼호2배수지 설치공사 건설사업관리용역(PQ 후 가격 입찰)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전남광주통합특별시 영암군 수도사업소",
-   "demand": "전남광주통합특별시 영암군 수도사업소",
-   "posted": "2026-11-26 14:22:03",
-   "close": "2026-12-04 14:00:00",
-   "open": "2026-12-04 15:00:00",
-   "presmpt": 2464545455.0,
-   "budget": 2711000000.0,
-   "bsis": 2711000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2157821128
-     },
-     {
-      "rate": 100.0,
-      "price": 2168664450
-     },
-     {
-      "rate": 100.5,
-      "price": 2179507773
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 2103604517
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 2233724384
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858365&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01854406",
-   "ord": "000",
-   "name": "2026년 한국지식재산연구원 기본연구 최종보고서 발간",
+   "name": "「신청사 건립 타당성 조사 및 기본구상 용역」 중 건축 기본구상 및 총사업비 추정 부문 용역",
    "cat": "연구",
    "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국지식재산연구원",
-   "demand": "한국지식재산연구원",
-   "posted": "2026-11-25 09:44:22",
-   "close": "2026-12-07 10:00:00",
-   "open": "2026-12-07 11:00:00",
-   "presmpt": 31818182.0,
-   "budget": 35000000.0,
-   "bsis": 35000000.0,
+   "source": "나라장터",
+   "org": "재단법인 대구정책연구원",
+   "demand": "재단법인 대구정책연구원",
+   "posted": "2026-11-23 14:09:55",
+   "close": "2026-12-07 17:00:00",
+   "open": "2026-12-07 18:00:00",
+   "reg_close": "2026-12-06 18:00",
+   "presmpt": 58500000.0,
+   "budget": 65000000.0,
+   "bsis": 65000000.0,
    "bsis_est": true,
    "range": [
     -2.0,
@@ -1180,326 +775,10 @@
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854406&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855985",
-   "ord": "000",
-   "name": "「라오스 화학물질 안전 역량 강화 사업」 교육센터 건설사업관리 PMC 용역",
-   "cat": "감리",
-   "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "한국환경공단",
-   "demand": "한국환경공단",
-   "posted": "2026-11-25 15:23:10",
-   "close": "2026-12-07 10:00:00",
-   "open": "2026-12-07 11:00:00",
-   "presmpt": 4355972000.0,
-   "budget": 4355972000.0,
-   "bsis": 4355972000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 81.995,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855985&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01860301",
-   "ord": "000",
-   "name": "양식 생사료 관리 방안 연구용역",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "해양수산부",
-   "demand": "해양수산부",
-   "posted": "2026-11-26 18:19:22",
-   "close": "2026-12-07 10:00:00",
-   "open": "2026-12-07 11:00:00",
-   "presmpt": 81818182.0,
-   "budget": 90000000.0,
-   "bsis": 90000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860301&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862819",
-   "ord": "000",
-   "name": "[PQ 후 가격입찰] 봉화군 골프연습장 건립사업 건설사업관리 용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 봉화군 체육시설사업소",
-   "demand": "경상북도 봉화군 체육시설사업소",
-   "posted": "2026-11-27 16:53:53",
-   "close": "2026-12-07 10:00:00",
-   "open": "2026-12-07 11:00:00",
-   "presmpt": 1428181818.0,
-   "budget": 1571000000.0,
-   "bsis": 1571000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1250437843
-     },
-     {
-      "rate": 100.0,
-      "price": 1256721450
-     },
-     {
-      "rate": 100.5,
-      "price": 1263005058
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 1231587021
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 1281855879
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862819&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855248",
-   "ord": "000",
-   "name": "한국은행 통합 업무정보관리 시스템(ECM)구축 사업에 대한 감리사업",
-   "cat": "감리",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국은행",
-   "demand": "한국은행",
-   "posted": "2026-11-25 13:24:07",
-   "close": "2026-12-07 11:00:00",
-   "open": "2026-12-07 12:00:00",
-   "presmpt": 181818182.0,
-   "budget": 200000000.0,
-   "bsis": 200000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855248&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01859905",
-   "ord": "000",
-   "name": "동국대학교 생성형 AI 의존의 유발요인과 영향에 관한 국가 간 비교 연구 용역",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "동국대학교 산학협력단",
-   "demand": "동국대학교 산학협력단",
-   "posted": "2026-11-26 16:50:59",
-   "close": "2026-12-07 11:00:00",
-   "open": "2026-12-07 12:00:00",
-   "presmpt": 27272727.0,
-   "budget": 30000000.0,
-   "bsis": 30000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859905&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855621",
-   "ord": "000",
-   "name": "건설공사 안전점검 수행기관 지정 공고[용인반도체클러스터 일반산업단지 공동주택용지 D2BL 공동주택 신축공사]",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경기도 용인시",
-   "demand": "경기도 용인시",
-   "posted": "2026-11-25 14:21:09",
-   "close": "2026-12-07 11:00:00",
-   "open": "2026-12-07 14:00:00",
-   "presmpt": 174732354.0,
-   "budget": 192205589.0,
-   "bsis": 192205589.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 90.0,
-   "lower_src": "공고",
-   "method": "제한경쟁 안전점검수행기관지정-관리규정외 수기심사(총점입력) 전자입찰",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 172120105
-     },
-     {
-      "rate": 100.0,
-      "price": 172985031
-     },
-     {
-      "rate": 100.5,
-      "price": 173849956
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 169525330
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 176444731
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855621&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01854581",
-   "ord": "000",
-   "name": "초등학교 체육교육의 전문성 강화를 위한 정책과제 연구 ",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "교육부",
-   "demand": "교육부",
-   "posted": "2026-11-25 10:42:07",
-   "close": "2026-12-07 12:00:00",
-   "open": "2026-12-07 13:00:00",
-   "presmpt": 27272727.0,
-   "budget": 30000000.0,
-   "bsis": 30000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854581&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01852993",
-   "ord": "000",
-   "name": "주택건설공사 감리자(건축) 모집 공고[화성동탄(2) B12블록]",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경기도 화성시",
-   "demand": "경기도 화성시",
-   "posted": "2026-11-26 16:19:28",
-   "close": "2026-12-07 12:00:00",
-   "open": "2026-12-07 14:00:00",
-   "presmpt": 1569024367.0,
-   "budget": 1725926804.0,
-   "bsis": 1725926804.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 84.95,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1458843946
-     },
-     {
-      "rate": 100.0,
-      "price": 1466174820
-     },
-     {
-      "rate": 100.5,
-      "price": 1473505695
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 1436851324
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 1495498317
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "건축사사무소/4817 / 건설엔지니어링업(설계,사업관리-건설사업관리)/4969 / [건설엔지니어링업(종합)/4966],[건설엔지니어링업(설계,사업관리-일반)/4967]",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852993&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01848338&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
@@ -1509,12 +788,13 @@
    "name": "[일반용역,37번]질병관리청 본청 청사 증축사업 건축기획업무 용역",
    "cat": "설계",
    "group": "국가기관",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "질병관리청",
    "demand": "질병관리청",
    "posted": "2026-11-26 14:11:16",
    "close": "2026-12-08 10:00:00",
    "open": "2026-12-08 11:00:00",
+   "reg_close": "2026-12-07 18:00",
    "presmpt": 55909091.0,
    "budget": 61500000.0,
    "bsis": 61500000.0,
@@ -1528,40 +808,10 @@
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
+   "region": "전국",
+   "local": false,
    "license": "건축사사무소/4817",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858549&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861900",
-   "ord": "000",
-   "name": "한국과학기술연구원 체육시설 관리용역계약",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국과학기술연구원",
-   "demand": "한국과학기술연구원",
-   "posted": "2026-11-27 13:59:39",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "presmpt": 51754545.0,
-   "budget": 56930000.0,
-   "bsis": 56930000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861900&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
@@ -1571,12 +821,13 @@
    "name": "연암공과대학교 중장기 교육인프라 구축 계획 수립 연구 용역",
    "cat": "연구",
    "group": "기타",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "연암공과대학교산학협력단",
    "demand": "연암공과대학교산학협력단",
    "posted": "2026-11-27 15:09:06",
    "close": "2026-12-08 10:00:00",
    "open": "2026-12-08 11:00:00",
+   "reg_close": "2026-12-07 18:00",
    "presmpt": 50000000.0,
    "budget": 55000000.0,
    "bsis": 55000000.0,
@@ -1590,272 +841,10 @@
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862319&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01857414",
-   "ord": "001",
-   "name": "선수촌 부대시설 조성공사 감독권한대행 등 통합 건설사업관리용역 가격입찰공고",
-   "cat": "감리",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "재단법인2027충청권하계세계대학경기대회조직위원회",
-   "demand": "재단법인2027충청권하계세계대학경기대회조직위원회",
-   "posted": "2026-11-26 08:24:23",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "presmpt": 1712300000.0,
-   "budget": 1883530000.0,
-   "bsis": 1883530000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1499196175
-     },
-     {
-      "rate": 100.0,
-      "price": 1506729824
-     },
-     {
-      "rate": 100.5,
-      "price": 1514263473
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 1461527929
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 1551931719
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857414&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861282",
-   "ord": "000",
-   "name": "치산지구 외 1개소 급경사지 붕괴위험지역 정비사업 기본 및 실시설계 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 영천시",
-   "demand": "경상북도 영천시",
-   "posted": "2026-11-27 10:45:14",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "presmpt": 649945455.0,
-   "budget": 714940000.0,
-   "bsis": 714940000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 85.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 608181764
-     },
-     {
-      "rate": 100.0,
-      "price": 611237953
-     },
-     {
-      "rate": 100.5,
-      "price": 614294143
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 599013194
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 623462713
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861282&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01863268",
-   "ord": "000",
-   "name": "국방기술진흥연구소 ESG 경영체계 수립 연구",
-   "cat": "연구",
-   "group": "국방",
-   "source": "자체조달 연계",
-   "org": "국방기술진흥연구소",
-   "demand": "국방기술진흥연구소",
-   "posted": "2026-11-27 19:29:53",
-   "close": "2026-12-08 11:00:00",
-   "open": "2026-12-08 12:00:00",
-   "presmpt": 72727273.0,
-   "budget": 80000000.0,
-   "bsis": 80000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863268&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01860949",
-   "ord": "000",
-   "name": "경상국립대학교 대학원 교육과정 체계 개편과 질 관리 체계 구축 연구용역",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "경상국립대학교",
-   "demand": "경상국립대학교",
-   "posted": "2026-11-27 10:39:07",
-   "close": "2026-12-08 12:00:00",
-   "open": "2026-12-08 13:00:00",
-   "presmpt": 81818182.0,
-   "budget": 90000000.0,
-   "bsis": 90000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860949&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862142",
-   "ord": "000",
-   "name": "탄소중립사회 전환을 위한 국가 온실가스 감축경로 관리방안 연구 재공고",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "기후에너지환경부 온실가스종합정보센터",
-   "demand": "기후에너지환경부 온실가스종합정보센터",
-   "posted": "2026-11-27 14:36:51",
-   "close": "2026-12-08 12:00:00",
-   "open": "2026-12-08 13:00:00",
-   "presmpt": 115454545.0,
-   "budget": 127000000.0,
-   "bsis": 127000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862142&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01863126",
-   "ord": "000",
-   "name": "2026년 수요응답형대중교통시스템 목표시스템 전환 고도화 2차년도 감리 용역",
-   "cat": "감리",
-   "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "한국교통안전공단",
-   "demand": "한국교통안전공단",
-   "posted": "2026-11-27 19:02:54",
-   "close": "2026-12-08 12:00:00",
-   "open": "2026-12-15 14:00:00",
-   "presmpt": 65454545.0,
-   "budget": 72000000.0,
-   "bsis": 72000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863126&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855399",
-   "ord": "000",
-   "name": "우송대학교 Culinary AX 특성화 추진 전략 연구 용역",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "우송대학교",
-   "demand": "우송대학교",
-   "posted": "2026-11-25 13:42:54",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "presmpt": 45454545.0,
-   "budget": 50000000.0,
-   "bsis": 50000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855399&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
@@ -1865,12 +854,13 @@
    "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
    "cat": "설계",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "경기도 수원시",
    "demand": "경기도 수원시",
    "posted": "2026-11-27 11:28:33",
    "close": "2026-12-08 16:00:00",
    "open": "2026-12-08 17:00:00",
+   "reg_close": "2026-12-07 18:00",
    "presmpt": 90909091.0,
    "budget": 100000000.0,
    "bsis": 100000000.0,
@@ -1884,8 +874,9 @@
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861411&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
@@ -1896,12 +887,13 @@
    "name": "화성시 산업안전 문화공간 조성사업 디자인 및 실시설계 용역",
    "cat": "설계",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "경기도 화성시",
    "demand": "경기도 화성시",
    "posted": "2026-11-26 09:51:35",
    "close": "2026-12-08 16:00:00",
    "open": "2026-12-08 17:00:00",
+   "reg_close": "2026-12-07 18:00",
    "presmpt": 49472727.0,
    "budget": 54420000.0,
    "bsis": 54420000.0,
@@ -1915,998 +907,10 @@
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857654&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01863285",
-   "ord": "000",
-   "name": "과천다운 도시공간계획 기본구상 수립 용역(협상)",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경기도 과천시",
-   "demand": "경기도 과천시",
-   "posted": "2026-11-27 19:51:08",
-   "close": "2026-12-08 17:00:00",
-   "open": "2026-12-08 18:00:00",
-   "presmpt": 272727273.0,
-   "budget": 300000000.0,
-   "bsis": 300000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863285&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861389",
-   "ord": "000",
-   "name": "26-D-00부대 설계용역(B566)",
-   "cat": "설계",
-   "group": "국방",
-   "source": "자체조달 연계",
-   "org": "국방부 국군재정관리단",
-   "demand": "국방부 국군재정관리단",
-   "posted": "2026-11-27 15:55:12",
-   "close": "2026-12-09 10:00:00",
-   "open": "2026-12-09 11:00:00",
-   "presmpt": 3941037078.0,
-   "budget": 4376062000.0,
-   "bsis": 4376062000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 77.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 3396044010
-     },
-     {
-      "rate": 100.0,
-      "price": 3413109557
-     },
-     {
-      "rate": 100.5,
-      "price": 3430175105
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 3344847366
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 3481371749
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861389&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858670",
-   "ord": "000",
-   "name": "주택건설공사 감리자(건축) 모집 공고(명륜2구역 재건축 정비사업)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시 동래구",
-   "demand": "부산광역시 동래구",
-   "posted": "2026-11-26 14:05:39",
-   "close": "2026-12-14 12:00:00",
-   "open": "2026-12-14 14:00:00",
-   "presmpt": 4715793000.0,
-   "budget": 5187372300.0,
-   "bsis": 5187372300.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 80.45,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 4152374811
-     },
-     {
-      "rate": 100.0,
-      "price": 4173241016
-     },
-     {
-      "rate": 100.5,
-      "price": 4194107221
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 4048043785
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 4298438246
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858670&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01859054",
-   "ord": "000",
-   "name": "주택건설공사 감리자(전기) 모집 공고(명륜2구역 재건축정비사업)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시 동래구",
-   "demand": "부산광역시 동래구",
-   "posted": "2026-11-26 14:33:37",
-   "close": "2026-12-14 12:00:00",
-   "open": "2026-12-14 14:00:00",
-   "presmpt": 771573000.0,
-   "budget": 848730300.0,
-   "bsis": 848730300.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 82.95,
-   "lower_src": "공고",
-   "method": "최저가",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 700501675
-     },
-     {
-      "rate": 100.0,
-      "price": 704021784
-     },
-     {
-      "rate": 100.5,
-      "price": 707541893
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 682901131
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 725142438
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859054&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862151",
-   "ord": "000",
-   "name": "(가칭)의료바이오센터 기본구상 및 타당성 조사 용역",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "제주국제자유도시개발센터",
-   "demand": "제주국제자유도시개발센터",
-   "posted": "2026-11-27 14:54:49",
-   "close": "2026-12-15 17:00:00",
-   "open": "2026-12-15 18:00:00",
-   "presmpt": 96049091.0,
-   "budget": 105654000.0,
-   "bsis": 105654000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "학술.연구용역/1169 / 건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862151&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01863245",
-   "ord": "000",
-   "name": "시험통제센터 증축 설계용역",
-   "cat": "설계",
-   "group": "국방",
-   "source": "자체조달 연계",
-   "org": "국방과학연구소",
-   "demand": "국방과학연구소",
-   "posted": "2026-11-27 19:17:14",
-   "close": "2026-12-16 10:00:00",
-   "open": "2026-12-16 11:00:00",
-   "presmpt": 731909090.0,
-   "budget": 805100000.0,
-   "bsis": 805100000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 700900134
-     },
-     {
-      "rate": 100.0,
-      "price": 704422245
-     },
-     {
-      "rate": 100.5,
-      "price": 707944357
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 690333801
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 718510690
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863245&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861686",
-   "ord": "000",
-   "name": "도림천 유지용수 정비 기본 및 실시설계 건설사업관리(설계단계) 용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "서울특별시",
-   "demand": "서울특별시",
-   "posted": "2026-11-27 13:12:04",
-   "close": "2026-12-16 12:00:00",
-   "open": "2026-12-16 13:00:00",
-   "presmpt": 257036364.0,
-   "budget": 282740000.0,
-   "bsis": 282740000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 86.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 244036499
-     },
-     {
-      "rate": 100.0,
-      "price": 245262813
-     },
-     {
-      "rate": 100.5,
-      "price": 246489128
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 237904929
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 252620698
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861686&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01859089",
-   "ord": "000",
-   "name": "MVDC 통합관제센터(TOC) 건축 및 테스트베드 기반조성 기본 및 실시설계용역",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "조달청",
-   "demand": "한국전기연구원",
-   "posted": "2026-11-26 17:30:25",
-   "close": "2026-12-17 10:00:00",
-   "open": "2026-12-17 11:00:00",
-   "presmpt": 291508182.0,
-   "budget": 320659000.0,
-   "bsis": 320659000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 283145986
-     },
-     {
-      "rate": 100.0,
-      "price": 284568830
-     },
-     {
-      "rate": 100.5,
-      "price": 285991674
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 278877453
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 290260207
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "설계업(전문설계1종)/1106 / [설계업(종합설계)/1105] / 기술사사무소(정보통신)/1320 / 일반소방시설설계업(기계)/1490 / [전문소방시설설계업/1489] / 일반소방시설설계업(전기)/1491 / 엔지니어링사업(정보통신)/3572 / 건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859089&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855297",
-   "ord": "000",
-   "name": "강동하남남양주선 광역철도 1공구 건설공사 감독 권한대행 등 건설사업관리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "서울특별시",
-   "demand": "서울특별시 도시기반시설본부",
-   "posted": "2026-11-25 13:17:12",
-   "close": "2026-12-22 10:00:00",
-   "open": "2026-12-22 11:00:00",
-   "presmpt": 6377272727.0,
-   "budget": 7015000000.0,
-   "bsis": 7015000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 5583591004
-     },
-     {
-      "rate": 100.0,
-      "price": 5611649250
-     },
-     {
-      "rate": 100.5,
-      "price": 5639707497
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 5443299773
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 5779998728
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855297&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01857604",
-   "ord": "000",
-   "name": "백학지구 중소규모 치수능력확대사업 기본 및 세부설계 용역",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "한국농어촌공사 경북지역본부",
-   "demand": "한국농어촌공사 경북지역본부",
-   "posted": "2026-11-26 09:55:39",
-   "close": "2026-12-22 10:00:00",
-   "open": "2026-12-22 11:00:00",
-   "presmpt": 449820000.0,
-   "budget": 494802000.0,
-   "bsis": 494802000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 436916475
-     },
-     {
-      "rate": 100.0,
-      "price": 439112035
-     },
-     {
-      "rate": 100.5,
-      "price": 441307596
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 430329795
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 447894276
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857604&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858308",
-   "ord": "000",
-   "name": "신둔면 농촌중심지활성화사업 기본계획 수립 용역",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "한국농어촌공사 경기지역본부",
-   "demand": "한국농어촌공사 경기지역본부",
-   "posted": "2026-11-27 10:27:35",
-   "close": "2027-01-07 10:00:00",
-   "open": "2027-01-07 11:00:00",
-   "presmpt": 300000000.0,
-   "budget": 330000000.0,
-   "bsis": 330000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "학술.연구용역/1169 / 건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858308&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01854511",
-   "ord": "000",
-   "name": "프로테오믹스 분석을 통한 환경노출 심혈관질환 위험 바이오마커 발굴 연구 용역업체 선정",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "경희대학교 산학협력단 서울캠퍼스산학협력단",
-   "demand": "경희대학교 산학협력단 서울캠퍼스산학협력단",
-   "posted": "2026-11-25 10:01:07",
-   "close": "",
-   "open": "2026-12-10 11:00:00",
-   "presmpt": 90909091.0,
-   "budget": 100000000.0,
-   "bsis": 100000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01854511&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01856913",
-   "ord": "000",
-   "name": "금오시장 일원 도시재생사업 노인 일자리 창출 프로그램 연구용역",
-   "cat": "연구",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 구미시",
-   "demand": "경상북도 구미시",
-   "posted": "2026-11-25 17:56:35",
-   "close": "",
-   "open": "2026-12-07 18:00:00",
-   "presmpt": 54545455.0,
-   "budget": 60000000.0,
-   "bsis": 60000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856913&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858651",
-   "ord": "000",
-   "name": "초광역 기반 전략산업 육성 체계 구축을 위한 법규제 개선방안 연구 ",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "한국산업기술진흥원",
-   "demand": "한국산업기술진흥원",
-   "posted": "2026-11-26 13:25:48",
-   "close": "",
-   "open": "2026-12-08 12:00:00",
-   "presmpt": 88181818.0,
-   "budget": 97000000.0,
-   "bsis": 97000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858651&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01841675",
-   "ord": "000",
-   "name": "보령 충청수영성 세계유산 등재 기초조사 및 잠정목록 등재신청서 작성 용역",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "충청남도 보령시",
-   "demand": "충청남도 보령시",
-   "posted": "2026-11-26 19:16:57",
-   "close": "",
-   "open": "2026-12-07 18:00:00",
-   "presmpt": 272727272.0,
-   "budget": 300000000.0,
-   "bsis": 300000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01841675&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861235",
-   "ord": "000",
-   "name": "양식수산물재해보험 보험요율산출 연구",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "수협중앙회",
-   "demand": "수협중앙회",
-   "posted": "2026-11-27 10:43:31",
-   "close": "",
-   "open": "2026-12-23 15:00:00",
-   "presmpt": 363636364.0,
-   "budget": 400000000.0,
-   "bsis": 400000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861235&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862633",
-   "ord": "000",
-   "name": "삼성꿈장학재단 2주기 장학생 성장과 변화 에 대한 메타 분석 연구(Ⅸ)",
-   "cat": "연구",
-   "group": "기타",
-   "source": "자체조달 연계",
-   "org": "(재)삼성꿈장학재단",
-   "demand": "(재)삼성꿈장학재단",
-   "posted": "2026-11-27 16:12:39",
-   "close": "",
-   "open": "2026-12-14 16:00:00",
-   "presmpt": 27272727.0,
-   "budget": 30000000.0,
-   "bsis": 30000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862633&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862822",
-   "ord": "000",
-   "name": "안동시 먹거리통합지원센터 및 로컬푸드 직매장 설치 타당성조사 용역(협상)",
-   "cat": "연구",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 안동시",
-   "demand": "경상북도 안동시",
-   "posted": "2026-11-27 17:04:56",
-   "close": "",
-   "open": "2026-12-08 10:00:00",
-   "presmpt": 90909091.0,
-   "budget": 100000000.0,
-   "bsis": 100000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862822&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01851136",
-   "ord": "000",
-   "name": "명곡 자연재해위험개선지구 정비사업 기본 및 실시설계용역 사업수행능력평가서 제출안내 공고",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "자체조달 연계",
-   "org": "충청남도 공주시",
-   "demand": "충청남도 공주시",
-   "posted": "2026-11-25 06:13:44",
-   "close": "",
-   "open": "2026-12-11 18:00:00",
-   "presmpt": 2987000000.0,
-   "budget": 3285700000.0,
-   "bsis": 3285700000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2615253737
-     },
-     {
-      "rate": 100.0,
-      "price": 2628395715
-     },
-     {
-      "rate": 100.5,
-      "price": 2641537694
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 2575827801
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 2680963630
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851136&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01849078",
-   "ord": "001",
-   "name": "인천광역시 선수촌 장창선 체육관(다목적 훈련장) 건립사업 감독 권한대행 등 건설사업관리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "인천광역시 종합건설본부",
-   "demand": "인천광역시 종합건설본부",
-   "posted": "2026-11-25 09:24:11",
-   "close": "",
-   "open": "2026-12-07 17:00:00",
-   "presmpt": 1972400000.0,
-   "budget": 2169640000.0,
-   "bsis": 2169640000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1726925501
-     },
-     {
-      "rate": 100.0,
-      "price": 1735603518
-     },
-     {
-      "rate": 100.5,
-      "price": 1744281536
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 1683535413
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 1787671624
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01849078&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01855418",
-   "ord": "000",
-   "name": "「산격․복현 생활권역 공공(시립)도서관 건립」 설계용역 일반공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "대구광역시 도시건설본부",
-   "demand": "대구광역시 도시건설본부",
-   "posted": "2026-11-25 14:03:07",
-   "close": "",
-   "open": "2027-03-04 18:00:00",
-   "presmpt": 518000000.0,
-   "budget": 569800000.0,
-   "bsis": 569800000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855418&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01856308",
-   "ord": "002",
-   "name": "건설사업관리용역 시행계획 및 사업수행능력 평가자료 제출안내 공고(군위 세대아우름 워케이션 조성사업 건설사업관리용역)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "대구광역시 군위군",
-   "demand": "대구광역시 군위군",
-   "posted": "2026-11-26 14:12:03",
-   "close": "",
-   "open": "2026-12-04 18:00:00",
-   "presmpt": 978545455.0,
-   "budget": 1076400000.0,
-   "bsis": 1076400000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 85.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 915666840
-     },
-     {
-      "rate": 100.0,
-      "price": 920268180
-     },
-     {
-      "rate": 100.5,
-      "price": 924869521
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 901862817
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 938673544
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856308&bidPbancOrd=002",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01851381",
-   "ord": "000",
-   "name": "송도국제에코센터 조성사업 타당성 조사",
-   "cat": "연구",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "인천광역시 경제자유구역청",
-   "demand": "인천광역시 경제자유구역청",
-   "posted": "2026-11-25 17:02:14",
-   "close": "",
-   "open": "2026-12-07 18:00:00",
-   "presmpt": 361818200.0,
-   "budget": 398000000.0,
-   "bsis": 398000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 86.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 343518875
-     },
-     {
-      "rate": 100.0,
-      "price": 345245100
-     },
-     {
-      "rate": 100.5,
-      "price": 346971326
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 338340198
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 352150002
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851381&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
@@ -2916,12 +920,13 @@
    "name": "국방국가산단 전력지원체계 구축사업 건축 설계공모 공고",
    "cat": "설계",
    "group": "공기업",
-   "source": "자체조달 연계",
+   "source": "나라장터",
    "org": "충청남도개발공사",
    "demand": "충청남도개발공사",
    "posted": "2026-11-25 18:30:42",
    "close": "",
    "open": "2027-01-11 16:00:00",
+   "reg_close": "",
    "presmpt": 881245455.0,
    "budget": 969370001.0,
    "bsis": 969370001.0,
@@ -2935,243 +940,95 @@
    "method": "설계공모",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857027&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01853579",
+   "no": "R26BK01852702",
    "ord": "000",
-   "name": "[PQ 제출 안내 공고] 구덕민속예술관 건립사업 감독권한대행 등 건설사업관리용역",
-   "cat": "감리",
+   "name": "한국연구재단 주거래은행 사업자 선정",
+   "cat": "연구",
+   "group": "기타",
+   "source": "나라장터",
+   "org": "한국연구재단",
+   "demand": "한국연구재단",
+   "posted": "2026-11-24 15:38:11",
+   "close": "",
+   "open": "2026-12-07 15:00:00",
+   "reg_close": "",
+   "presmpt": 0.0,
+   "budget": 0.0,
+   "bsis": null,
+   "bsis_est": false,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852702&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01856913",
+   "ord": "000",
+   "name": "금오시장 일원 도시재생사업 노인 일자리 창출 프로그램 연구용역",
+   "cat": "연구",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시",
-   "demand": "부산광역시",
-   "posted": "2026-11-26 09:47:22",
+   "source": "나라장터",
+   "org": "경상북도 구미시",
+   "demand": "경상북도 구미시",
+   "posted": "2026-11-25 17:56:35",
    "close": "",
    "open": "2026-12-07 18:00:00",
-   "presmpt": 663636364.0,
-   "budget": 730000000.0,
-   "bsis": 730000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 85.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 620992933
-     },
-     {
-      "rate": 100.0,
-      "price": 624113500
-     },
-     {
-      "rate": 100.5,
-      "price": 627234068
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 605390095
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 642836905
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01853579&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01859337",
-   "ord": "000",
-   "name": "근덕지구 풍수해생활권 종합정비사업 기본 및 실시설계용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "강원특별자치도 삼척시",
-   "demand": "강원특별자치도 삼척시",
-   "posted": "2026-11-26 15:13:58",
-   "close": "",
-   "open": "2026-12-09 16:00:00",
-   "presmpt": 2644500000.0,
-   "budget": 2908950000.0,
-   "bsis": 2908950000.0,
+   "reg_close": "",
+   "presmpt": 54545455.0,
+   "budget": 60000000.0,
+   "bsis": 60000000.0,
    "bsis_est": true,
    "range": [
     -2.0,
     2.0
    ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2315379480
-     },
-     {
-      "rate": 100.0,
-      "price": 2327014553
-     },
-     {
-      "rate": 100.5,
-      "price": 2338649626
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 2280474262
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 2373554844
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859337&bidPbancOrd=000",
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856913&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   },
   {
-   "no": "R26BK01859712",
+   "no": "R26BK01847136",
    "ord": "000",
-   "name": "(긴급)우암초등학교 일원 하수관로 신설공사(3차) 감독 권한대행 등 건설사업관리용역  사업수행능력평가서 제출안내 재공고",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "부산광역시 남구",
-   "demand": "부산광역시 남구",
-   "posted": "2026-11-26 16:26:38",
-   "close": "",
-   "open": "2026-12-02 19:00:00",
-   "presmpt": 355090909.0,
-   "budget": 390600000.0,
-   "bsis": 390600000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 86.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 337131841
-     },
-     {
-      "rate": 100.0,
-      "price": 338825970
-     },
-     {
-      "rate": 100.5,
-      "price": 340520100
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 328661191
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 348990750
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859712&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01860116",
-   "ord": "000",
-   "name": "합천군 고령자복지주택 건립사업 감독권한대행 등 건설사업관리용역집행계획 및 사업수행능력평가서 제출 안내 공고",
-   "cat": "감리",
-   "group": "공기업",
-   "source": "자체조달 연계",
-   "org": "경남개발공사",
-   "demand": "경남개발공사",
-   "posted": "2026-11-26 17:53:14",
-   "close": "",
-   "open": "2026-12-08 10:00:00",
-   "presmpt": 3288181818.0,
-   "budget": 3617000000.0,
-   "bsis": 3617000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2878952055
-     },
-     {
-      "rate": 100.0,
-      "price": 2893419150
-     },
-     {
-      "rate": 100.5,
-      "price": 2907886246
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 2835550767
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 2951287533
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860116&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01860454",
-   "ord": "000",
-   "name": "남원읍성 북문 일원 복원정비 고증 및 기본실시설계용역 제안서 제출 안내 공고(협상에의한계약) (긴급)",
+   "name": "대전 한화생명볼파크 증축 설계공모(제안공모)",
    "cat": "설계",
    "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "전북특별자치도 남원시",
-   "demand": "전북특별자치도 남원시",
-   "posted": "2026-11-26 19:27:17",
+   "source": "나라장터",
+   "org": "대전광역시",
+   "demand": "대전광역시",
+   "posted": "2026-11-23 09:02:57",
    "close": "",
-   "open": "2026-12-07 17:00:00",
-   "presmpt": 363636364.0,
-   "budget": 400000000.0,
-   "bsis": 400000000.0,
+   "open": "2026-12-15 17:00:00",
+   "reg_close": "",
+   "presmpt": 424920000.0,
+   "budget": 467412000.0,
+   "bsis": 467412000.0,
    "bsis_est": true,
    "range": [
     -2.0,
@@ -3179,228 +1036,277 @@
    ],
    "lower": 88.745,
    "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847136&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01847291",
+   "ord": "000",
+   "name": "부산해군과학기술고등학교 공간재구조화 교사개축 건축설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "부산광역시교육청",
+   "demand": "부산광역시교육청",
+   "posted": "2026-11-23 09:29:08",
+   "close": "",
+   "open": "2027-01-27 16:00:00",
+   "reg_close": "",
+   "presmpt": 672623273.0,
+   "budget": 739885600.0,
+   "bsis": 739885600.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 87.495,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847291&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01847451",
+   "ord": "001",
+   "name": "횡성군 서원면 기초생활거점조성사업 서원문화복지센터 세부설계 용역",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 강원지역본부 홍천.춘천지사",
+   "demand": "한국농어촌공사 강원지역본부 홍천.춘천지사",
+   "posted": "2026-11-23 10:32:22",
+   "close": "",
+   "open": "2026-11-30 14:00:00",
+   "reg_close": "",
+   "presmpt": 165863636.0,
+   "budget": 182450000.0,
+   "bsis": 182450000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847451&bidPbancOrd=001",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01849622",
+   "ord": "000",
+   "name": "안산 상호문화공유학교 건립 건축 설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경기도 안산시",
+   "demand": "경기도 안산시",
+   "posted": "2026-11-23 17:45:05",
+   "close": "",
+   "open": "2027-02-23 17:00:00",
+   "reg_close": "",
+   "presmpt": 1308636364.0,
+   "budget": 1439500000.0,
+   "bsis": 1439500000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 81.995,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01849622&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01850056",
+   "ord": "000",
+   "name": "(일반 설계공모) 강화 남부권역 생활문화센터 조성 설계 용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "인천광역시 강화군",
+   "demand": "인천광역시 강화군",
+   "posted": "2026-11-23 17:59:19",
+   "close": "",
+   "open": "2027-01-12 16:00:00",
+   "reg_close": "",
+   "presmpt": 417667273.0,
+   "budget": 459434000.0,
+   "bsis": 459434000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850056&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01850826",
+   "ord": "000",
+   "name": "[설계공모] (가칭)제주특수교육연구원 신축공사 설계용역",
+   "cat": "연구",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "제주특별자치도교육청",
+   "demand": "제주특별자치도교육청",
+   "posted": "2026-11-24 09:52:20",
+   "close": "",
+   "open": "2027-01-14 17:00:00",
+   "reg_close": "",
+   "presmpt": 661462727.0,
+   "budget": 727609000.0,
+   "bsis": 727609000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 87.495,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850826&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01852808",
+   "ord": "000",
+   "name": "둔내면 도시재생사업 철기히스토리움 건립사업 설계공모(제안공모)",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "강원특별자치도 횡성군",
+   "demand": "강원특별자치도 횡성군",
+   "posted": "2026-11-24 16:04:09",
+   "close": "",
+   "open": "2026-12-15 17:00:00",
+   "reg_close": "",
+   "presmpt": 310805455.0,
+   "budget": 341886000.0,
+   "bsis": 341886000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01852808&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01855418",
+   "ord": "000",
+   "name": "「산격․복현 생활권역 공공(시립)도서관 건립」 설계용역 일반공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "대구광역시 도시건설본부",
+   "demand": "대구광역시 도시건설본부",
+   "posted": "2026-11-25 14:03:07",
+   "close": "",
+   "open": "2027-03-04 18:00:00",
+   "reg_close": "",
+   "presmpt": 518000000.0,
+   "budget": 569800000.0,
+   "bsis": 569800000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 87.495,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855418&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": true
+  },
+  {
+   "no": "R26BK01855830",
+   "ord": "000",
+   "name": "사옥 인테리어 설계 · 시공 일괄 입찰",
+   "cat": "설계",
+   "group": "기타",
+   "source": "나라장터",
+   "org": "건설엔지니어링공제조합",
+   "demand": "건설엔지니어링공제조합",
+   "posted": "2026-11-25 15:28:44",
+   "close": "",
+   "open": "2026-12-03 19:00:00",
+   "reg_close": "",
+   "presmpt": 172727273.0,
+   "budget": 190000000.0,
+   "bsis": 190000000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
    "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01860454&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858395",
-   "ord": "000",
-   "name": "대잠동 청년징검다리주택 건립공사 건설사업관리 용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 포항시",
-   "demand": "경상북도 포항시",
-   "posted": "2026-11-27 09:00:00",
-   "close": "",
-   "open": "2026-12-07 18:00:00",
-   "presmpt": 718181818.0,
-   "budget": 790000000.0,
-   "bsis": 790000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 85.495,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 672033448
-     },
-     {
-      "rate": 100.0,
-      "price": 675410500
-     },
-     {
-      "rate": 100.5,
-      "price": 678787553
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 661902290
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 688918710
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858395&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01858158",
-   "ord": "001",
-   "name": "사업수행능력평가서 제출안내[중구2처리분구 노후하수관로 정비사업 외 1건 통합건설사업관리용역(총괄분)]",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 안동시",
-   "demand": "경상북도 안동시",
-   "posted": "2026-11-27 09:53:56",
-   "close": "",
-   "open": "2026-12-11 17:00:00",
-   "presmpt": 3580909091.0,
-   "budget": 3939000000.0,
-   "bsis": 3939000000.0,
-   "bsis_est": true,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 3135248035
-     },
-     {
-      "rate": 100.0,
-      "price": 3151003050
-     },
-     {
-      "rate": 100.5,
-      "price": 3166758066
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 3056472959
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 3245533142
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858158&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01862089",
-   "ord": "000",
-   "name": "[사업수행능력평가서 제출안내] 초전면 어울림복합타운 조성사업 건설사업관리용역(긴급)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경상북도 성주군",
-   "demand": "경상북도 성주군",
-   "posted": "2026-11-27 14:39:36",
-   "close": "",
-   "open": "2026-12-08 16:00:00",
-   "presmpt": 2814545455.0,
-   "budget": 3096000000.0,
-   "bsis": 3096000000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 2464261974
-     },
-     {
-      "rate": 100.0,
-      "price": 2476645200
-     },
-     {
-      "rate": 100.5,
-      "price": 2489028426
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 2427112296
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 2526178104
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862089&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": true
-  },
-  {
-   "no": "R26BK01861815",
-   "ord": "000",
-   "name": "여(주)행(복) 스테이션 외 1건 통합 건설사업관리용역 사업수행능력평가서 제출안내",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "자체조달 연계",
-   "org": "경기도 여주시",
-   "demand": "경기도 여주시",
-   "posted": "2026-11-27 19:41:11",
-   "close": "",
-   "open": "2026-12-08 17:00:00",
-   "presmpt": 1879400000.0,
-   "budget": 2067340000.0,
-   "bsis": 2067340000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 79.995,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 1645499790
-     },
-     {
-      "rate": 100.0,
-      "price": 1653768633
-     },
-     {
-      "rate": 100.5,
-      "price": 1662037477
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 1620693261
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 1686844006
-    }
-   },
-   "region": "확인필요(자체조달)",
-   "license": "자체조달 공고문 확인",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861815&bidPbancOrd=000",
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01855830&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": true
   }
@@ -3480,6 +1386,27 @@
   "R26BK01858395": "2026-11-28",
   "R26BK01858158": "2026-11-28",
   "R26BK01862089": "2026-11-28",
-  "R26BK01861815": "2026-11-28"
+  "R26BK01861815": "2026-11-28",
+  "R26BK01863603": "2026-11-28",
+  "R26BK01851087": "2026-11-28",
+  "R26BK01852002": "2026-11-28",
+  "R26BK01852042": "2026-11-28",
+  "R26BK01856371": "2026-11-28",
+  "R26BK01856481": "2026-11-28",
+  "R26BK01855031": "2026-11-28",
+  "R26BK01856382": "2026-11-28",
+  "R26BK01856484": "2026-11-28",
+  "R26BK01856832": "2026-11-28",
+  "R26BK01855839": "2026-11-28",
+  "R26BK01848338": "2026-11-28",
+  "R26BK01852702": "2026-11-28",
+  "R26BK01847136": "2026-11-28",
+  "R26BK01847291": "2026-11-28",
+  "R26BK01847451": "2026-11-28",
+  "R26BK01849622": "2026-11-28",
+  "R26BK01850056": "2026-11-28",
+  "R26BK01850826": "2026-11-28",
+  "R26BK01852808": "2026-11-28",
+  "R26BK01855830": "2026-11-28"
  }
 }
