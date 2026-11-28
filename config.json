@@ -223,8 +223,8 @@
     2.0
   ],
   "base_urls": [
-    "https://apis.data.go.kr/1230000/ad/BidPublicInfoService",
-    "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02"
+    "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02",
+    "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
   ],
   "_추가수집설명": "나라장터에 연계되지 않는 공고를 기관 API에서 직접 받을 때 씁니다. 공공데이터포털에서 활용신청하면 '요청주소'가 보입니다. url을 채우고 enabled를 true로 바꾼 뒤, 'python bidbot.py --probe 요청주소'로 실제 필드명을 확인해 fields를 맞추세요.",
   "extra_sources": [
@@ -302,13 +302,14 @@
   "rate_stats": {
     "enabled": true,
     "base_urls": [
+      "https://apis.data.go.kr/1230000/as/ScsbidInfoService02",
       "https://apis.data.go.kr/1230000/as/ScsbidInfoService",
-      "https://apis.data.go.kr/1230000/ScsbidInfoService",
-      "https://apis.data.go.kr/1230000/ad/ScsbidInfoService"
+      "https://apis.data.go.kr/1230000/ScsbidInfoService"
     ],
     "initial_days": 56,
     "keep_days": 180,
-    "max_calls_per_run": 500
+    "max_calls_per_run": 500,
+    "window_days": 1
   },
   "_건축필터설명": "공고명에 아래 단어가 하나라도 있어야 건축 후보로 봅니다(전국 토목·일반 연구 공고 제외용).",
   "architecture_keywords": [
@@ -411,5 +412,6 @@
   "include_nationwide": true,
   "region_aliases": [
     "부산"
-  ]
+  ],
+  "window_days": 3
 }

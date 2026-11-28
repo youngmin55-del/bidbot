@@ -111,6 +111,9 @@ class Api:
                 self.base = (b, suf)
                 return res
             except Exception as e:
+                if "조달청 오류" in str(e) and not self.base:
+                    self.base = (b, suf)      # 서비스 주소는 맞음(조건만 거절) → 이 주소로 고정
+                    raise
                 errors.append(str(e))
         raise RuntimeError(" // ".join(errors))
 
@@ -251,15 +254,30 @@ def parse_dt(s):
     return None
 
 
-def windows(now, days):
-    """API 조회기간 제한(7일)에 맞춰 기간을 나눔"""
+def windows(now, days, step_days=None):
+    """API 조회기간 제한에 맞춰 기간을 나눔(config의 window_days, 기본 3일)"""
     out, end = [], now
     start_all = now - timedelta(days=days)
+    step = timedelta(days=float(step_days or CFG.get("window_days", 3)))
     while end > start_all:
-        start = max(end - timedelta(days=7) + timedelta(minutes=1), start_all)
+        start = max(end - step + timedelta(minutes=1), start_all)
         out.append((start.strftime(FMT), end.strftime(FMT)))
         end = start - timedelta(minutes=1)
     return out
+
+
+def fetch_range(api, op, params, b, e, rows=100, max_pages=60, depth=0):
+    """기간 조회. '입력범위값 초과'면 기간을 반으로 나눠 다시 조회"""
+    try:
+        return api.get_all(op, {**params, "inqryBgnDt": b, "inqryEndDt": e}, rows=rows, max_pages=max_pages)
+    except RuntimeError as ex:
+        bd, ed = datetime.strptime(b, FMT), datetime.strptime(e, FMT)
+        if "입력범위" in str(ex) and depth < 6 and (ed - bd) > timedelta(hours=2):
+            mid = bd + (ed - bd) / 2
+            print(f"[{op}] 조회기간이 길다고 거절 → 나눠서 다시 조회 ({b}~{e})")
+            return (fetch_range(api, op, params, b, mid.strftime(FMT), rows, max_pages, depth + 1) +
+                    fetch_range(api, op, params, (mid + timedelta(minutes=1)).strftime(FMT), e, rows, max_pages, depth + 1))
+        raise
 
 
 def bulk_by_notice(api, op, now, days, nos, key_ord):
@@ -267,7 +285,7 @@ def bulk_by_notice(api, op, now, days, nos, key_ord):
     rows = []
     try:
         for b, e in windows(now, days):
-            rows += api.get_all(op, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e})
+            rows += fetch_range(api, op, {"inqryDiv": 1}, b, e)
     except Exception as ex:
         print(f"[{op}] 기간 일괄조회 실패 → 공고별 조회로 전환: {str(ex)[:160]}")
         return None
@@ -305,11 +323,17 @@ def update_stats(key, now, stats):
     days = 3 if len(recs) >= 200 else int(cfg.get("initial_days", 56))
     added, err = 0, None
     try:
-        for b, e in windows(now, days):
+        for b, e in windows(now, days, cfg.get("window_days", 1)):
             page = 1
             while api.calls < budget:
-                items, total = api.get(OP_PREPAR, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e,
-                                                   "pageNo": page, "numOfRows": 100})
+                try:
+                    items, total = api.get(OP_PREPAR, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e,
+                                                       "pageNo": page, "numOfRows": 100})
+                except RuntimeError as ex:
+                    if "입력범위" in str(ex):
+                        print(f"[낙찰정보] {b}~{e} 기간 거절 → 건너뜀")
+                        break
+                    raise
                 for r in items:
                     no = r.get("bidNtceNo")
                     if not no or no in recs:
@@ -366,7 +390,7 @@ def collect(api, now, stats):
     days = min(int(CFG["lookback_days"]), 7)
     raw = []
     for b, e in windows(now, days):
-        raw += api.get_all(OP_LIST, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e})
+        raw += fetch_range(api, OP_LIST, {"inqryDiv": 1}, b, e)
     # 같은 공고번호는 최신 차수만
     latest = {}
     for it in raw:
