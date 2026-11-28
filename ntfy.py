@@ -27,6 +27,13 @@ def notify(results, meta, page_url, parse_dt, now):
             lines.append(f"• {r['name'][:40]} ({(r.get('demand') or r.get('org') or '')[:14]}){won}")
         if len(new) > 8:
             lines.append(f"외 {len(new) - 8}건")
+        day = (now.date().fromordinal(now.date().toordinal() - 1)).isoformat()
+        outs = [o for o in meta.get("_outcomes", []) if str(o.get("open") or o.get("date") or "")[:10] >= day]
+        if outs:
+            lines.append("")
+            lines.append(f"[어제·오늘 개찰 결과 {len(outs)}건]")
+            for o in outs[:6]:
+                lines.append(f"• {o['name'][:30]} 낙찰 {int(o['amt']):,}원(사정률 {o['rate']}%) → {o['verdict']}")
         push("\n".join(lines), click=page_url)
         print("ntfy 알림 전송 완료")
     except Exception as e:
