@@ -247,9 +247,17 @@ def bid_prices(bsis, lower, rng, rec=None):
 
 def parse_dt(s):
     s = (s or "").strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y%m%d%H%M", "%Y/%m/%d %H:%M", "%Y%m%d%H%M%S"):
+    if re.fullmatch(r"\d{8}", s):   # 날짜만(YYYYMMDD) → 그날 끝까지 유효
+        s = f"{s[:4]}-{s[4:6]}-{s[6:]}"
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y%m%d%H%M", "%Y/%m/%d %H:%M", "%Y%m%d%H%M%S",
+                "%Y.%m.%d %H:%M", "%Y.%m.%d %H:%M:%S"):
         try:
             return datetime.strptime(s, fmt).replace(tzinfo=KST)
+        except ValueError:
+            pass
+    for fmt in ("%Y%m%d", "%Y-%m-%d", "%Y.%m.%d", "%Y/%m/%d"):   # 날짜만 있으면 그날 끝까지 유효
+        try:
+            return datetime.strptime(s[:10], fmt).replace(hour=23, minute=59, tzinfo=KST)
         except ValueError:
             pass
     return None
@@ -622,7 +630,7 @@ def collect_extra(key, now, seen_nos, stats):
             out.append({
                 "no": no, "ord": "", "name": name, "cat": cat,
                 "group": src.get("group") or agency_group(g(r, "org")), "source": src["name"],
-                "org": (src.get("org_prefix", "") + g(r, "org")).strip(), "demand": "", "posted": g(r, "posted"),
+                "org": src.get("org_fixed") or (src.get("org_prefix", "") + g(r, "org")).strip(), "demand": "", "posted": g(r, "posted"),
                 "close": g(r, "close"), "open": g(r, "open"), "reg_close": g(r, "reg_close"),
                 "presmpt": presmpt, "budget": None, "bsis": bsis, "bsis_est": est,
                 "range": rng, "lower": lower, "lower_src": lower_src,
