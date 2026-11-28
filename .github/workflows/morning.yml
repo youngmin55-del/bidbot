@@ -2,7 +2,10 @@ name: 아침 8시 알림
 
 on:
   schedule:
-    - cron: "55 22 * * *"   # 매일 아침 07:55 (한국시간) → 8시 전후 도착
+    - cron: "55 22 * * *"   # 07:55 (한국시간) → 8시 전후 도착
+    - cron: "15 23 * * *"   # 08:15 예비 (GitHub 예약이 빠질 때 대비, 하루 한 번만 발송)
+    - cron: "40 23 * * *"   # 08:40 예비
+    - cron: "10 0 * * *"    # 09:10 예비
   workflow_dispatch:
 
 permissions:
@@ -39,7 +42,7 @@ jobs:
         run: |
           git config user.name "bidbot"
           git config user.email "bidbot@users.noreply.github.com"
-          git add .kakao_token
+          git add .kakao_token .sent_date
           git diff --cached --quiet || git commit -m "카카오 토큰 갱신 [skip ci]"
           git pull --rebase -X theirs origin main || true
           git push
