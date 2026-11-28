@@ -20,7 +20,7 @@ def notify(results, meta, page_url, parse_dt, now):
         import kakao
         head = kakao.messages(results, meta, page_url, parse_dt, now)[0]["text"]
         lines = [head.replace("[디엘에스건축사사무소 입찰시스템] ", "")]
-        new = [r for r in results if r.get("new")]
+        new = [r for r in results if r.get("new") and r.get("method") != "설계공모"]
         for r in new[:8]:
             p = (r.get("prices") or {}).get("recommend")
             won = f" · 추천 {int(p['price']):,}원" if p and p.get("price") else ""
