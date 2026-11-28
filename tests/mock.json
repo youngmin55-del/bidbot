@@ -1,0 +1,243 @@
+{
+ "list": [
+  {
+   "bidNtceNo": "R26BK01110001",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "○○초등학교 다목적강당 증축 설계용역",
+   "ntceInsttNm": "부산광역시교육청",
+   "dminsttNm": "부산광역시교육청",
+   "bidNtceDt": "2026-11-26 10:00:00",
+   "bidClseDt": "2026-12-02 10:00:00",
+   "opengDt": "2026-12-02 11:00:00",
+   "presmptPrce": "150000000",
+   "asignBdgtAmt": "165000000",
+   "cntrctCnclsMthdNm": "제한경쟁",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110002",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "해운대구 공공청사 리모델링 공사감리용역",
+   "ntceInsttNm": "부산광역시 해운대구",
+   "dminsttNm": "부산광역시 해운대구",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-11-29 10:00:00",
+   "opengDt": "2026-11-29 11:00:00",
+   "presmptPrce": "45000000",
+   "asignBdgtAmt": "49500000",
+   "cntrctCnclsMthdNm": "제한경쟁",
+   "sucsfbidMthdNm": "적격심사",
+   "sucsfbidLwltRate": "89.745",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110003",
+   "bidNtceOrd": "001",
+   "bidNtceNm": "부산 원도심 공공건축물 활용방안 학술연구용역",
+   "ntceInsttNm": "부산광역시",
+   "dminsttNm": "부산광역시 중구",
+   "bidNtceDt": "2026-11-25 10:00:00",
+   "bidClseDt": "2026-12-05 10:00:00",
+   "opengDt": "2026-12-06 10:00:00",
+   "presmptPrce": "60000000",
+   "asignBdgtAmt": "66000000",
+   "cntrctCnclsMthdNm": "제한경쟁",
+   "sucsfbidMthdNm": "협상에 의한 계약",
+   "ntceKindNm": "변경"
+  },
+  {
+   "bidNtceNo": "R26BK01110004",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "창원시 복지관 신축 설계용역",
+   "ntceInsttNm": "창원시",
+   "dminsttNm": "창원시",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-03 10:00:00",
+   "opengDt": "2026-12-03 10:00:00",
+   "presmptPrce": "90000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110005",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "낙동강 하천 정비 실시설계용역",
+   "ntceInsttNm": "부산광역시",
+   "dminsttNm": "부산광역시",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-03 10:00:00",
+   "opengDt": "2026-12-03 10:00:00",
+   "presmptPrce": "300000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110006",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "청사 청소용역",
+   "ntceInsttNm": "부산",
+   "dminsttNm": "부산",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-03 10:00:00",
+   "presmptPrce": "30000000",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110007",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "기장군 마을회관 신축 설계용역",
+   "ntceInsttNm": "부산광역시 기장군",
+   "dminsttNm": "부산광역시 기장군",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-01 10:00:00",
+   "opengDt": "2026-12-01 10:00:00",
+   "presmptPrce": "18000000",
+   "asignBdgtAmt": "19800000",
+   "cntrctCnclsMthdNm": "수의계약(2인이상 견적)",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110008",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "전산실 설계용역",
+   "ntceInsttNm": "x",
+   "dminsttNm": "x",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-01 10:00:00",
+   "presmptPrce": "18000000",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "KEPCO-2611-001",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "부산울산본부 사옥 리모델링 설계용역",
+   "ntceInsttNm": "한국전력공사",
+   "dminsttNm": "한국전력공사 부산울산본부",
+   "rgstTyNm": "연계기관 공고건",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-04 10:00:00",
+   "opengDt": "2026-12-04 10:00:00",
+   "presmptPrce": "120000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록",
+   "bidNtceDtlUrl": "https://srm.kepco.net"
+  },
+  {
+   "bidNtceNo": "KHNP-2611-077",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "고리본부 홍보관 개축 기본 및 실시설계용역",
+   "ntceInsttNm": "한국수력원자력(주)",
+   "dminsttNm": "한국수력원자력(주) 고리원자력본부",
+   "rgstTyNm": "연계기관 공고건",
+   "bidNtceDt": "2026-11-26 10:00:00",
+   "bidClseDt": "2026-12-06 10:00:00",
+   "opengDt": "2026-12-06 10:00:00",
+   "presmptPrce": "380000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "R26BK01110010",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "부산경찰청 ○○지구대 신축 건축설계용역",
+   "ntceInsttNm": "조달청 부산지방조달청",
+   "dminsttNm": "부산광역시경찰청",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-11-30 10:00:00",
+   "opengDt": "2026-11-30 10:00:00",
+   "presmptPrce": "70000000",
+   "asignBdgtAmt": "77000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "D2B-26-1188",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "해군작전사령부 생활관 증축 설계용역",
+   "ntceInsttNm": "국방시설본부 부산국방시설과",
+   "dminsttNm": "해군작전사령부",
+   "rgstTyNm": "연계기관 공고건",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-02 10:00:00",
+   "opengDt": "2026-12-02 10:00:00",
+   "presmptPrce": "95000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "RAIL-26-301",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "부전역 역사 증축 건설사업관리용역",
+   "ntceInsttNm": "국가철도공단",
+   "dminsttNm": "국가철도공단 영남본부",
+   "rgstTyNm": "연계기관 공고건",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-03 10:00:00",
+   "opengDt": "2026-12-03 10:00:00",
+   "presmptPrce": "210000000",
+   "sucsfbidMthdNm": "적격심사",
+   "ntceKindNm": "등록"
+  },
+  {
+   "bidNtceNo": "RAIL-26-302",
+   "bidNtceOrd": "000",
+   "bidNtceNm": "동해선 전차선 개량 실시설계용역",
+   "ntceInsttNm": "국가철도공단",
+   "dminsttNm": "국가철도공단",
+   "rgstTyNm": "연계기관 공고건",
+   "bidNtceDt": "2026-11-27 10:00:00",
+   "bidClseDt": "2026-12-03 10:00:00",
+   "presmptPrce": "500000000",
+   "ntceKindNm": "등록"
+  }
+ ],
+ "getBidPblancListInfoPrtcptPsblRgn": [
+  {
+   "bidNtceNo": "R26BK01110001",
+   "prtcptPsblRgnNm": "부산광역시"
+  },
+  {
+   "bidNtceNo": "R26BK01110002",
+   "prtcptPsblRgnNm": "부산광역시"
+  },
+  {
+   "bidNtceNo": "R26BK01110004",
+   "prtcptPsblRgnNm": "경상남도"
+  },
+  {
+   "bidNtceNo": "R26BK01110007",
+   "prtcptPsblRgnNm": "부산광역시"
+  },
+  {
+   "bidNtceNo": "R26BK01110010",
+   "prtcptPsblRgnNm": "부산광역시"
+  }
+ ],
+ "getBidPblancListInfoLicenseLimit": [
+  {
+   "bidNtceNo": "R26BK01110001",
+   "lcnsLmtNm": "건축사사무소/9999"
+  },
+  {
+   "bidNtceNo": "R26BK01110002",
+   "lcnsLmtNm": "건축사사무소/9999"
+  },
+  {
+   "bidNtceNo": "R26BK01110005",
+   "lcnsLmtNm": "엔지니어링사업자(수자원개발)"
+  },
+  {
+   "bidNtceNo": "R26BK01110010",
+   "lcnsLmtNm": "건축사사무소/9999"
+  }
+ ],
+ "getBidPblancListInfoServcBsisAmount": [
+  {
+   "bidNtceNo": "R26BK01110001",
+   "bsisAmt": "163450000",
+   "rsrvtnPrceRngBgnRate": "-2",
+   "rsrvtnPrceRngEndRate": "+2"
+  }
+ ]
+}
