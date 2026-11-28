@@ -52,6 +52,7 @@ jobs:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          SKIP_NOTIFY: ${{ github.event_name == 'schedule' && '1' || '' }}   # 정기 수집은 조용히, 알림은 8시 '아침 8시 알림'이 보냄
         run: python bidbot.py
       - name: 결과 저장 (신규 표시용 기록·통계·카카오 토큰)
         run: |
