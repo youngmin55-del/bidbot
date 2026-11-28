@@ -34,11 +34,12 @@ jobs:
           python - <<'PY'
           import os, kakao
           url = os.environ["PAGE_URL"]
-          kakao.send(kakao.access_token(), {"object_type": "text", "text": os.environ["MSG"][:200],
+          msg = os.environ["MSG"].replace(" // ", "\n")   # 입력칸은 한 줄이라 " // "를 줄바꿈으로
+          kakao.send(kakao.access_token(), {"object_type": "text", "text": msg[:200],
                      "link": {"web_url": url, "mobile_web_url": url}, "button_title": "앱 열기"})
           print("카톡 보냄")
           import ntfy
-          ntfy.push(os.environ["MSG"], click=url)
+          ntfy.push(msg, click=url)
           print("ntfy 보냄")
           PY
       - name: 토큰 저장
