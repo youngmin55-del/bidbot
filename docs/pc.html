@@ -77,7 +77,7 @@
   </table>
 </main>
 <footer>
-  추천 투찰금액 = 기초금액 × 추천 사정률 × 낙찰하한율 (원 미만 절상). 추천 사정률은 최근 실제 낙찰 결과를 분석해 가장 많이 1등을 했을 값입니다. 낙찰을 보장하지 않으며, 하한율·참가자격·면허는 반드시 공고문으로 확인하세요. 금액을 누르면 복사됩니다. '투찰하기'를 누르면 공고번호가 복사되고 나라장터 공고가 열립니다 — 나라장터 입찰 → 입찰진행 화면의 입찰공고번호 칸에 붙여넣으면 바로 그 건이 나옵니다.
+  추천 투찰금액 = 기초금액 × 추천 사정률 × 낙찰하한율 (원 미만 절상). 추천 사정률은 최근 실제 낙찰 결과를 분석해 가장 많이 1등을 했을 값입니다. 낙찰을 보장하지 않으며, 하한율·참가자격·면허는 반드시 공고문으로 확인하세요. 금액을 누르면 복사됩니다. '투찰하기'를 누르면 나라장터 입찰진행/참가 화면에 그 공고가 바로 열립니다(로그인 필요). 공고명을 누르면 공고 상세가 열립니다.
 </footer>
 <script>
 const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
@@ -128,7 +128,7 @@ function draw() {
       <td>${esc(String(i.reg_close || "-").slice(0, 16))}${rd ? `<div class="${/오늘|D-1$/.test(rd) ? "soon" : "why"}">등록 ${rd}</div>` : ""}</td>
       <td>${esc(String(i.close || "-").slice(0, 16))}${cd ? `<div class="${/오늘|D-1$/.test(cd) ? "soon" : "why"}">${cd}</div>` : ""}</td>
       <td>${esc(String(i.open || "-").slice(0, 16))}</td>
-      <td>${i.source === "나라장터" ? `<a class="bidbtn" href="${esc(i.url)}" target="_blank" rel="noopener" data-no="${esc(i.no)}">투찰하기</a>` : `<a class="bidbtn gray" href="${esc(i.url)}" target="_blank" rel="noopener">기관 시스템</a>`}</td></tr>`;
+      <td>${i.source === "나라장터" ? `<a class="bidbtn" href="https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc" target="_blank" rel="noopener">투찰하기</a>` : `<a class="bidbtn gray" href="${esc(i.url)}" target="_blank" rel="noopener">기관 시스템</a>`}</td></tr>`;
   }).join("") || `<tr><td colspan="10" style="text-align:center;color:#888;padding:30px">조건에 맞는 공고가 없습니다</td></tr>`;
 }
 function outcomes(o) {
