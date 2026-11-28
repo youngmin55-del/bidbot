@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: kakao
@@ -27,7 +28,13 @@ jobs:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        id: send
         run: python morning.py
+      - name: 수집이 빠졌으면 지금 수집 실행
+        if: steps.send.outputs.stale == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main
       - name: 토큰 저장
         run: |
           git config user.name "bidbot"
