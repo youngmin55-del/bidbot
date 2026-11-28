@@ -2,10 +2,12 @@
 """
 나라장터 용역 입찰공고 수집기 (부산 건축사용)
 
-- 공공데이터포털 '조달청_나라장터 입찰공고정보서비스' API 사용
+- 공공데이터포털 '조달청_나라장터 입찰공고정보서비스'로 공고 수집
+  (한전·코레일·국방 등 자체조달시스템 공고도 나라장터 연계분으로 함께 들어옴)
 - 건축설계 / 감리 / 학술연구 용역 중 부산 업체가 참가할 수 있는 공고만 골라
   docs/index.html (휴대폰용 목록 페이지)과 docs/data.json 으로 저장
-- 기초금액이 공개된 공고는 낙찰하한율 기준 투찰금액을 계산
+- '조달청_나라장터 낙찰정보서비스'(선택)로 기관별 실제 사정률을 쌓아 추천 사정률 계산
+- 투찰금액 = 기초금액 × 사정률 × 낙찰하한율 (원 미만 절상)
 - TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 가 있으면 신규 공고를 텔레그램으로 알림
 
 실행:  G2B_API_KEY=발급받은키 python bidbot.py
@@ -13,14 +15,15 @@
 """
 import json
 import math
-import re
-import xml.etree.ElementTree as ET
 import os
+import re
+import statistics
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,13 +36,26 @@ OP_LIST = "getBidPblancListInfoServc"
 OP_BSIS = "getBidPblancListInfoServcBsisAmount"
 OP_RGN = "getBidPblancListInfoPrtcptPsblRgn"
 OP_LCNS = "getBidPblancListInfoLicenseLimit"
+OP_PREPAR = "getOpengResultListInfoServcPreparPcDetail"   # 낙찰정보: 용역 복수예비가격 상세
+
+SAMPLES = {}   # API 응답 견본(필드명 확인용) → docs/api_sample.json
+FMT = "%Y%m%d%H%M"
+
+
+def first(d, *keys):
+    """여러 후보 필드명 중 값이 있는 첫 번째"""
+    for k in keys:
+        v = d.get(k)
+        if v not in (None, ""):
+            return v
+    return ""
 
 
 # ───────────────────────── API ─────────────────────────
 class Api:
-    def __init__(self, key):
-        self.key = key
-        self.base = None
+    def __init__(self, key, bases, label):
+        self.key, self.bases, self.label = key, bases, label
+        self.base = None        # 성공한 (주소, 기능명 접미사)
         self.calls = 0
 
     def _get(self, base, op, params):
@@ -47,23 +63,23 @@ class Api:
         url = f"{base}/{op}?" + urllib.parse.urlencode(q)
         where = f"{base}/{op}"
         req = urllib.request.Request(url, headers={"User-Agent": "g2b-bidbot/1.0"})
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                with urllib.request.urlopen(req, timeout=30) as r:
+                with urllib.request.urlopen(req, timeout=20) as r:
                     raw = r.read().decode("utf-8", "replace")
                 self.calls += 1
                 break
             except urllib.error.HTTPError as e:  # 서버가 보낸 거절 사유를 그대로 남김
                 body = e.read().decode("utf-8", "replace").strip().replace("\n", " ")
-                if e.code in (401, 403) or attempt == 2:
+                if e.code < 500 or attempt == 1:
                     raise RuntimeError(f"HTTP {e.code} {e.reason} | {where} | {body[:200] or '(본문 없음)'}")
-                time.sleep(2 + attempt * 3)
-            except Exception as e:  # 일시 장애는 재시도
-                if attempt == 2:
+                time.sleep(3)
+            except Exception as e:  # 일시 장애는 한 번 더
+                if attempt == 1:
                     raise RuntimeError(f"{type(e).__name__}: {e} | {where}")
-                time.sleep(2 + attempt * 3)
+                time.sleep(3)
         if raw.lstrip().startswith("<"):
-            raise RuntimeError(f"API 오류 응답(XML): {raw[:300]}")
+            raise RuntimeError(f"API 오류 응답(XML): {raw[:300]} | {where}")
         data = json.loads(raw)
         for k, v in data.items():  # 나라장터식 오류 응답 {"...ResponseError": {"header": {...}}}
             if "Error" in k and isinstance(v, dict):
@@ -72,25 +88,26 @@ class Api:
         resp = data.get("response", data)
         head = resp.get("header", {})
         if head.get("resultCode") not in (None, "00", "0"):
-            raise RuntimeError(f"API 오류 {head.get('resultCode')}: {head.get('resultMsg')}")
+            raise RuntimeError(f"API 오류 {head.get('resultCode')}: {head.get('resultMsg')} | {where}")
         body = resp.get("body", {}) or {}
         items = body.get("items") or []
         if isinstance(items, dict):
             items = items.get("item") or []
         if isinstance(items, dict):
             items = [items]
+        if items and op not in SAMPLES:
+            SAMPLES[op] = items[0]
         return items, int(body.get("totalCount") or 0)
 
     def get(self, op, params):
-        """주소(…Service / …Service02) × 기능명(…02 / 예전 이름) 조합을 차례로 시도하고, 성공한 조합을 기억"""
-        combos = [self.base] if self.base else [
-            (b, suf) for suf in ("02", "") for b in CFG["base_urls"]]
+        """주소 후보 × 기능명(…02 / 예전 이름) 조합을 차례로 시도하고, 성공한 조합을 기억"""
+        combos = [self.base] if self.base else [(b, s) for s in ("02", "") for b in self.bases]
         errors = []
         for b, suf in combos:
             try:
                 res = self._get(b, op + suf, params)
                 if not self.base:
-                    print(f"API 연결 성공: {b}/{op + suf}")
+                    print(f"[{self.label}] 연결 성공: {b}/{op + suf}")
                 self.base = (b, suf)
                 return res
             except Exception as e:
@@ -116,10 +133,9 @@ class MockApi:
 
     def get_all(self, op, params, **_):
         self.calls += 1
-        if op == OP_LIST:
-            return self.d["list"]
+        rows = self.d.get(op, self.d["list"] if op == OP_LIST else [])
         no = params.get("bidNtceNo")
-        return [x for x in self.d[op] if x.get("bidNtceNo") == no]
+        return [x for x in rows if not no or x.get("bidNtceNo") == no]
 
 
 # ───────────────────────── 판정 로직 ─────────────────────────
@@ -142,13 +158,50 @@ def classify(name):
 
 
 def excluded(name):
-    return any(k in name for k in CFG["exclude_keywords"])
+    """건축과 무관한 공고인지: 항상 제외어 → 강한 건축어(건축·설계공모)면 통과 → 제외어 → 건축어 필요"""
+    if any(k in name for k in CFG.get("exclude_always", [])):
+        return True
+    if any(k in name for k in CFG.get("strong_keywords", [])):
+        return False
+    if any(k in name for k in CFG["exclude_keywords"]):
+        return True
+    if classify(name) == "연구" and CFG.get("research_keywords"):
+        return not any(k in name for k in CFG["research_keywords"])
+    arch = CFG.get("architecture_keywords")
+    return bool(arch) and not any(k in name for k in arch)
 
 
-def lower_limit(item, presmpt):
+def too_big(item, name):
+    cap = CFG.get("max_presmpt")
+    p = num(item.get("presmptPrce"))
+    return bool(cap) and p and p > cap and "공모" not in name
+
+
+def agency_group(*names):
+    """수요기관을 먼저 보고, 없으면 공고기관으로 판단"""
+    for text in [n for n in names if n]:
+        for g in CFG["agency_groups"]:
+            if any(k in text for k in g["keywords"]):
+                return g["name"]
+        if re.search(r"(시|군|구)(\s|$)", text):
+            return "지자체·교육청"
+    return "기타"
+
+
+def is_linked(item):
+    """자체전자조달시스템(한전·국방·공기업 등)에서 나라장터로 연계된 공고인지"""
+    return "연계" in str(item.get("rgstTyNm", ""))
+
+
+def lower_limit(item, presmpt, names=()):
+    """낙찰하한율: ①공고 값 ②기관별 보정 ③조달청 기준표"""
     r = num(item.get("sucsfbidLwltRate"))
     if r and 50 < r < 100:
         return r, "공고"
+    text = " ".join(n for n in names if n)
+    for row in CFG.get("agency_lower_limits", []):
+        if any(k in text for k in row["keywords"]):
+            return row["rate"], "기관기준"
     p = presmpt or 0
     for row in CFG["lower_limit_table"]:
         if row["max_presmpt"] is None or p < row["max_presmpt"]:
@@ -172,80 +225,25 @@ def method_of(item):
     return (txt.strip() or "확인필요"), True
 
 
-def bid_prices(bsis, lower, rng):
+def bid_prices(bsis, lower, rng, rec=None):
     """기초금액 × 사정률 × 낙찰하한율 → 투찰금액(원 미만 절상)"""
     if not bsis or not lower:
         return None
     lo, hi = rng
     f = lambda rate: math.ceil(bsis * rate / 100 * lower / 100)
-    return {
+    out = {
         "targets": [{"rate": r, "price": f(r)} for r in CFG["target_rates"]],
         "range_low": {"rate": 100 + lo, "price": f(100 + lo)},
         "range_high": {"rate": 100 + hi, "price": f(100 + hi)},
     }
-
-
-def agency_group(*names):
-    """수요기관을 먼저 보고, 없으면 공고기관으로 판단"""
-    for text in [n for n in names if n]:
-        for g in CFG["agency_groups"]:
-            if any(k in text for k in g["keywords"]):
-                return g["name"]
-        if re.search(r"(시|군|구)(\s|$)", text):
-            return "지자체·교육청"
-    return "기타"
-
-
-def is_linked(item):
-    """자체전자조달시스템(한전·국방·공기업 등)에서 나라장터로 연계된 공고인지"""
-    return "연계" in str(item.get("rgstTyNm", "")) or "자체" in str(item.get("rgstTyNm", ""))
-
-
-def region_ok(api, item):
-    """참가가능지역이 없으면 전국, 있으면 부산 포함 여부"""
-    names = []
-    inline = item.get("prtcptLmtRgnNm") or ""
-    if inline:
-        names = [s.strip() for s in inline.replace("/", ",").split(",") if s.strip()]
-    else:
-        rows = api.get_all(OP_RGN, {"inqryDiv": 2, "bidNtceNo": item["bidNtceNo"],
-                                    "bidNtceOrd": item.get("bidNtceOrd", "000")}, rows=100, max_pages=1)
-        names = [r.get("prtcptPsblRgnNm", "") for r in rows if r.get("prtcptPsblRgnNm")]
-    if not names:
-        return True, ("확인필요(자체조달)" if is_linked(item) else "전국")
-    ok = any(CFG["region"] in n for n in names)
-    return ok, ", ".join(sorted(set(names)))
-
-
-def license_info(api, item):
-    rows = api.get_all(OP_LCNS, {"inqryDiv": 2, "bidNtceNo": item["bidNtceNo"],
-                                 "bidNtceOrd": item.get("bidNtceOrd", "000")}, rows=100, max_pages=1)
-    names = []
-    for r in rows:
-        for k in ("lcnsLmtNm", "permsnIndstrytyList"):
-            if r.get(k):
-                names.append(str(r[k]))
-    return " / ".join(dict.fromkeys(names))
-
-
-def bsis_info(api, item, now):
-    rows = api.get_all(OP_BSIS, {
-        "inqryDiv": 2, "bidNtceNo": item["bidNtceNo"],
-        "inqryBgnDt": (now - timedelta(days=6)).strftime("%Y%m%d0000"),
-        "inqryEndDt": now.strftime("%Y%m%d2359"),
-    }, rows=10, max_pages=1)
-    if not rows:
-        return None, CFG["default_price_range"]
-    r = rows[-1]
-    lo, hi = num(r.get("rsrvtnPrceRngBgnRate")), num(r.get("rsrvtnPrceRngEndRate"))
-    rng = [lo if lo is not None else CFG["default_price_range"][0],
-           hi if hi is not None else CFG["default_price_range"][1]]
-    return num(r.get("bsisAmt")), rng
+    if rec:
+        out["recommend"] = {**rec, "price": f(rec["rate"])}
+    return out
 
 
 def parse_dt(s):
     s = (s or "").strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y%m%d%H%M", "%Y/%m/%d %H:%M"):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y%m%d%H%M", "%Y/%m/%d %H:%M", "%Y%m%d%H%M%S"):
         try:
             return datetime.strptime(s, fmt).replace(tzinfo=KST)
         except ValueError:
@@ -253,14 +251,122 @@ def parse_dt(s):
     return None
 
 
-# ───────────────────────── 메인 ─────────────────────────
-def collect(api, now):
-    days = min(int(CFG["lookback_days"]), 7)  # API 조회기간 최대 7일
-    raw = api.get_all(OP_LIST, {
-        "inqryDiv": 1,
-        "inqryBgnDt": (now - timedelta(days=days)).strftime("%Y%m%d0000"),
-        "inqryEndDt": now.strftime("%Y%m%d%H%M"),
-    })
+def windows(now, days):
+    """API 조회기간 제한(7일)에 맞춰 기간을 나눔"""
+    out, end = [], now
+    start_all = now - timedelta(days=days)
+    while end > start_all:
+        start = max(end - timedelta(days=7) + timedelta(minutes=1), start_all)
+        out.append((start.strftime(FMT), end.strftime(FMT)))
+        end = start - timedelta(minutes=1)
+    return out
+
+
+def bulk_by_notice(api, op, now, days, nos, key_ord):
+    """기간으로 한꺼번에 받아 공고번호별로 묶음. 실패하면 None"""
+    rows = []
+    try:
+        for b, e in windows(now, days):
+            rows += api.get_all(op, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e})
+    except Exception as ex:
+        print(f"[{op}] 기간 일괄조회 실패 → 공고별 조회로 전환: {str(ex)[:160]}")
+        return None
+    out = {}
+    for r in rows:
+        if r.get("bidNtceNo") in nos:
+            out.setdefault(r["bidNtceNo"], []).append(r)
+    return out
+
+
+def per_notice(api, op, it, now=None):
+    p = {"inqryDiv": 2, "bidNtceNo": it["bidNtceNo"], "bidNtceOrd": it.get("bidNtceOrd", "000")}
+    if now:
+        p.update({"inqryBgnDt": (now - timedelta(days=6)).strftime("%Y%m%d0000"),
+                  "inqryEndDt": now.strftime("%Y%m%d2359")})
+    return api.get_all(op, p, rows=100, max_pages=1)
+
+
+# ───────────────────────── 낙찰 통계(추천 사정률) ─────────────────────────
+def load_stats():
+    try:
+        return json.loads((DOCS / "stats.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {"records": {}, "last": None}
+
+
+def update_stats(key, now, stats):
+    """복수예비가격 상세에서 공고별 사정률(예정가격/기초금액)을 쌓음"""
+    cfg = CFG.get("rate_stats", {})
+    if not cfg.get("enabled", True) or not key:
+        return stats, None
+    api = Api(key, cfg["base_urls"], "낙찰정보")
+    budget = int(cfg.get("max_calls_per_run", 500))
+    recs = stats.setdefault("records", {})
+    days = 3 if len(recs) >= 200 else int(cfg.get("initial_days", 56))
+    added, err = 0, None
+    try:
+        for b, e in windows(now, days):
+            page = 1
+            while api.calls < budget:
+                items, total = api.get(OP_PREPAR, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e,
+                                                   "pageNo": page, "numOfRows": 100})
+                for r in items:
+                    no = r.get("bidNtceNo")
+                    if not no or no in recs:
+                        continue
+                    bsis = num(first(r, "bssamt", "bsisAmt", "bssAmt"))
+                    plan = num(first(r, "plnprc", "prearngPrce", "plnPrce"))
+                    if not bsis or not plan:
+                        continue
+                    rate = plan / bsis * 100
+                    if 94 < rate < 106:
+                        recs[no] = {"rate": round(rate, 4),
+                                    "org": first(r, "dminsttNm", "ntceInsttNm", "dmndInsttNm"),
+                                    "date": str(first(r, "rlOpengDt", "opengDt"))[:10] or now.strftime("%Y-%m-%d")}
+                        added += 1
+                if page * 100 >= total or not items:
+                    break
+                page += 1
+            if api.calls >= budget:
+                break
+    except Exception as ex:
+        err = str(ex)[:400]
+        print(f"[낙찰정보] 수집 실패: {err}")
+    cut = (now - timedelta(days=int(cfg.get("keep_days", 180)))).strftime("%Y-%m-%d")
+    stats["records"] = {k: v for k, v in recs.items() if v.get("date", "9") >= cut}
+    stats["last"] = now.strftime("%Y-%m-%d %H:%M")
+    print(f"[낙찰정보] 사정률 {added}건 추가, 누적 {len(stats['records'])}건, 호출 {api.calls}회")
+    return stats, err
+
+
+def recommend_rate(stats, demand, org):
+    """같은 수요기관 → 같은 기관그룹(부산) → 같은 기관그룹 → 전체 순으로 중앙값"""
+    recs = list(stats.get("records", {}).values())
+    if not recs:
+        return None
+    region = CFG["region"]
+    grp = agency_group(demand, org)
+    tiers = [
+        (f"{demand or org} 최근", lambda r: r["org"] and r["org"] == (demand or org), 5),
+        (f"{region} {grp} 최근", lambda r: region in (r["org"] or "") and agency_group(r["org"]) == grp, 10),
+        (f"{grp} 전체 최근", lambda r: agency_group(r["org"]) == grp, 15),
+        ("전체 용역 최근", lambda r: True, 30),
+    ]
+    for label, f, need in tiers:
+        rates = sorted(r["rate"] for r in recs if f(r))
+        if len(rates) >= need:
+            q = statistics.quantiles(rates, n=4) if len(rates) >= 4 else [rates[0], 0, rates[-1]]
+            return {"rate": round(statistics.median(rates), 3), "n": len(rates),
+                    "basis": label, "q1": round(q[0], 3), "q3": round(q[-1], 3)}
+    return None
+
+
+# ───────────────────────── 공고 수집 ─────────────────────────
+def collect(api, now, stats):
+    days = min(int(CFG["lookback_days"]), 7)
+    raw = []
+    for b, e in windows(now, days):
+        raw += api.get_all(OP_LIST, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e})
     # 같은 공고번호는 최신 차수만
     latest = {}
     for it in raw:
@@ -270,54 +376,96 @@ def collect(api, now):
         if no not in latest or str(it.get("bidNtceOrd", "")) > str(latest[no].get("bidNtceOrd", "")):
             latest[no] = it
 
-    results = []
+    # 1차: 이름·마감으로 후보 추리기
+    cands = []
     for it in latest.values():
         name = it.get("bidNtceNm", "")
         if "취소" in str(it.get("ntceKindNm", "")):
             continue
-        cat = classify(name)
-        if not cat or excluded(name):
+        if not classify(name) or excluded(name) or too_big(it, name):
             continue
         close = parse_dt(it.get("bidClseDt"))
         if close and close < now:
             continue
-        ok, rgn = region_ok(api, it)
-        if not ok:
+        cands.append(it)
+    nos = {c["bidNtceNo"] for c in cands}
+    print(f"용역 공고 {len(latest)}건 중 건축 후보 {len(cands)}건")
+
+    # 2차: 참가지역·면허·기초금액 (기간 일괄 → 안 되면 공고별)
+    mock = isinstance(api, MockApi)
+    rgn = None if mock else bulk_by_notice(api, OP_RGN, now, days, nos, True)
+    lcn = None if mock else bulk_by_notice(api, OP_LCNS, now, days, nos, True)
+    bss = None if mock else bulk_by_notice(api, OP_BSIS, now, days, nos, False)
+    cap = int(CFG.get("max_detail_lookups", 150))
+
+    results = []
+    for i, it in enumerate(sorted(cands, key=lambda x: x.get("bidClseDt") or "9")):
+        name, no = it.get("bidNtceNm", ""), it["bidNtceNo"]
+        linked = is_linked(it)
+        detail_ok = i < cap
+        # 참가지역
+        inline = it.get("prtcptLmtRgnNm") or ""
+        if inline:
+            rnames = [s.strip() for s in inline.replace("/", ",").split(",") if s.strip()]
+        else:
+            rows = rgn.get(no, []) if rgn is not None else (per_notice(api, OP_RGN, it) if detail_ok else [])
+            rnames = [r.get("prtcptPsblRgnNm", "") for r in rows if r.get("prtcptPsblRgnNm")]
+        if rnames and not any(CFG["region"] in n for n in rnames):
             continue
-        lic = license_info(api, it)
+        if not rnames and not CFG.get("include_nationwide", False):
+            local = " ".join([name, it.get("dminsttNm", ""), it.get("ntceInsttNm", "")])
+            if not any(a in local for a in CFG.get("region_aliases", [CFG["region"]])) and "공모" not in name:
+                continue          # 지역제한 없는 타지역 공고는 제외
+        region = ", ".join(sorted(set(rnames))) if rnames else ("확인필요(자체조달)" if linked else "전국")
+        # 면허
+        rows = lcn.get(no, []) if lcn is not None else (per_notice(api, OP_LCNS, it) if detail_ok else [])
+        lic = " / ".join(dict.fromkeys(str(first(r, "lcnsLmtNm", "permsnIndstrytyList")) for r in rows
+                                       if first(r, "lcnsLmtNm", "permsnIndstrytyList")))
         if lic and CFG["require_architect_license_when_listed"] and \
                 not any(k in lic for k in CFG["license_keywords"]):
             continue
+        # 기초금액·예가범위
+        rows = bss.get(no, []) if bss is not None else (per_notice(api, OP_BSIS, it, now) if detail_ok else [])
+        bsis, rng = None, list(CFG["default_price_range"])
+        if rows:
+            r = rows[-1]
+            bsis = num(r.get("bsisAmt"))
+            lo, hi = num(r.get("rsrvtnPrceRngBgnRate")), num(r.get("rsrvtnPrceRngEndRate"))
+            rng = [lo if lo is not None else rng[0], hi if hi is not None else rng[1]]
+
         presmpt = num(it.get("presmptPrce"))
         budget = num(it.get("asignBdgtAmt"))
-        lower, lower_src = lower_limit(it, presmpt)
+        demand, org = it.get("dminsttNm", ""), it.get("ntceInsttNm", "")
+        lower, lower_src = lower_limit(it, presmpt, (demand, org))
         method, price_based = method_of(it)
-        bsis, rng = bsis_info(api, it, now)
         est = False
         if not bsis and (budget or presmpt):  # 기초금액 미공개 → 추정
             bsis, est = (budget or presmpt * 1.1), True
-        linked = is_linked(it)
+        rec = recommend_rate(stats, demand, org) if price_based else None
         results.append({
-            "no": it["bidNtceNo"], "ord": it.get("bidNtceOrd", ""),
-            "name": name, "cat": cat,
-            "group": agency_group(it.get("dminsttNm", ""), it.get("ntceInsttNm", "")),
+            "no": no, "ord": it.get("bidNtceOrd", ""),
+            "name": name, "cat": classify(name),
+            "group": agency_group(demand, org),
             "source": "자체조달 연계" if linked else "나라장터",
-            "org": it.get("ntceInsttNm", ""), "demand": it.get("dminsttNm", ""),
+            "org": org, "demand": demand,
             "posted": it.get("bidNtceDt", ""), "close": it.get("bidClseDt", ""),
             "open": it.get("opengDt", ""),
+            "reg_close": first(it, "bidQlfctRgstDt", "bidPrtcptRgstClseDt", "prtcptRgstClseDt"),
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
             "range": rng, "lower": lower, "lower_src": lower_src,
             "method": method, "price_based": price_based,
-            "prices": bid_prices(bsis, lower, rng) if price_based else None,
-            "region": rgn,
+            "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,
+            "region": region,
+            "local": any(a in " ".join([region, name, demand, org]) for a in CFG.get("region_aliases", [CFG["region"]])),
             "license": lic or ("자체조달 공고문 확인" if linked else "제한없음(공고문 확인)"),
             "url": it.get("bidNtceDtlUrl") or it.get("bidNtceUrl") or
-                   f"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo={it['bidNtceNo']}&bidPbancOrd={it.get('bidNtceOrd','000')}",
+                   f"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo={no}&bidPbancOrd={it.get('bidNtceOrd','000')}",
         })
     results.sort(key=lambda x: x["close"] or "9")
     return results, len(raw)
 
 
+# ───────────────────────── 기관 API 직접 추가(선택) ─────────────────────────
 def http_items(url, params):
     """공공데이터포털 API 공통: JSON/XML 둘 다 받아 item 목록으로"""
     q = urllib.parse.urlencode(params)
@@ -337,7 +485,7 @@ def http_items(url, params):
     return [items] if isinstance(items, dict) else items
 
 
-def collect_extra(key, now, seen_nos):
+def collect_extra(key, now, seen_nos, stats):
     out = []
     for src in CFG.get("extra_sources", []):
         if not src.get("enabled") or not src.get("url"):
@@ -374,19 +522,21 @@ def collect_extra(key, now, seen_nos):
             est = False
             if not bsis and presmpt:
                 bsis, est = presmpt * 1.1, True
-            lower, lower_src = lower_limit({}, presmpt)
+            lower, lower_src = lower_limit({}, presmpt, (g(r, "org"),))
             method, price_based = method_of({"cntrctCnclsMthdNm": g(r, "method"), "bidNtceNm": name})
             rng = CFG["default_price_range"]
+            rec = recommend_rate(stats, g(r, "org"), "") if price_based else None
             out.append({
                 "no": no, "ord": "", "name": name, "cat": cat,
                 "group": src.get("group") or agency_group(g(r, "org")), "source": src["name"],
                 "org": g(r, "org"), "demand": "", "posted": g(r, "posted"),
-                "close": g(r, "close"), "open": g(r, "open"),
+                "close": g(r, "close"), "open": g(r, "open"), "reg_close": g(r, "reg_close"),
                 "presmpt": presmpt, "budget": None, "bsis": bsis, "bsis_est": est,
                 "range": rng, "lower": lower, "lower_src": lower_src,
                 "method": method, "price_based": price_based,
-                "prices": bid_prices(bsis, lower, rng) if price_based else None,
+                "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,
                 "region": rgn or "확인필요", "license": "공고문 확인",
+                "local": any(a in " ".join([rgn, name, g(r, "org")]) for a in CFG.get("region_aliases", [CFG["region"]])),
                 "url": g(r, "url") or src.get("detail_url", ""),
             })
             seen_nos.add(no)
@@ -403,6 +553,7 @@ def probe(url):
         print(f"  {k:28s} {str(v)[:60]}")
 
 
+# ───────────────────────── 저장·알림 ─────────────────────────
 def merge_history(results, today):
     path = DOCS / "data.json"
     seen = {}
@@ -415,7 +566,6 @@ def merge_history(results, today):
         r["first_seen"] = seen.get(r["no"], today)
         r["new"] = r["first_seen"] == today
         seen[r["no"]] = r["first_seen"]
-    # 60일 지난 기록 정리
     cut = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=60)).strftime("%Y-%m-%d")
     return {k: v for k, v in seen.items() if v >= cut}
 
@@ -435,9 +585,10 @@ def telegram(results, page_url, error=None):
     for r in new[:15]:
         p = ""
         if r["prices"]:
-            mid = r["prices"]["targets"][len(r["prices"]["targets"]) // 2]
-            p = f"\n   투찰 {won(mid['price'])}" + (" (추정)" if r["bsis_est"] else "")
-        lines.append(f"• [{r['cat']}·{r['group']}] {r['name']}\n   {r['demand'] or r['org']} · 마감 {r['close'][:16]}{p}")
+            t = r["prices"].get("recommend") or r["prices"]["targets"][len(r["prices"]["targets"]) // 2]
+            p = f"\n   투찰 {won(t['price'])} (사정률 {t['rate']}%)" + (" · 추정" if r["bsis_est"] else "")
+        reg = f" · 등록마감 {str(r['reg_close'])[:16]}" if r.get("reg_close") else ""
+        lines.append(f"• [{r['cat']}·{r['group']}] {r['name']}\n   {r['demand'] or r['org']} · 마감 {r['close'][:16]}{reg}{p}")
     if page_url:
         lines.append(f"\n전체 보기: {page_url}")
     data = urllib.parse.urlencode({"chat_id": chat, "text": "\n".join(lines)[:4000]}).encode()
@@ -450,14 +601,16 @@ def telegram(results, page_url, error=None):
 def explain(msg):
     """API 오류를 사람이 읽을 수 있는 안내로"""
     hints = []
-    if "SERVICE_KEY_IS_NOT_REGISTERED" in msg or "등록되지 않은" in msg or "NOT_REGISTERED" in msg:
-        hints.append("인증키가 아직 활성화되지 않았거나 이 API(입찰공고정보서비스)에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요.")
+    if "NOT_REGISTERED" in msg or "등록되지 않은" in msg:
+        hints.append("인증키가 아직 활성화되지 않았거나 이 API에 활용신청이 안 된 키입니다. 1~2시간 뒤 다시 실행하세요.")
     elif "SERVICE_ACCESS_DENIED" in msg or "PERMISSION_DENIED" in msg:
         hints.append("이 API에 대한 활용신청 승인 상태를 공공데이터포털 마이페이지에서 확인하세요.")
+    elif "조달청 오류" in msg:
+        hints.append("조달청 서버가 요청 조건을 거절했습니다. 캡처해서 알려주세요.")
     elif "403" in msg and "(본문 없음)" in msg:
-        hints.append("조달청 서버가 해외(GitHub) 접속을 막았을 가능성이 큽니다. 윈도우 PC에서 실행하는 방식으로 바꿔야 할 수 있습니다.")
+        hints.append("조달청 서버가 해외(GitHub) 접속을 막았을 가능성이 있습니다.")
     elif "401" in msg or "403" in msg:
-        hints.append("인증키 값을 확인하세요. Secrets에는 '일반 인증키(Decoding)'를 넣어야 합니다.")
+        hints.append("인증키 값을 확인하세요.")
     return (" ".join(hints) + " [원문] " + msg)[:900]
 
 
@@ -476,19 +629,28 @@ def main():
     mock = "--mock" in sys.argv
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
+    key = os.environ.get("G2B_API_KEY")
     if mock:
         api = MockApi()
     else:
-        key = os.environ.get("G2B_API_KEY")
         if not key:
             sys.exit("G2B_API_KEY 환경변수(공공데이터포털 인증키)가 필요합니다.")
-        api = Api(key)
+        api = Api(key, CFG["base_urls"], "입찰공고")
 
+    # 1) 낙찰 통계(추천 사정률) — 실패해도 공고 수집은 계속
+    stats = load_stats()
+    stats_err = None
+    if mock:
+        stats = json.loads((ROOT / "tests" / "mock.json").read_text(encoding="utf-8")).get("stats", stats)
+    else:
+        stats, stats_err = update_stats(key, now, stats)
+
+    # 2) 공고 수집
     error = None
     try:
-        results, scanned = collect(api, now)
+        results, scanned = collect(api, now, stats)
         if not mock:
-            results += collect_extra(api.key, now, {r["no"] for r in results})
+            results += collect_extra(key, now, {r["no"] for r in results}, stats)
             results.sort(key=lambda x: x["close"] or "9")
     except Exception as e:
         error = explain(str(e))
@@ -498,17 +660,29 @@ def main():
     meta = {"updated": now.strftime("%Y-%m-%d %H:%M"), "scanned": scanned,
             "count": len(results), "new": sum(r["new"] for r in results),
             "region": CFG["region"], "calls": api.calls, "error": error,
+            "stats_n": len(stats.get("records", {})),
+            "stats_error": explain(stats_err) if stats_err else None,
             "groups": {g: sum(1 for r in results if r["group"] == g)
                        for g in [x["name"] for x in CFG["agency_groups"]] + ["기타"]}}
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.json").write_text(json.dumps({"meta": meta, "items": results, "seen": seen},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
+    if not mock:
+        (DOCS / "stats.json").write_text(json.dumps(stats, ensure_ascii=False), encoding="utf-8")
+        (DOCS / "api_sample.json").write_text(json.dumps(SAMPLES, ensure_ascii=False, indent=1), encoding="utf-8")
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     html = tpl.replace("/*__DATA__*/null", json.dumps({"meta": meta, "items": results}, ensure_ascii=False))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
-    print(f"전체 {scanned}건 중 대상 {len(results)}건 (신규 {meta['new']}건), API 호출 {api.calls}회")
+    print(f"전체 {scanned}건 중 대상 {len(results)}건 (신규 {meta['new']}건), "
+          f"API 호출 {api.calls}회, 사정률 통계 {meta['stats_n']}건")
     if not mock:
-        telegram(results, os.environ.get("PAGE_URL", ""), error)
+        page = os.environ.get("PAGE_URL", "")
+        telegram(results, page, error)
+        try:
+            import kakao
+            kakao.notify(results, meta, page, parse_dt, now)
+        except ImportError as e:
+            print("카카오 모듈 없음:", e)
 
 
 if __name__ == "__main__":
