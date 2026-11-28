@@ -315,6 +315,160 @@
         "region": "zoneRstrct1"
       },
       "detail_url": "https://ebid.lh.or.kr"
+    },
+    {
+      "name": "한국수자원공사",
+      "group": "공기업",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B500001/ebid/tndr3/servcList",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "",
+        "end": "",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "tndrPbanno",
+        "name": "tndrPblancNm",
+        "org": "cntrctDeptNm",
+        "posted": "tndrPblancDe",
+        "close": "tndrPblancEnddt",
+        "presmpt": "tndrPlnprc",
+        "method": "ctrmthdCdNm"
+      },
+      "detail_url": "https://ebid.kwater.or.kr",
+      "org_prefix": "한국수자원공사 "
+    },
+    {
+      "name": "한국가스공사",
+      "group": "공기업",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B551210/bidInfoList2/getBidInfoList2",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "",
+        "end": "",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "NOTICE_CODE",
+        "name": "NOTICE_NAME",
+        "posted": "NOTICE_DT",
+        "close": "END_DT",
+        "open": "OPEN_DT",
+        "method": "CONT_METHOD_NAME"
+      },
+      "detail_url": "https://bid.kogas.or.kr",
+      "org_fixed": "한국가스공사"
+    },
+    {
+      "name": "한국지역난방공사",
+      "group": "공기업",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B550373/kdhcbidding2/bidding2",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "",
+        "end": "",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "bidAnnoNo",
+        "name": "caseNm",
+        "org": "gdeptNm",
+        "posted": "regiDt",
+        "open": "bidDt"
+      },
+      "detail_url": "https://ebid.kdhc.co.kr",
+      "org_prefix": "한국지역난방공사 "
+    },
+    {
+      "name": "한국남부발전",
+      "group": "전력·원자력",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B552520/BidsInfo/getDataService",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "",
+        "end": "",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "announceno",
+        "name": "title",
+        "posted": "annday3",
+        "reg_close": "appledt3",
+        "close": "subedt3",
+        "presmpt": "estprc3",
+        "bsis": "estbas3",
+        "region": "limreg4"
+      },
+      "detail_url": "https://ebid.kospo.co.kr",
+      "org_fixed": "한국남부발전"
+    },
+    {
+      "name": "한국중부발전",
+      "group": "전력·원자력",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B552521/cbid/getData",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "strDateS",
+        "end": "strDateE",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "bidNo",
+        "name": "bidName",
+        "org": "orderName",
+        "posted": "bidStart",
+        "reg_close": "bidJoinEnd",
+        "close": "bidThrowEnd",
+        "presmpt": "presumedValue",
+        "bsis": "basisMoney",
+        "method": "bidRace"
+      },
+      "detail_url": "https://cbid.komipo.co.kr",
+      "org_prefix": "한국중부발전 "
+    },
+    {
+      "name": "한국마사회",
+      "group": "공기업",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/B551015/API182/E-noticeInfo",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "notice_year",
+        "end": "",
+        "format": "%Y"
+      },
+      "fields": {
+        "no": "bCode",
+        "name": "bidName",
+        "org": "demandAuth",
+        "posted": "noticeDate",
+        "reg_close": "registEndDate",
+        "close": "bidEndDate"
+      },
+      "detail_url": "https://ebid.kra.co.kr"
     }
   ],
   "max_detail_lookups": 150,
