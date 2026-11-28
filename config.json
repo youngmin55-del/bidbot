@@ -232,60 +232,87 @@
   "_추가수집설명": "나라장터에 연계되지 않는 공고를 기관 API에서 직접 받을 때 씁니다. 공공데이터포털에서 활용신청하면 '요청주소'가 보입니다. url을 채우고 enabled를 true로 바꾼 뒤, 'python bidbot.py --probe 요청주소'로 실제 필드명을 확인해 fields를 맞추세요.",
   "extra_sources": [
     {
-      "name": "국방전자조달(D2B)",
+      "name": "국방전자조달(D2B) 시설",
       "group": "국방",
-      "enabled": false,
-      "url": "",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/1690000/BidPblancInfoService/getFcltyCmpetBidPblancList",
       "params": {
         "numOfRows": 500,
         "pageNo": 1
       },
       "date_params": {
-        "start": "",
-        "end": "",
+        "start": "anmtDateBegin",
+        "end": "anmtDateEnd",
         "format": "%Y%m%d"
       },
       "fields": {
-        "no": "",
-        "name": "",
-        "org": "",
-        "posted": "",
-        "close": "",
-        "open": "",
-        "presmpt": "",
-        "bsis": "",
-        "method": "",
-        "region": "",
-        "url": ""
+        "no": "pblancNo",
+        "g2b": "g2bPblancNo",
+        "name": "cntrwkNm",
+        "org": "ornt",
+        "posted": "pblancDate",
+        "close": "biddocPresentnClosDt",
+        "open": "opengDt",
+        "reg_close": "bidPartcptRegistClosDt",
+        "bsis": "baseAmnt",
+        "method": "cntrctMth"
+      },
+      "detail_url": "https://www.d2b.go.kr"
+    },
+    {
+      "name": "국방전자조달(D2B) 용역",
+      "group": "국방",
+      "enabled": true,
+      "url": "https://apis.data.go.kr/1690000/BidPblancInfoService/getDmstcCmpetBidPblancList",
+      "params": {
+        "numOfRows": 500,
+        "pageNo": 1
+      },
+      "date_params": {
+        "start": "anmtDateBegin",
+        "end": "anmtDateEnd",
+        "format": "%Y%m%d"
+      },
+      "fields": {
+        "no": "pblancNo",
+        "g2b": "g2bPblancNo",
+        "name": "bidNm",
+        "org": "ornt",
+        "posted": "pblancDate",
+        "close": "biddocPresentnClosDt",
+        "open": "opengDt",
+        "reg_close": "bidPartcptRegistClosDt",
+        "bsis": "bsicExpt",
+        "method": "cntrctMth"
       },
       "detail_url": "https://www.d2b.go.kr"
     },
     {
       "name": "LH 전자조달",
       "group": "공기업",
-      "enabled": false,
-      "url": "",
+      "enabled": true,
+      "org_prefix": "LH ",
+      "url": "https://apis.data.go.kr/B552555/OpenBidInfoList/getOpenBidInfo",
       "params": {
         "numOfRows": 500,
         "pageNo": 1
       },
       "date_params": {
-        "start": "",
-        "end": "",
+        "start": "tndrbidRegDtStart",
+        "end": "tndrbidRegDtEnd",
         "format": "%Y%m%d"
       },
       "fields": {
-        "no": "",
-        "name": "",
-        "org": "",
-        "posted": "",
-        "close": "",
-        "open": "",
-        "presmpt": "",
-        "bsis": "",
-        "method": "",
-        "region": "",
-        "url": ""
+        "no": "bidNum",
+        "name": "bidnmKor",
+        "org": "zoneHqCd",
+        "posted": "tndrbidRegDt",
+        "close": "tndrdocAcptEndDtm",
+        "open": "openDtm",
+        "presmpt": "presmtPrc",
+        "bsis": "fdmtlAmt",
+        "method": "sunjungNm",
+        "region": "zoneRstrct1"
       },
       "detail_url": "https://ebid.lh.or.kr"
     }
@@ -421,5 +448,16 @@
   "region_aliases": [
     "부산"
   ],
-  "window_days": 3
+  "window_days": 3,
+  "korail": {
+    "enabled": true,
+    "keywords": [
+      "설계",
+      "감리",
+      "건설사업관리",
+      "건축",
+      "리모델링",
+      "연구"
+    ]
+  }
 }
