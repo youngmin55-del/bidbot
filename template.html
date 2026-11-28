@@ -120,7 +120,8 @@ function card(it){
         <tr><td>예가범위 상단 ${it.prices.range_high.rate}%</td><td>${won(it.prices.range_high.price)}</td></tr>
       </table></details></div>`;
   } else {
-    bid = `<div class="note">${it.method} — 가격 하한 투찰 방식이 아니어서 투찰금액을 계산하지 않았습니다.</div>`;
+    bid = it.bsis ? `<div class="note">${it.method} — 가격 하한 투찰 방식이 아니어서 투찰금액을 계산하지 않았습니다.</div>`
+      : `<div class="note">이 기관 시스템은 기초금액을 목록에 공개하지 않습니다. 공고문에서 기초금액을 확인해 주세요.</div>`;
   }
   const badge = regDd ? `등록 ${regDd}` : dd;
   const urgent = /오늘|D-1$/.test(regDd || dd);
