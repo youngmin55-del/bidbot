@@ -1,6 +1,6 @@
 {
-  "name": "부산 건축 용역 입찰",
-  "short_name": "입찰",
+  "name": "디엘에스건축사사무소 입찰시스템",
+  "short_name": "DLS 입찰",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
