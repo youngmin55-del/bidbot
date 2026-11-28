@@ -34,6 +34,20 @@ def notify(results, meta, page_url, parse_dt, now):
             lines.append(f"[어제·오늘 개찰 결과 {len(outs)}건]")
             for o in outs[:6]:
                 lines.append(f"• {o['name'][:30]} 낙찰 {int(o['amt']):,}원(사정률 {o['rate']}%) → {o['verdict']}")
+        comp = [r for r in results if r.get("method") == "설계공모"]
+        if comp:
+            def nxt(r):
+                ds = [parse_dt(str(v)) for v in list((r.get("dates") or {}).values()) + [r.get("reg_close"), r.get("close"), r.get("open")] if v]
+                ds = [d for d in ds if d and d > now]
+                return min(ds) if ds else None
+            new_c = [r for r in comp if r.get("new")]
+            due = [r for r in comp if nxt(r) and (nxt(r) - now).days < 3]
+            lines.append("")
+            lines.append(f"[설계공모] 진행 {len(comp)}건 · 신규 {len(new_c)}건 · 3일 내 일정 {len(due)}건")
+            for r in (new_c + [d for d in due if d not in new_c])[:6]:
+                d = nxt(r)
+                lines.append(f"• {r['name'][:34]}" + (f" (다음 일정 {d.month}/{d.day} {d:%H:%M})" if d else ""))
+            lines.append("설계공모 화면: " + page_url.rstrip("/") + "/compe.html")
         push("\n".join(lines), click=page_url)
         print("ntfy 알림 전송 완료")
     except Exception as e:
