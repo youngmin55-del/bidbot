@@ -80,6 +80,7 @@
 </footer>
 <script>
 const DATA = /*__DATA__*/null;
+if (DATA && DATA.items) DATA.items = DATA.items.filter(i => i.method !== "설계공모");   // 설계공모는 compe.html에서만
 const CATS = ["전체","설계","감리","연구"];
 let cat = "전체";
 let grp = "전체기관";
