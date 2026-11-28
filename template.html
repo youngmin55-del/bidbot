@@ -104,19 +104,21 @@ function card(it){
   if (it.prices && it.bsis && it.lower){
     const rec = it.prices.recommend;
     const r = myRate || (rec ? rec.rate : it.prices.targets[Math.floor(it.prices.targets.length/2)].rate);
-    const label = myRate ? "내 사정률" : (rec ? "추천 사정률" : "사정률");
+    const label = myRate ? "내 사정률" : "추천 사정률";
     const rows = it.prices.targets.map(t => `<tr><td>사정률 ${t.rate}%</td><td>${won(t.price)}</td></tr>`).join("");
-    const recRow = rec ? `<tr class="rec"><td>추천 ${rec.rate}%</td><td>${won(rec.price)}</td></tr>` : "";
-    const recNote = rec ? `<div class="why">추천 근거: ${rec.basis} ${rec.n}건의 사정률 중앙값 · 절반이 ${rec.q1}~${rec.q3}% 사이</div>` : "";
+    const why = myRate ? "직접 입력한 사정률로 계산"
+      : (!rec || !rec.n ? "낙찰 통계가 쌓이기 전 기본값 (며칠 뒤 자동으로 바뀝니다)"
+      : rec.wins != null ? `${rec.basis} ${rec.n}건 분석 · 이 금액이었으면 ${rec.wins}건(${Math.round(rec.wins/rec.n*100)}%) 낙찰`
+      : `${rec.basis} ${rec.n}건 중앙값`);
     const lsrc = {"공고":"공고 기준","기관기준":"기관 기준·공고문 확인","기준표":"조달청 기준·공고문 확인"}[it.lower_src] || "";
     bid = `<div class="bid">
-      <div class="h"><span>투찰금액 · ${label} ${r}%${it.bsis_est ? ' · <b class="warn">추정</b>' : ''}</span><span>하한율 ${it.lower}%</span></div>
+      <div class="h"><span>추천 투찰금액${it.bsis_est ? ' · <b class="warn">기초금액 추정</b>' : ''}</span><span>이 금액 그대로 입력</span></div>
       <div class="main">${won(priceAt(it, r))}</div>
-      <div class="why">하한율: ${lsrc}</div>
-      <table>${recRow}${rows}
+      <div class="why">${label} ${r}% × 하한율 ${it.lower}%(${lsrc}) · ${why}</div>
+      <details><summary class="why">다른 사정률 금액 보기</summary><table>${rows}
         <tr><td>예가범위 하단 ${it.prices.range_low.rate}%</td><td>${won(it.prices.range_low.price)}</td></tr>
         <tr><td>예가범위 상단 ${it.prices.range_high.rate}%</td><td>${won(it.prices.range_high.price)}</td></tr>
-      </table>${recNote}</div>`;
+      </table></details></div>`;
   } else {
     bid = `<div class="note">${it.method} — 가격 하한 투찰 방식이 아니어서 투찰금액을 계산하지 않았습니다.</div>`;
   }
