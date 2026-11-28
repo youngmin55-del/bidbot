@@ -45,6 +45,7 @@ class Api:
     def _get(self, base, op, params):
         q = {"serviceKey": self.key, "type": "json", **params}
         url = f"{base}/{op}?" + urllib.parse.urlencode(q)
+        where = f"{base}/{op}"
         req = urllib.request.Request(url, headers={"User-Agent": "g2b-bidbot/1.0"})
         for attempt in range(3):
             try:
@@ -55,15 +56,19 @@ class Api:
             except urllib.error.HTTPError as e:  # 서버가 보낸 거절 사유를 그대로 남김
                 body = e.read().decode("utf-8", "replace").strip().replace("\n", " ")
                 if e.code in (401, 403) or attempt == 2:
-                    raise RuntimeError(f"HTTP {e.code} {e.reason} | {base} | {body[:300] or '(본문 없음)'}")
+                    raise RuntimeError(f"HTTP {e.code} {e.reason} | {where} | {body[:200] or '(본문 없음)'}")
                 time.sleep(2 + attempt * 3)
             except Exception as e:  # 일시 장애는 재시도
                 if attempt == 2:
-                    raise RuntimeError(f"{type(e).__name__}: {e} | {base}")
+                    raise RuntimeError(f"{type(e).__name__}: {e} | {where}")
                 time.sleep(2 + attempt * 3)
         if raw.lstrip().startswith("<"):
             raise RuntimeError(f"API 오류 응답(XML): {raw[:300]}")
         data = json.loads(raw)
+        for k, v in data.items():  # 나라장터식 오류 응답 {"...ResponseError": {"header": {...}}}
+            if "Error" in k and isinstance(v, dict):
+                h = v.get("header", {})
+                raise RuntimeError(f"조달청 오류 {h.get('resultCode')}: {h.get('resultMsg')} | {where}")
         resp = data.get("response", data)
         head = resp.get("header", {})
         if head.get("resultCode") not in (None, "00", "0"):
@@ -77,18 +82,22 @@ class Api:
         return items, int(body.get("totalCount") or 0)
 
     def get(self, op, params):
-        bases = [self.base] if self.base else CFG["base_urls"]
+        """주소(…Service / …Service02) × 기능명(…02 / 예전 이름) 조합을 차례로 시도하고, 성공한 조합을 기억"""
+        combos = [self.base] if self.base else [
+            (b, suf) for suf in ("02", "") for b in CFG["base_urls"]]
         errors = []
-        for b in bases:
+        for b, suf in combos:
             try:
-                res = self._get(b, op, params)
-                self.base = b
+                res = self._get(b, op + suf, params)
+                if not self.base:
+                    print(f"API 연결 성공: {b}/{op + suf}")
+                self.base = (b, suf)
                 return res
             except Exception as e:
                 errors.append(str(e))
         raise RuntimeError(" // ".join(errors))
 
-    def get_all(self, op, params, rows=999, max_pages=30):
+    def get_all(self, op, params, rows=100, max_pages=60):
         out, page = [], 1
         while page <= max_pages:
             items, total = self.get(op, {**params, "pageNo": page, "numOfRows": rows})
