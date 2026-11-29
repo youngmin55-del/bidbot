@@ -623,6 +623,9 @@ def collect_extra(key, now, seen_nos, stats):
             params[dp["end"]] = now.strftime(fmt)
         try:
             rows = http_items(src["url"], params)
+            if dp.get("end") and fmt == "%Y%m":      # 월 단위 조회(수자원공사 등): 지난달 공고도 함께
+                prev = (now.replace(day=1) - timedelta(days=1)).strftime(fmt)
+                rows = rows + http_items(src["url"], {**params, dp["end"]: prev})
         except Exception as e:
             print(f"[{src['name']}] 수집 실패: {e}")
             continue

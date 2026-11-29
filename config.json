@@ -327,8 +327,8 @@
       },
       "date_params": {
         "start": "",
-        "end": "",
-        "format": "%Y%m%d"
+        "end": "searchDt",
+        "format": "%Y%m"
       },
       "fields": {
         "no": "tndrPbanno",

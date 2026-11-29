@@ -9,7 +9,7 @@ def get(url, data=None, headers=None, n=700):
         req = urllib.request.Request(url, data=data, headers={"User-Agent": "Mozilla/5.0", **(headers or {})})
         with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
             b = r.read().decode("utf-8", "replace")
-            return f"{r.status} {r.geturl()[:80]} len={len(b)}\n{re.sub(r'\s+', ' ', b)[:n]}"
+            return f"{r.status} len={len(b)}\n{re.sub(r'\s+', ' ', b)[:n]}"
     except Exception as e:
         return f"ERR {type(e).__name__}: {str(e)[:200]}"
 def api(name, url, **p):
