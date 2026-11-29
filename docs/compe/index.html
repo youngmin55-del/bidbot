@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디엘에스건축사사무소 설계공모</title>
+<link rel="icon" type="image/png" href="favicon.png?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="manifest" href="manifest.json?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="디엘에스건축사사무소 설계공모">
+<style>
+  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px 18px 10px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px}
+  h1 small{font-size:14px;font-weight:500;margin-left:6px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:5px;vertical-align:top}
+  .nav{display:flex;gap:14px;margin-top:6px;font-size:13px}
+  .nav a{color:var(--sub)}
+  .meta{color:var(--sub);font-size:12.5px;margin-top:4px}
+  .tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:#fff}
+  main{padding:14px 18px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .top{display:flex;gap:8px;align-items:flex-start}
+  .name{font-weight:700;font-size:16.5px;line-height:1.4;flex:1}
+  .star{border:0;background:none;font-size:22px;cursor:pointer;line-height:1;color:#bbb;padding:0 2px}
+  .star.on{color:var(--acc)}
+  .org{color:var(--sub);font-size:13px;margin-top:2px}
+  .b{display:inline-block;font-size:11.5px;border:1px solid #cfcac0;border-radius:4px;padding:0 6px;margin:6px 4px 0 0;color:#444}
+  .b.new{background:var(--acc);border-color:var(--acc);color:#fff}
+  .b.loc{border-color:#111;color:#111}
+  .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+  .st{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .st .k{font-size:12px;color:var(--sub)}
+  .st .v{font-weight:600;font-size:14px}
+  .st .d{font-size:12.5px;font-weight:700;margin-top:2px}
+  .st.past{opacity:.45}
+  .st.next{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .soon{color:var(--acc)}
+  .fee{margin-top:10px;font-size:13.5px}
+  .btns{display:flex;gap:8px;margin-top:12px}
+  .btns a{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--ink);color:var(--ink)}
+  .btns a.go{background:var(--ink);color:#fff}
+  .empty{text-align:center;color:#888;padding:40px 0}
+  footer{color:var(--sub);font-size:12px;padding:0 18px 30px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>디엘에스건축사사무소<small>설계공모</small><span class="dot"></span></h1>
+  <div class="nav"><a href="javascript:location.reload()">새로고침 ↻</a></div>
+  <div class="meta" id="meta">불러오는 중…</div>
+  <div class="tabs" id="tabs"></div>
+</div></header>
+<main class="wrap" id="list"></main>
+<footer class="wrap">
+  나라장터에 올라온 설계공모(자체조달 연계 포함) 중 부산 업체가 참가할 수 있거나 지역제한이 없는 공고입니다. 일정은 나라장터 기준(참가등록 마감 → 작품·제안서 제출 → 개찰·심사)이며, 질의 마감·현장설명·심사일 등 세부 일정은 반드시 공모지침서로 확인하세요. ☆를 누르면 관심 공모로 표시됩니다(이 기기에만 저장).
+</footer>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eok = v => !v ? "-" : v >= 1e8 ? (v/1e8).toFixed(2).replace(/\.?0+$/,"") + "억원" : Math.round(v/1e4).toLocaleString("ko-KR") + "만원";
+const toDate = s => { if (!s) return null; const d = new Date(String(s).replace(" ", "T").slice(0,16) + ":00+09:00"); return isNaN(d) ? null : d; };
+const kday = x => Math.floor((x.getTime() + 9*3600e3) / 864e5);
+const dd = s => { const d = toDate(s); if (!d) return ""; if (d < Date.now()) return "지남"; const n = kday(d) - kday(new Date()); return n <= 0 ? "오늘" : "D-" + n; };
+let stars = {}; try { stars = JSON.parse(localStorage.getItem("compeStars") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("compeStars", JSON.stringify(stars)); } catch (e) {} };
+let tab = "전체", D = [];
+function draw() {
+  const isLocal = i => i.local;
+  const soon = i => { const d = toDate(i.reg_close || i.close); return d && d > Date.now() && (d - Date.now()) < 7*864e5; };
+  const T = [["전체", D.length], ["관심 ☆", D.filter(i => stars[i.no]).length], ["부산", D.filter(isLocal).length], ["7일 내 마감", D.filter(soon).length]];
+  document.getElementById("tabs").innerHTML = T.map(([t, n]) => `<button class="${t === tab ? "on" : ""}" data-t="${t}">${t} ${n}</button>`).join("");
+  const rows = D.filter(i => tab === "전체" || (tab === "관심 ☆" ? stars[i.no] : tab === "부산" ? isLocal(i) : soon(i)));
+  document.getElementById("list").innerHTML = rows.map(i => {
+    const L = {pqApplDocRcptDt: "PQ서류 접수", bidQlfctRgstDt: "참가등록 마감", tpEvalApplClseDt: "제안서 제출 마감",
+               arsltReqstdocRcptDt: "실적서류 접수", bidClseDt: "작품·입찰 마감", dcmtgOprtnDt: "서류 개봉", opengDt: "개찰·심사"};
+    const dt = Object.assign({bidQlfctRgstDt: i.reg_close, bidClseDt: i.close, opengDt: i.open}, i.dates || {});
+    let steps = Object.entries(L).filter(([k]) => dt[k]).map(([k, n]) => [n, dt[k]]).sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+    if (!steps.length) steps = [["개찰·심사", i.open]];
+    const nextIdx = steps.findIndex(([, v]) => { const d = toDate(v); return d && d > Date.now(); });
+    const st = steps.map(([k, v], n) => { const x = dd(v);
+      return `<div class="st ${x === "지남" ? "past" : ""} ${n === nextIdx ? "next" : ""}"><div class="k">${k}</div><div class="v">${esc(String(v || "공고문 확인").slice(0,16))}</div><div class="d ${/오늘|D-[1-3]$/.test(x) ? "soon" : ""}">${x}</div></div>`; }).join("");
+    const bid = i.source === "나라장터" ? `https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc` : i.url;
+    return `<div class="card"><div class="top"><div class="name">${esc(i.name)}</div><button class="star ${stars[i.no] ? "on" : ""}" data-no="${esc(i.no)}" aria-label="관심">${stars[i.no] ? "★" : "☆"}</button></div>
+      <div class="org">${esc(i.demand || i.org)}${i.source && i.source !== "나라장터" ? " · " + esc(i.source) : ""}</div>
+      <div>${i.new ? '<span class="b new">신규</span>' : ""}${i.local ? '<span class="b loc">부산</span>' : ""}<span class="b">${esc(i.group)}</span><span class="b">참가지역 ${esc(i.region)}</span></div>
+      <div class="tl">${st}</div>
+      <div class="fee">설계비(추정가격) <b>${eok(i.presmpt)}</b>${i.budget ? ` · 배정예산 ${eok(i.budget)}` : ""}</div>
+      <div class="btns"><a href="${esc(i.url)}" target="_blank" rel="noopener">공고·지침서 보기</a><a class="go" href="${esc(bid)}" target="_blank" rel="noopener">참가 신청 ↗</a></div></div>`;
+  }).join("") || `<div class="empty">조건에 맞는 설계공모가 없습니다</div>`;
+}
+document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.t; draw(); } };
+document.getElementById("list").onclick = e => { const b = e.target.closest(".star"); if (!b) return;
+  const no = b.dataset.no; if (stars[no]) delete stars[no]; else stars[no] = 1; save(); draw(); };
+fetch("../data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+  D = d.items.filter(i => i.method === "설계공모").sort((a, b) => String(a.reg_close || a.close).localeCompare(String(b.reg_close || b.close)));
+  document.getElementById("meta").textContent = `${d.meta.updated} 기준 · 진행 중 설계공모 ${D.length}건 · 신규 ${D.filter(i => i.new).length}건`;
+  draw();
+}).catch(e => document.getElementById("meta").textContent = "불러오지 못했습니다: " + e);
+</script>
+</body>
+</html>
