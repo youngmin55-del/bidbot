@@ -60,7 +60,7 @@
 <header>
   <h1>디엘에스건축사사무소<br>입찰시스템<button class="rf" onclick="location.reload()" aria-label="새로고침">↻</button></h1>
   <div class="meta" id="meta"></div>
-  <div class="meta" style="margin-top:4px"><a href="pc.html" style="color:inherit">PC 화면</a></div>
+  <div class="meta" style="margin-top:4px"><a href="result.html" style="color:inherit;font-weight:700">개찰결과</a> · <a href="pc.html" style="color:inherit">PC 화면</a></div>
   <div class="tabs" id="locs"></div>
   <div class="tabs" id="tabs"></div>
   <div class="tabs grp" id="grps"></div>
@@ -144,7 +144,7 @@ function card(it){
       <dt>면허</dt><dd>${it.license}</dd>
     </dl>
     ${bid}
-    ${it.source==="나라장터" ? `<a class="go bid" href="https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${it.no}&bidPbancOrd=${it.ord||"000"}&pbancType=pbanc" target="_blank" rel="noopener">투찰하기 ↗</a><a class="why" style="display:block;text-align:center;margin-top:6px;color:inherit" href="${it.url}" target="_blank" rel="noopener">공고 상세 보기</a>` : `<a class="go" href="${it.url}" target="_blank" rel="noopener">발주기관 시스템에서 보기 ↗</a>`}
+    ${it.source==="나라장터" ? `<a class="go bid" href="https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${it.no}&bidPbancOrd=${it.ord||"000"}&pbancType=pbanc" target="_blank" rel="noopener">투찰하기 ↗</a><a class="go" href="result.html?no=${encodeURIComponent(it.no)}&ord=${encodeURIComponent(it.ord||"000")}">개찰결과 보기</a><a class="why" style="display:block;text-align:center;margin-top:6px;color:inherit" href="${it.url}" target="_blank" rel="noopener">공고 상세 보기</a>` : `<a class="go" href="${it.url}" target="_blank" rel="noopener">발주기관 시스템에서 보기 ↗</a><a class="go" href="result.html?no=${encodeURIComponent(it.no)}&ord=${encodeURIComponent(it.ord||"000")}">개찰결과 보기</a>`}
   </div>`;
 }
 

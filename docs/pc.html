@@ -128,7 +128,7 @@ function draw() {
       <td>${esc(String(i.reg_close || "-").slice(0, 16))}${rd ? `<div class="${/오늘|D-1$/.test(rd) ? "soon" : "why"}">등록 ${rd}</div>` : ""}</td>
       <td>${esc(String(i.close || "-").slice(0, 16))}${cd ? `<div class="${/오늘|D-1$/.test(cd) ? "soon" : "why"}">${cd}</div>` : ""}</td>
       <td>${esc(String(i.open || "-").slice(0, 16))}</td>
-      <td>${i.source === "나라장터" ? `<a class="bidbtn" href="https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc" target="_blank" rel="noopener">투찰하기</a>` : `<a class="bidbtn gray" href="${esc(i.url)}" target="_blank" rel="noopener">기관 시스템</a>`}</td></tr>`;
+      <td>${i.source === "나라장터" ? `<a class="bidbtn" href="https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc" target="_blank" rel="noopener">투찰하기</a>` : `<a class="bidbtn gray" href="${esc(i.url)}" target="_blank" rel="noopener">기관 시스템</a>`}<a class="bidbtn gray" style="display:block;text-align:center;margin-top:4px" href="result.html?no=${encodeURIComponent(i.no)}&ord=${encodeURIComponent(i.ord || "000")}" target="_blank">개찰결과</a></td></tr>`;
   }).join("") || `<tr><td colspan="10" style="text-align:center;color:#888;padding:30px">조건에 맞는 공고가 없습니다</td></tr>`;
 }
 function outcomes(o) {

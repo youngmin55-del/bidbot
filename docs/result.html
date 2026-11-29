@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개찰결과 · 디엘에스건축사사무소 입찰시스템</title>
+<link rel="icon" type="image/png" href="favicon.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<meta name="theme-color" content="#F6F4F0">
+<style>
+  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28;--ok:#1d7a46}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px 18px 10px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.4px}
+  h1 small{font-size:14px;font-weight:500;margin-left:6px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:5px;vertical-align:top}
+  .nav{display:flex;gap:14px;margin-top:6px;font-size:13px}
+  .nav a{color:var(--sub)}
+  main{padding:14px 18px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .name{font-weight:700;font-size:17px;line-height:1.4}
+  .org{color:var(--sub);font-size:13px;margin-top:2px}
+  .st{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--ink)}
+  .st.done{background:var(--ink);color:#fff}
+  .st.wait{border-color:var(--acc);color:var(--acc)}
+  .big{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:12px;font-variant-numeric:tabular-nums}
+  .big small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .kv{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .kv .k{font-size:12px;color:var(--sub)}
+  .kv .v{font-weight:700;font-variant-numeric:tabular-nums}
+  .vd{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f3f1ec;font-size:14px}
+  .vd b.good{color:var(--ok)} .vd b.bad{color:var(--acc)}
+  a.go{display:block;text-align:center;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+  a.go.dark{background:var(--ink);color:#fff}
+  .note{color:var(--sub);font-size:12.5px;margin-top:10px}
+  .row{display:block;text-decoration:none;color:inherit}
+  .row .r{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13.5px}
+  .empty{text-align:center;color:var(--sub);padding:40px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>디엘에스건축사사무소<small>개찰결과</small><span class="dot"></span></h1>
+  <div class="nav"><a href="./">← 입찰 목록</a><a href="result.html">개찰결과 모아보기</a></div>
+</div></header>
+<main class="wrap" id="out"><div class="empty">불러오는 중…</div></main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
+const toDate = s => { if (!s) return null; const d = new Date(String(s).replace(" ", "T").slice(0,16) + ":00+09:00"); return isNaN(d) ? null : d; };
+const kday = x => Math.floor((x.getTime() + 9*3600e3) / 864e5);
+const P = new URLSearchParams(location.search), NO = P.get("no"), ORD = P.get("ord") || "000";
+const g2bDetail = (no, ord) => `https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=${encodeURIComponent(no)}&bidPbancOrd=${encodeURIComponent(ord || "000")}`;
+const g2bBid = (no, ord) => `https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(no)}&bidPbancOrd=${encodeURIComponent(ord || "000")}&pbancType=pbanc`;
+
+function one(no, t) {
+  const src = t.source || "나라장터", g2b = src === "나라장터";
+  const od = toDate(t.open), now = Date.now(), r = t.result;
+  let body = "";
+  if (r) {
+    const vcls = /낙찰$/.test(r.verdict || "") ? "good" : "bad";
+    body = `<span class="st done">개찰 완료</span>
+      <div class="big">${won(r.amt)}<small>낙찰금액</small></div>
+      <div class="grid">
+        <div class="kv"><div class="k">낙찰업체</div><div class="v">${esc(r.winner || "-")}</div></div>
+        <div class="kv"><div class="k">낙찰률 (예정가격 대비)</div><div class="v">${r.win_rate ? r.win_rate.toFixed(3) + "%" : "-"}</div></div>
+        <div class="kv"><div class="k">예정가격 사정률</div><div class="v">${r.rate ? r.rate.toFixed(3) + "%" : "-"}</div></div>
+        <div class="kv"><div class="k">참가업체</div><div class="v">${r.cnt ? r.cnt + "곳" : "-"}</div></div>
+        ${r.plan ? `<div class="kv"><div class="k">예정가격</div><div class="v">${won(r.plan)}</div></div>` : ""}
+        ${t.rec_price ? `<div class="kv"><div class="k">앱 추천 투찰금액</div><div class="v">${won(t.rec_price)}</div></div>` : ""}
+      </div>
+      ${r.verdict ? `<div class="vd">추천금액으로 투찰했다면: <b class="${vcls}">${esc(r.verdict)}</b></div>` : ""}`;
+  } else if (od && od > now) {
+    const n = kday(od) - kday(new Date());
+    body = `<span class="st wait">개찰 전 · ${n <= 0 ? "오늘" : "D-" + n}</span>
+      <div class="grid"><div class="kv"><div class="k">개찰일시</div><div class="v">${esc(String(t.open).slice(0,16))}</div></div>
+      ${t.rec_price ? `<div class="kv"><div class="k">앱 추천 투찰금액</div><div class="v">${won(t.rec_price)}</div></div>` : ""}</div>
+      <div class="note">개찰 다음 날 아침 수집 때 결과가 이 화면에 자동으로 들어옵니다.</div>`;
+  } else {
+    body = `<span class="st">결과 대기</span>
+      <div class="note">개찰일 ${esc(String(t.open || "-").slice(0,16))}. 결과는 개찰 다음 날 아침 수집 때 들어옵니다.
+      협상에 의한 계약·설계공모·유찰 건은 나라장터 낙찰정보에 금액이 없어 이 화면에 안 나올 수 있으니 아래 나라장터 버튼으로 확인하세요.</div>`;
+  }
+  const btns = g2b
+    ? `<a class="go dark" href="${g2bDetail(no, t.ord)}" target="_blank" rel="noopener">나라장터에서 개찰결과 보기 ↗</a>
+       ${od && od > now ? `<a class="go" href="${g2bBid(no, t.ord)}" target="_blank" rel="noopener">투찰하기 ↗</a>` : ""}
+       <div class="note">나라장터 공고 상세 화면에서 '개찰결과' 메뉴를 누르면 전체 순위가 나옵니다.</div>`
+    : `<a class="go dark" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(src)} 시스템에서 결과 보기 ↗</a>`;
+  return `<div class="card"><div class="name">${esc(t.name)}</div><div class="org">${esc(t.org)}${!g2b ? " · " + esc(src) : ""} · 공고번호 ${esc(no)}</div>${body}${btns}</div>`;
+}
+
+function list(R) {
+  const rows = Object.entries(R).filter(([, t]) => t.result || (toDate(t.open) && toDate(t.open) < Date.now()))
+    .sort((a, b) => String(b[1].open || b[1].result?.date || "").localeCompare(String(a[1].open || a[1].result?.date || "")));
+  return rows.map(([no, t]) => { const r = t.result;
+    return `<a class="row card" href="result.html?no=${encodeURIComponent(no)}&ord=${encodeURIComponent(t.ord || "000")}">
+      <div class="name" style="font-size:15px">${esc(t.name)}</div><div class="org">${esc(t.org)} · 개찰 ${esc(String(t.open || "").slice(0,10))}</div>
+      <div class="r"><span>${r ? esc(r.winner || "낙찰") : "결과 대기"}</span><b>${r ? won(r.amt) : ""}</b></div>
+      ${r && r.verdict ? `<div class="r"><span>추천가 ${won(t.rec_price)}</span><span>${esc(r.verdict)}</span></div>` : ""}</a>`; }).join("")
+    || `<div class="empty">아직 개찰된 공고가 없습니다</div>`;
+}
+
+Promise.all([
+  fetch("results.json?t=" + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch("data.json?t=" + Date.now()).then(r => r.json()).catch(() => ({items: []})),
+]).then(([R, D]) => {
+  for (const i of D.items || []) if (!R[i.no]) R[i.no] = {name: i.name, org: i.demand || i.org, open: i.open, ord: i.ord, url: i.url,
+    source: i.source, rec_price: i.prices && i.prices.recommend ? i.prices.recommend.price : null};
+  const out = document.getElementById("out");
+  if (!NO) { out.innerHTML = list(R); return; }
+  const t = R[NO] || {name: "공고번호 " + NO, org: "", ord: ORD, source: "나라장터"};
+  if (!t.ord) t.ord = ORD;
+  out.innerHTML = one(NO, t);
+});
+</script>
+</body>
+</html>

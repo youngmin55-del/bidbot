@@ -388,6 +388,7 @@ def update_stats(key, now, stats):
                         v["win"] = round(wr, 4)
                         v["amt"] = num(first(r, "sucsfbidAmt", "scsbidAmt")) or None
                         v["winner"] = str(first(r, "bidwinnrNm", "sucsfbidCorpNm", "bidwinrNm", "scsbidCorpNm"))[:30]
+                        v["cnt"] = int(num(first(r, "prtcptCnum", "prtcptCnt")) or 0) or None
                         lw = num(first(r, "sucsfbidLwltRate"))
                         v["lw"] = lw if lw and 50 < lw < 100 else None
                         won_n += 1
@@ -768,32 +769,42 @@ def track_outcomes(results, stats, now):
     except Exception:
         tracked = {}
     for r in results:
-        rec = (r.get("prices") or {}).get("recommend")
+        rec = (r.get("prices") or {}).get("recommend") or {}
+        t = {"name": r["name"], "org": r.get("demand") or r.get("org") or "", "open": r.get("open") or "",
+             "url": r.get("url", ""), "ord": r.get("ord") or "000", "source": r.get("source") or "나라장터",
+             "presmpt": r.get("presmpt"), "rec_price": rec.get("price"), "rec_rate": rec.get("rate")}
         if r.get("bsis") and r.get("lower") and rec and not r.get("bsis_est"):
-            tracked[r["no"]] = {"name": r["name"], "org": r.get("demand") or r.get("org") or "",
-                                "bsis": r["bsis"], "lower": r["lower"], "rec_price": rec["price"],
-                                "rec_rate": rec["rate"], "open": r.get("open") or "", "url": r.get("url", "")}
+            t.update(bsis=r["bsis"], lower=r["lower"])
+        tracked[r["no"]] = {**tracked.get(r["no"], {}), **{k: v for k, v in t.items() if v not in (None, "")}}
     recs = stats.get("records", {})
     cut = (now - timedelta(days=30)).strftime("%Y-%m-%d")
     tracked = {k: v for k, v in tracked.items() if (v.get("open") or "9") >= cut}
     path.write_text(json.dumps(tracked, ensure_ascii=False, indent=1), encoding="utf-8")
-    out = []
+    out, allres = [], {}
     for no, t in tracked.items():
         rr = recs.get(no)
+        allres[no] = dict(t)
         if not rr or not rr.get("win"):
             continue
         a, w = rr["rate"], rr["win"]
-        plan = t["bsis"] * a / 100                     # 예정가격
-        floor = plan * t["lower"] / 100                # 하한 금액
-        amt = rr.get("amt") or plan * w / 100          # 낙찰금액
-        if t["rec_price"] < floor:
-            verdict = "하한 미달"
-        elif t["rec_price"] < amt:
-            verdict = "추천가였으면 낙찰"
-        else:
-            verdict = "낙찰가보다 높음"
-        out.append({**t, "no": no, "rate": round(a, 3), "win_rate": w, "amt": round(amt),
-                    "winner": rr.get("winner", ""), "verdict": verdict, "date": rr.get("date", "")})
+        res = {"rate": round(a, 3), "win_rate": w, "winner": rr.get("winner", ""), "cnt": rr.get("cnt"),
+               "date": rr.get("date", "")}
+        if t.get("bsis") and t.get("lower") and t.get("rec_price"):
+            plan = t["bsis"] * a / 100                     # 예정가격
+            floor = plan * t["lower"] / 100                # 하한 금액
+            amt = rr.get("amt") or plan * w / 100          # 낙찰금액
+            if t["rec_price"] < floor:
+                verdict = "하한 미달"
+            elif t["rec_price"] < amt:
+                verdict = "추천가였으면 낙찰"
+            else:
+                verdict = "낙찰가보다 높음"
+            res.update(amt=round(amt), verdict=verdict, plan=round(plan))
+            out.append({**t, "no": no, **res})
+        elif rr.get("amt"):
+            res["amt"] = round(rr["amt"])
+        allres[no]["result"] = res
+    (DOCS / "results.json").write_text(json.dumps(allres, ensure_ascii=False), encoding="utf-8")
     out.sort(key=lambda x: x.get("open") or x.get("date") or "", reverse=True)
     week = (now - timedelta(days=7)).strftime("%Y-%m-%d")
     return [o for o in out if (o.get("open") or o.get("date") or "9") >= week][:20]
