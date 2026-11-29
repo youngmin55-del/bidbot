@@ -52,14 +52,18 @@ jobs:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          SKIP_NOTIFY: ${{ github.event_name == 'schedule' && '1' || '' }}   # 정기 수집은 조용히, 알림은 8시 '아침 8시 알림'이 보냄
-        run: python bidbot.py
+          SKIP_NOTIFY: ${{ github.event_name != 'workflow_dispatch' && '1' || '' }}   # 정기 수집·코드 수정은 조용히 (알림은 '아침 8시 알림'이 보냄)
+        run: |
+          python bidbot.py
+          # 여기서 알림을 보냈으면 오늘은 보낸 것으로 기록 → 8시 예약 실행이 다시 보내지 않음
+          if [ -z "$SKIP_NOTIFY" ]; then TZ=Asia/Seoul date +%F > .sent_date; fi
       - name: 결과 저장 (신규 표시용 기록·통계·카카오 토큰)
         run: |
           git config user.name "bidbot"
           git config user.email "bidbot@users.noreply.github.com"
           git add docs
           [ -f .kakao_token ] && git add .kakao_token
+          [ -f .sent_date ] && git add .sent_date
           git diff --cached --quiet || git commit -m "공고 갱신 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase -X theirs origin main || true
           git push
