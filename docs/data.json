@@ -1,11 +1,11 @@
 {
  "meta": {
-  "updated": "2026-11-29 12:30",
-  "scanned": 5532,
+  "updated": "2026-11-29 15:22",
+  "scanned": 5530,
   "count": 20,
   "new": 0,
   "region": "부산",
-  "calls": 382,
+  "calls": 383,
   "error": null,
   "stats_n": 3177,
   "stats_error": null,
@@ -76,7 +76,7 @@
     },
     "recommend": {
      "rate": 100.26,
-     "n": 99,
+     "n": 100,
      "wins": 35,
      "basis": "전체 용역 낙찰",
      "q1": 100.26,
@@ -146,7 +146,7 @@
     },
     "recommend": {
      "rate": 100.26,
-     "n": 99,
+     "n": 100,
      "wins": 35,
      "basis": "전체 용역 낙찰",
      "q1": 100.26,
@@ -216,7 +216,7 @@
     },
     "recommend": {
      "rate": 100.26,
-     "n": 99,
+     "n": 100,
      "wins": 35,
      "basis": "전체 용역 낙찰",
      "q1": 100.26,
@@ -286,8 +286,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 96,
-     "wins": 26,
+     "n": 97,
+     "wins": 27,
      "basis": "전체 용역 낙찰",
      "q1": 100.48,
      "q3": 100.48,
@@ -356,8 +356,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 96,
-     "wins": 26,
+     "n": 97,
+     "wins": 27,
      "basis": "전체 용역 낙찰",
      "q1": 100.48,
      "q3": 100.48,
@@ -410,44 +410,6 @@
    "new": false
   },
   {
-   "no": "R26BK01858549",
-   "ord": "001",
-   "name": "[일반용역,37번]질병관리청 본청 청사 증축사업 건축기획업무 용역",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "질병관리청",
-   "demand": "질병관리청",
-   "posted": "2026-11-26 14:11:16",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 10:00:00",
-    "opengDt": "2026-12-08 11:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 55909091.0,
-   "budget": 61500000.0,
-   "bsis": 61500000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858549&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
    "no": "R26BK01862319",
    "ord": "000",
    "name": "연암공과대학교 중장기 교육인프라 구축 계획 수립 연구 용역",
@@ -482,6 +444,44 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862319&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": false
+  },
+  {
+   "no": "R26BK01858549",
+   "ord": "001",
+   "name": "[일반용역,37번]질병관리청 본청 청사 증축사업 건축기획업무 용역",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "질병관리청",
+   "demand": "질병관리청",
+   "posted": "2026-11-26 14:11:16",
+   "close": "2026-12-08 10:00:00",
+   "open": "2026-12-08 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-07 18:00",
+    "bidClseDt": "2026-12-08 10:00:00",
+    "opengDt": "2026-12-08 11:00:00"
+   },
+   "reg_close": "2026-12-07 18:00",
+   "presmpt": 55909091.0,
+   "budget": 61500000.0,
+   "bsis": 61500000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858549&bidPbancOrd=001",
    "first_seen": "2026-11-28",
    "new": false
   },
