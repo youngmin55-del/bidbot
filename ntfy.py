@@ -47,7 +47,7 @@ def notify(results, meta, page_url, parse_dt, now):
             for r in (new_c + [d for d in due if d not in new_c])[:6]:
                 d = nxt(r)
                 lines.append(f"• {r['name'][:34]}" + (f" (다음 일정 {d.month}/{d.day} {d:%H:%M})" if d else ""))
-            lines.append("설계공모 화면: " + page_url.rstrip("/") + "/compe.html")
+            lines.append("설계공모 화면: " + page_url.rstrip("/") + "/compe/")
         push("\n".join(lines), click=page_url)
         print("ntfy 알림 전송 완료")
     except Exception as e:
