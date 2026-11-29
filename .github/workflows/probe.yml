@@ -1,0 +1,11 @@
+name: 수집기 점검 (개발용)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/probe.py
+        env:
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
