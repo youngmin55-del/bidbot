@@ -491,6 +491,7 @@ def doc_check(items, now):
     except Exception:
         cache = {}
     limit, done, out = int(CFG.get("doc_check_per_run", 120)), 0, {}
+    deadline = time.time() + int(CFG.get("doc_check_seconds", 420))   # 공고문 열기는 최대 7분(아침 알림 늦지 않게)
     ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
     for it in items:
         no = it["bidNtceNo"]
@@ -498,15 +499,15 @@ def doc_check(items, now):
         if key in cache:
             out[no] = cache[key]
             continue
-        if done >= limit:
+        if done >= limit or time.time() > deadline:
             continue
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?|HWPX?|PDF)$", n)]
         files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "과업" in f[0] or "지시" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
         text, opened = "", 0
-        for n, u in files[:3]:
+        for n, u in files[:2]:
             try:
-                with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=40) as r:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=15) as r:
                     text += "\n" + doc_text(n, r.read())
                 opened += 1
             except Exception:

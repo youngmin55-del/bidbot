@@ -62,7 +62,7 @@ jobs:
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           SKIP_NOTIFY: ${{ !(github.event_name == 'workflow_dispatch' && inputs.notify) && '1' || '' }}   # 수집은 항상 조용히 — 알림은 하루 한 번 9시 '아침 알림'만
         run: |
-          python bidbot.py
+          python -u bidbot.py
           # 여기서 알림을 보냈으면 오늘은 보낸 것으로 기록 → 8시 예약 실행이 다시 보내지 않음
           if [ -z "$SKIP_NOTIFY" ]; then TZ=Asia/Seoul date +%F > .sent_date; fi
       - name: 결과 저장 (신규 표시용 기록·통계·카카오 토큰)
