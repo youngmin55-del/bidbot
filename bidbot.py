@@ -461,6 +461,70 @@ def recommend_rate(stats, demand, org, lower=None):
 
 
 # ───────────────────────── 공고 수집 ─────────────────────────
+DOC_CACHE = DOCS / "doccheck.json"
+
+
+def doc_text(name, data):
+    """첨부 파일(pdf·hwp·hwpx) 글자 추출"""
+    import io, subprocess, tempfile, zipfile
+    n = (name or "").lower()
+    try:
+        if n.endswith(".pdf"):
+            return subprocess.run(["pdftotext", "-layout", "-", "-"], input=data, capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+        if n.endswith(".hwpx"):
+            z = zipfile.ZipFile(io.BytesIO(data))
+            return " ".join(re.sub(r"<[^>]+>", " ", z.read(f).decode("utf-8", "replace"))
+                            for f in z.namelist() if f.startswith("Contents/section"))
+        if n.endswith(".hwp"):
+            with tempfile.NamedTemporaryFile(suffix=".hwp") as tf:
+                tf.write(data); tf.flush()
+                return subprocess.run(["hwp5txt", tf.name], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+    except Exception:
+        return ""
+    return ""
+
+
+def doc_check(items, now):
+    """공고문·과업지시서를 열어 '건축사' 참가자격과 지역을 확인 (공고별 한 번만, 결과는 저장해 재사용)"""
+    try:
+        cache = json.loads(DOC_CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
+    limit, done, out = int(CFG.get("doc_check_per_run", 120)), 0, {}
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
+    for it in items:
+        no = it["bidNtceNo"]
+        key = f"{no}-{it.get('bidNtceOrd', '000')}"
+        if key in cache:
+            out[no] = cache[key]
+            continue
+        if done >= limit:
+            continue
+        files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
+        files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?|HWPX?|PDF)$", n)]
+        files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "과업" in f[0] or "지시" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
+        text, opened = "", 0
+        for n, u in files[:3]:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=40) as r:
+                    text += "\n" + doc_text(n, r.read())
+                opened += 1
+            except Exception:
+                pass
+        done += 1
+        if not opened or not text.strip():
+            continue                                   # 못 열었으면 판단 보류(캐시도 안 함)
+        t = re.sub(r"\s+", "", text)
+        res = {"arch": bool(re.search(r"건축사(사무소|업무|법|자격|등록|면허)?", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
+               "busan": "부산광역시" in t or "부산" in t,
+               "files": opened, "at": now.strftime("%Y-%m-%d")}
+        cache[key] = out[no] = res
+    cut = (now - timedelta(days=60)).strftime("%Y-%m-%d")
+    DOC_CACHE.write_text(json.dumps({k: v for k, v in cache.items() if v.get("at", "") >= cut}, ensure_ascii=False), encoding="utf-8")
+    print(f"[공고문 확인] 새로 {done}건 열어 봄 (보관 {len(cache)}건)")
+    return out
+
+
 def collect(api, now, stats):
     days = min(int(CFG["lookback_days"]), 7)
     raw = []
@@ -475,25 +539,62 @@ def collect(api, now, stats):
         if no not in latest or str(it.get("bidNtceOrd", "")) > str(latest[no].get("bidNtceOrd", "")):
             latest[no] = it
 
-    # 1차: 이름·마감으로 후보 추리기
-    cands = []
-    for it in latest.values():
-        name = it.get("bidNtceNm", "")
-        if "취소" in str(it.get("ntceKindNm", "")):
-            continue
-        if not classify(name) or excluded(name) or too_big(it, name):
-            continue
-        close = parse_dt(it.get("bidClseDt"))
-        if close and close < now:
-            continue
-        cands.append(it)
-    nos = {c["bidNtceNo"] for c in cands}
-    print(f"용역 공고 {len(latest)}건 중 건축 후보 {len(cands)}건")
-
-    # 2차: 참가지역·면허·기초금액 (기간 일괄 → 안 되면 공고별)
+    # 1차: 기간 전체의 면허·참가지역을 먼저 받음 (제목이 아니라 공고 조건으로 판단하기 위해)
     mock = isinstance(api, MockApi)
-    rgn = None if mock else bulk_by_notice(api, OP_RGN, now, days, nos, True)
-    lcn = None if mock else bulk_by_notice(api, OP_LCNS, now, days, nos, True)
+    open_nos = set()
+    for no, it in latest.items():
+        close = parse_dt(it.get("bidClseDt"))
+        if "취소" in str(it.get("ntceKindNm", "")) or (close and close < now):
+            continue
+        open_nos.add(no)
+    lcn = None if mock else bulk_by_notice(api, OP_LCNS, now, days, open_nos, True)
+    rgn = None if mock else bulk_by_notice(api, OP_RGN, now, days, open_nos, True)
+    lic_of = lambda no: " / ".join(dict.fromkeys(str(first(r, "lcnsLmtNm", "permsnIndstrytyList"))
+                                                 for r in (lcn or {}).get(no, []) if first(r, "lcnsLmtNm", "permsnIndstrytyList")))
+    arch_lic = lambda t: any(k in t for k in CFG["license_keywords"])
+    always_out = lambda n: any(k in n for k in CFG.get("exclude_always", []))
+    design_word = re.compile(CFG.get("doc_check_title_regex", r"설계|감리|기본구상|기본계획|타당성|건축|리모델링|증축|신축|개축|연구"))
+
+    # 2차: 후보 고르기
+    #  ① 면허 조건에 '건축사'가 있으면 제목과 상관없이 후보
+    #  ② 면허가 '학술연구'면 건축 관련 연구만
+    #  ③ 면허 조건이 없는 공고는 제목으로 1차 판단 → 공고문·과업지시서를 열어 '건축사' 참가자격 확인
+    cands, docq = [], []
+    for no in open_nos:
+        it = latest[no]
+        name = it.get("bidNtceNm", "")
+        if always_out(name) or too_big(it, name):
+            continue
+        lt = lic_of(no)
+        if lt and arch_lic(lt):
+            it["_why"] = "면허"
+            cands.append(it)
+        elif lt and "학술" in lt:
+            if classify(name) and not excluded(name):
+                it["_why"] = "학술연구"
+                cands.append(it)
+        elif lt:
+            continue                                   # 건축사와 무관한 면허만 요구
+        elif classify(name) and not excluded(name):
+            it["_why"] = "제목"
+            docq.append(it)                            # 공고문으로 건축사 자격 확인
+        elif design_word.search(name):
+            it["_why"] = "공고문"
+            docq.append(it)
+    checked = doc_check(docq, now)
+    for it in docq:
+        res = checked.get(it["bidNtceNo"])
+        if res is None:                                # 공고문을 못 열었으면 제목 기준만 통과
+            if it["_why"] == "제목":
+                cands.append(it)
+        elif res.get("arch"):
+            it["_doc"] = res
+            cands.append(it)
+    nos = {c["bidNtceNo"] for c in cands}
+    print(f"용역 공고 {len(latest)}건(진행 중 {len(open_nos)}건) → 면허로 {sum(c['_why'] == '면허' for c in cands)}건, "
+          f"공고문 확인 {len(docq)}건 중 {sum(1 for c in cands if c.get('_doc'))}건 → 후보 {len(cands)}건")
+
+    # 3차: 기초금액
     bss = None if mock else bulk_by_notice(api, OP_BSIS, now, days, nos, False)
     cap = int(CFG.get("max_detail_lookups", 150))
 
@@ -544,7 +645,7 @@ def collect(api, now, stats):
         lic = " / ".join(dict.fromkeys(str(first(r, "lcnsLmtNm", "permsnIndstrytyList")) for r in rows
                                        if first(r, "lcnsLmtNm", "permsnIndstrytyList")))
         if lic and CFG["require_architect_license_when_listed"] and \
-                not any(k in lic for k in CFG["license_keywords"]):
+                not any(k in lic for k in CFG["license_keywords"]) and it.get("_why") != "학술연구":
             continue
         # 기초금액·예가범위
         rows = bss.get(no, []) if bss is not None else (per_notice(api, OP_BSIS, it, now) if detail_ok else [])
@@ -566,7 +667,7 @@ def collect(api, now, stats):
         rec = recommend_rate(stats, demand, org, lower) if price_based else None
         results.append({
             "no": no, "ord": it.get("bidNtceOrd", ""),
-            "name": name, "cat": classify(name),
+            "name": name, "cat": classify(name) or ("감리" if "감리" in name else "연구" if "연구" in name else "설계"),
             "group": agency_group(demand, org),
             "source": "자체조달 연계" if linked else "나라장터",
             "org": org, "demand": demand,
