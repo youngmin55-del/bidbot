@@ -931,6 +931,13 @@ def main():
     mock = "--mock" in sys.argv
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # 예비 예약(07:17): 오늘 이미 수집했으면 건너뜀
+        try:
+            if json.loads((DOCS / "data.json").read_text(encoding="utf-8"))["meta"]["updated"].startswith(today):
+                print("오늘 수집은 이미 끝났습니다")
+                return
+        except Exception:
+            pass
     key = os.environ.get("G2B_API_KEY")
     if mock:
         api = MockApi()
