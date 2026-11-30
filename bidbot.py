@@ -699,8 +699,8 @@ def collect_korail(now, seen_nos, stats):
         for part in data.get("itab", []):
             if isinstance(part.get("value"), list):
                 for it in part["value"]:
-                    # gubun은 "입찰"/"개찰" 두 묶음으로 오는데 "개찰" 묶음에도 아직 투찰 중인 공고가 있음 → 마감일로 거름
-                    if it.get("gubun") in ("입찰", "개찰") and it.get("zzbidtypecode_t") == "용역":
+                    # "입찰" 묶음 = 투찰 진행 중, "개찰" 묶음 = 개찰 결과(지난 공고)라 제외
+                    if it.get("gubun") == "입찰" and it.get("zzbidtypecode_t") == "용역":
                         rows[it.get("zzbidinv")] = it
     SAMPLES["코레일"] = list(rows.values())[:2]
     out = []
