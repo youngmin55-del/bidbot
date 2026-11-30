@@ -956,6 +956,17 @@ def main():
             results += collect_extra(key, now, seen_nos, stats)
             results += collect_korail(now, seen_nos, stats)
             results += collect_khnp(now, seen_nos, stats)
+            # 안전장치: 마감 또는 개찰이 이미 지난 공고는 어떤 수집기에서 왔든 빼기
+            def _past(r):
+                for k in ("close", "open"):
+                    d = parse_dt(r.get(k) or "")
+                    if d and d < now:
+                        return True
+                return False
+            gone = [r["name"] for r in results if _past(r)]
+            if gone:
+                print(f"[안전장치] 지난 공고 {len(gone)}건 제외: {gone[:3]}")
+            results = [r for r in results if not _past(r)]
             results.sort(key=lambda x: x["close"] or "9")
     except Exception as e:
         error = explain(str(e))
