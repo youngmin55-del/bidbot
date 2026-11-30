@@ -570,7 +570,8 @@ def collect(api, now, stats):
             it["_why"] = "면허"
             cands.append(it)
         elif lt and "학술" in lt:
-            if classify(name) and not excluded(name):
+            # 학술연구 면허만 요구하는 공고는 제목이 건축 관련일 때만 (입지·산업 연구 등 제외)
+            if classify(name) and not excluded(name) and any(k in name for k in CFG.get("research_keywords", [])):
                 it["_why"] = "학술연구"
                 cands.append(it)
         elif lt:
@@ -710,6 +711,16 @@ def http_items(url, params):
     return [items] if isinstance(items, dict) else items
 
 
+def ymdhm(v):
+    """202612031000 → 2026-12-03 10:00 (기관마다 다른 날짜 형식 통일)"""
+    v = str(v or "").strip()
+    if re.fullmatch(r"\d{12}", v):
+        return f"{v[:4]}-{v[4:6]}-{v[6:8]} {v[8:10]}:{v[10:12]}"
+    if re.fullmatch(r"\d{8}", v):
+        return f"{v[:4]}-{v[4:6]}-{v[6:8]}"
+    return v
+
+
 def collect_extra(key, now, seen_nos, stats):
     out = []
     for src in CFG.get("extra_sources", []):
@@ -763,7 +774,7 @@ def collect_extra(key, now, seen_nos, stats):
                 "no": no, "ord": "", "name": name, "cat": cat,
                 "group": src.get("group") or agency_group(g(r, "org")), "source": src["name"],
                 "org": src.get("org_fixed") or (src.get("org_prefix", "") + g(r, "org")).strip(), "demand": "", "posted": g(r, "posted"),
-                "close": g(r, "close"), "open": g(r, "open"), "reg_close": g(r, "reg_close"),
+                "close": ymdhm(g(r, "close")), "open": ymdhm(g(r, "open")), "reg_close": ymdhm(g(r, "reg_close")),
                 "presmpt": presmpt, "budget": None, "bsis": bsis, "bsis_est": est,
                 "range": rng, "lower": lower, "lower_src": lower_src,
                 "method": method, "price_based": price_based,
@@ -1087,6 +1098,11 @@ def main():
             if gone:
                 print(f"[안전장치] 지난 공고 {len(gone)}건 제외: {gone[:3]}")
             results = [r for r in results if not _past(r)]
+            # 같은 공고가 두 목록(예: 국방 시설·용역)에서 겹치면 하나만
+            uniq = {}
+            for r in results:
+                uniq.setdefault((re.sub(r"\s+", "", r["name"]), r.get("org", "")), r)
+            results = list(uniq.values())
             results.sort(key=lambda x: x["close"] or "9")
     except Exception as e:
         error = explain(str(e))
