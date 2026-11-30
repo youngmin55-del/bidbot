@@ -266,5 +266,81 @@
   "rec_rate": 100.12,
   "bsis": 89951000.0,
   "lower": 89.745
+ },
+ "R26BK01856455": {
+  "name": "[PQ후 가격입찰]장양리 시내버스 공영차고지 확장 설계용역",
+  "org": "강원특별자치도 원주시",
+  "open": "2026-12-02 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856455&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 171681818.0,
+  "rec_price": 164866368,
+  "rec_rate": 100.64,
+  "bsis": 188850000.0,
+  "lower": 86.745
+ },
+ "R26BK01849759": {
+  "name": "훈련비행장 입지 선정기준 및 절차 마련 연구",
+  "org": "국토교통부",
+  "open": "2026-12-04 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01849759&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 46363636.0
+ },
+ "R26BK01858351": {
+  "name": "2026년 공공건축물 리뉴얼 지원 및 관리",
+  "org": "국토교통부",
+  "open": "2026-12-08 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858351&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 218181818.0
+ },
+ "R26BK01862541": {
+  "name": "공간정보산업 해외진출 활성화 방안 마련 연구",
+  "org": "국토교통부",
+  "open": "2026-12-08 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862541&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 90909091.0
+ },
+ "R26BK01856511": {
+  "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
+  "org": "서울특별시",
+  "open": "2026-12-08 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856511&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 60000000.0
+ },
+ "R26BK01862151": {
+  "name": "(가칭)의료바이오센터 기본구상 및 타당성 조사 용역",
+  "org": "제주국제자유도시개발센터",
+  "open": "2026-12-15 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862151&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 96049091.0
+ },
+ "R26BK01846823": {
+  "name": "강북구 도서관 중장기 발전계획 수립 연구용역",
+  "org": "서울특별시 강북구",
+  "open": "2026-12-08 17:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01846823&bidPbancOrd=001",
+  "ord": "001",
+  "source": "나라장터",
+  "presmpt": 72727273.0
+ },
+ "R26BK01865387": {
+  "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
+  "org": "부산도시공사",
+  "open": "2027-02-12 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 128278182.0
  }
 }
