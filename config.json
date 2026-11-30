@@ -233,6 +233,7 @@
   "extra_sources": [
     {
       "name": "국방전자조달(D2B) 시설",
+      "local_orgs": ["제2작전사령부", "제53보병사단", "53사단", "해군작전사령부", "해군교육사령부", "해군군수사령부", "해군사관학교", "국군부산병원", "제39보병사단", "39사단", "제5공중기동비행단", "공군제5"],
       "group": "국방",
       "enabled": true,
       "url": "https://apis.data.go.kr/1690000/BidPblancInfoService/getFcltyCmpetBidPblancList",
@@ -261,6 +262,7 @@
     },
     {
       "name": "국방전자조달(D2B) 용역",
+      "local_orgs": ["제2작전사령부", "제53보병사단", "53사단", "해군작전사령부", "해군교육사령부", "해군군수사령부", "해군사관학교", "국군부산병원", "제39보병사단", "39사단", "제5공중기동비행단", "공군제5"],
       "group": "국방",
       "enabled": true,
       "url": "https://apis.data.go.kr/1690000/BidPblancInfoService/getDmstcCmpetBidPblancList",

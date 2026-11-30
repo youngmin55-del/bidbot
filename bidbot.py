@@ -646,8 +646,9 @@ def collect_extra(key, now, seen_nos, stats):
             rgn = g(r, "region")
             if rgn and CFG["region"] not in rgn and "전국" not in rgn:
                 continue
-            if not rgn and not any(a in " ".join([name, g(r, "org"), src.get("org_fixed", "")])
-                                   for a in CFG.get("region_aliases", [CFG["region"]])):
+            near = any(u in g(r, "org") for u in src.get("local_orgs", []))   # 부산·영남 담당 부대 등
+            if not rgn and not near and not any(a in " ".join([name, g(r, "org"), src.get("org_fixed", "")])
+                                                for a in CFG.get("region_aliases", [CFG["region"]])):
                 continue      # 참가지역 정보가 없는 기관 공고는 부산 관련만
             presmpt, bsis = num(g(r, "presmpt")), num(g(r, "bsis"))
             est = False
@@ -666,7 +667,7 @@ def collect_extra(key, now, seen_nos, stats):
                 "range": rng, "lower": lower, "lower_src": lower_src,
                 "method": method, "price_based": price_based,
                 "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,
-                "region": rgn or "확인필요", "license": "공고문 확인",
+                "region": rgn or ("공고문 확인(영남권 발주)" if near else "확인필요"), "license": "공고문 확인",
                 "local": any(a in " ".join([rgn, name, g(r, "org")]) for a in CFG.get("region_aliases", [CFG["region"]])),
                 "url": g(r, "url") or src.get("detail_url", ""),
             })
@@ -963,6 +964,17 @@ def main():
             results += collect_extra(key, now, seen_nos, stats)
             results += collect_korail(now, seen_nos, stats)
             results += collect_khnp(now, seen_nos, stats)
+            # 수집 기간(최근 7일 공고)이 지나도 마감 전이면 계속 보이게: 어제 목록에서 이어받기
+            try:
+                prev = json.loads((DOCS / "data.json").read_text(encoding="utf-8")).get("items", [])
+            except Exception:
+                prev = []
+            have = {r["no"] for r in results}
+            kept = [p for p in prev if p.get("no") not in have and not excluded(p.get("name", ""))
+                    and parse_dt(p.get("close") or "") and parse_dt(p["close"]) >= now]
+            if kept:
+                print(f"[이어받기] 어제 목록에서 마감 전 공고 {len(kept)}건 유지")
+            results += kept
             # 안전장치: 마감 또는 개찰이 이미 지난 공고는 어떤 수집기에서 왔든 빼기
             def _past(r):
                 for k in ("close", "open"):
