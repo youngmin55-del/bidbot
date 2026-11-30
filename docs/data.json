@@ -1,96 +1,26 @@
 {
  "meta": {
-  "updated": "2026-11-30 08:41",
-  "scanned": 5537,
-  "count": 20,
-  "new": 0,
+  "updated": "2026-11-30 11:43",
+  "scanned": 5536,
+  "count": 18,
+  "new": 1,
   "region": "부산",
-  "calls": 384,
+  "calls": 383,
   "error": null,
-  "stats_n": 3180,
+  "stats_n": 3273,
   "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 0,
    "국방": 0,
    "전력·원자력": 0,
-   "지자체·교육청": 13,
-   "공기업": 4,
+   "지자체·교육청": 12,
+   "공기업": 3,
    "국가기관": 1,
    "기타": 2
   }
  },
  "items": [
-  {
-   "no": "R26BK01859395",
-   "ord": "000",
-   "name": "도련일동 마을만들기(종합개발)사업『다목적 커뮤니티센터』 건축감리용역",
-   "cat": "감리",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "한국농어촌공사 제주지역본부",
-   "demand": "한국농어촌공사 제주지역본부",
-   "posted": "2026-11-26 15:18:45",
-   "close": "2026-11-30 11:00:00",
-   "open": "2026-11-30 12:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-11-30 11:00",
-    "bidClseDt": "2026-11-30 11:00:00",
-    "opengDt": "2026-11-30 12:00:00"
-   },
-   "reg_close": "2026-11-30 11:00",
-   "presmpt": 7044545.0,
-   "budget": 7749000.0,
-   "bsis": 7749000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 6919569
-     },
-     {
-      "rate": 100.0,
-      "price": 6954341
-     },
-     {
-      "rate": 100.5,
-      "price": 6989112
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 6815254
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 7093427
-    },
-    "recommend": {
-     "rate": 100.26,
-     "n": 100,
-     "wins": 35,
-     "basis": "전체 용역 낙찰",
-     "q1": 100.26,
-     "q3": 100.26,
-     "price": 6972422
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859395&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
   {
    "no": "R26BK01863603",
    "ord": "000",
@@ -146,8 +76,8 @@
     },
     "recommend": {
      "rate": 100.26,
-     "n": 100,
-     "wins": 35,
+     "n": 111,
+     "wins": 39,
      "basis": "전체 용역 낙찰",
      "q1": 100.26,
      "q3": 100.26,
@@ -158,6 +88,76 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863603&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": false
+  },
+  {
+   "no": "R26BK01859395",
+   "ord": "000",
+   "name": "도련일동 마을만들기(종합개발)사업『다목적 커뮤니티센터』 건축감리용역",
+   "cat": "감리",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 제주지역본부",
+   "demand": "한국농어촌공사 제주지역본부",
+   "posted": "2026-11-26 15:18:45",
+   "close": "2026-11-30 12:00:00",
+   "open": "2026-11-30 13:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-11-30 11:00",
+    "bidClseDt": "2026-11-30 12:00:00",
+    "opengDt": "2026-11-30 13:00:00"
+   },
+   "reg_close": "2026-11-30 11:00",
+   "presmpt": 7044545.0,
+   "budget": 7749000.0,
+   "bsis": 7749000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 6919569
+     },
+     {
+      "rate": 100.0,
+      "price": 6954341
+     },
+     {
+      "rate": 100.5,
+      "price": 6989112
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 6815254
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 7093427
+    },
+    "recommend": {
+     "rate": 100.26,
+     "n": 111,
+     "wins": 39,
+     "basis": "전체 용역 낙찰",
+     "q1": 100.26,
+     "q3": 100.26,
+     "price": 6972422
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859395&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": false
   },
@@ -216,8 +216,8 @@
     },
     "recommend": {
      "rate": 100.26,
-     "n": 100,
-     "wins": 35,
+     "n": 111,
+     "wins": 39,
      "basis": "전체 용역 낙찰",
      "q1": 100.26,
      "q3": 100.26,
@@ -286,8 +286,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 97,
-     "wins": 27,
+     "n": 108,
+     "wins": 32,
      "basis": "전체 용역 낙찰",
      "q1": 100.48,
      "q3": 100.48,
@@ -356,8 +356,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 97,
-     "wins": 27,
+     "n": 108,
+     "wins": 32,
      "basis": "전체 용역 낙찰",
      "q1": 100.48,
      "q3": 100.48,
@@ -562,6 +562,43 @@
    "new": false
   },
   {
+   "no": "R26BK01864440",
+   "ord": "000",
+   "name": "한국인공지능고 기숙사 증축공사 설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "강원특별자치도교육청 강원특별자치도화천교육지원청",
+   "demand": "강원특별자치도교육청 강원특별자치도화천교육지원청",
+   "posted": "2026-11-30 10:40:35",
+   "close": "",
+   "open": "2027-01-08 16:00:00",
+   "dates": {
+    "dcmtgOprtnDt": "2026-12-08 13:30:00",
+    "opengDt": "2027-01-08 16:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 478578182.0,
+   "budget": 526436000.0,
+   "bsis": 526436000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01864440&bidPbancOrd=000",
+   "first_seen": "2026-11-30",
+   "new": true
+  },
+  {
    "no": "R26BK01856913",
    "ord": "000",
    "name": "금오시장 일원 도시재생사업 노인 일자리 창출 프로그램 연구용역",
@@ -594,42 +631,6 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856913&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01850826",
-   "ord": "000",
-   "name": "[설계공모] (가칭)제주특수교육연구원 신축공사 설계용역",
-   "cat": "연구",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "제주특별자치도교육청",
-   "demand": "제주특별자치도교육청",
-   "posted": "2026-11-24 09:52:20",
-   "close": "",
-   "open": "2027-01-14 17:00:00",
-   "dates": {
-    "opengDt": "2027-01-14 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 661462727.0,
-   "budget": 727609000.0,
-   "bsis": 727609000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850826&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": false
   },
@@ -742,115 +743,6 @@
    "new": false
   },
   {
-   "no": "R26BK01847136",
-   "ord": "000",
-   "name": "대전 한화생명볼파크 증축 설계공모(제안공모)",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "대전광역시",
-   "demand": "대전광역시",
-   "posted": "2026-11-23 09:02:57",
-   "close": "",
-   "open": "2026-12-15 17:00:00",
-   "dates": {
-    "opengDt": "2026-12-15 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 424920000.0,
-   "budget": 467412000.0,
-   "bsis": 467412000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847136&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01847291",
-   "ord": "000",
-   "name": "부산해군과학기술고등학교 공간재구조화 교사개축 건축설계공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "부산광역시교육청",
-   "demand": "부산광역시교육청",
-   "posted": "2026-11-23 09:29:08",
-   "close": "",
-   "open": "2027-01-27 16:00:00",
-   "dates": {
-    "opengDt": "2027-01-27 16:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 672623273.0,
-   "budget": 739885600.0,
-   "bsis": 739885600.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": true,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847291&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01847451",
-   "ord": "001",
-   "name": "횡성군 서원면 기초생활거점조성사업 서원문화복지센터 세부설계 용역",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "한국농어촌공사 강원지역본부 홍천.춘천지사",
-   "demand": "한국농어촌공사 강원지역본부 홍천.춘천지사",
-   "posted": "2026-11-23 10:32:22",
-   "close": "",
-   "open": "2026-11-30 14:00:00",
-   "dates": {
-    "dcmtgOprtnDt": "2026-11-30 14:00:00",
-    "opengDt": "2026-11-30 14:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 165863636.0,
-   "budget": 182450000.0,
-   "bsis": 182450000.0,
-   "bsis_est": true,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847451&bidPbancOrd=001",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
    "no": "R26BK01849622",
    "ord": "000",
    "name": "안산 상호문화공유학교 건립 건축 설계공모",
@@ -919,6 +811,42 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850056&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": false
+  },
+  {
+   "no": "R26BK01850826",
+   "ord": "000",
+   "name": "[설계공모] (가칭)제주특수교육연구원 신축공사 설계용역",
+   "cat": "연구",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "제주특별자치도교육청",
+   "demand": "제주특별자치도교육청",
+   "posted": "2026-11-24 09:52:20",
+   "close": "",
+   "open": "2027-01-14 17:00:00",
+   "dates": {
+    "opengDt": "2027-01-14 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 661462727.0,
+   "budget": 727609000.0,
+   "bsis": 727609000.0,
+   "bsis_est": true,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 87.495,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01850826&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": false
   }
@@ -1042,7 +970,8 @@
   "R26BK01862647": "2026-11-28",
   "R26BK01862832": "2026-11-28",
   "R26BK01857287": "2026-11-28",
-  "R26BK01842616": "2026-11-28"
+  "R26BK01842616": "2026-11-28",
+  "R26BK01864440": "2026-11-30"
  },
  "outcomes": []
 }
