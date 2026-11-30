@@ -613,6 +613,11 @@
     "부산"
   ],
   "window_days": 3,
+  "khnp": {
+    "enabled": true,
+    "days": 45,
+    "local_words": ["고리", "기장"]
+  },
   "korail": {
     "enabled": true,
     "keywords": [

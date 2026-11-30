@@ -13,6 +13,7 @@
 실행:  G2B_API_KEY=발급받은키 python bidbot.py
 테스트: python bidbot.py --mock
 """
+import http.cookiejar
 import json
 import math
 import os
@@ -735,6 +736,67 @@ def collect_korail(now, seen_nos, stats):
     return out
 
 
+def collect_khnp(now, seen_nos, stats):
+    """한수원 전자조달(K-Pro) 공개 입찰공고 목록(로그인 불필요, 세션·CSRF 토큰만 받아서 조회)"""
+    cfg = CFG.get("khnp", {})
+    if not cfg.get("enabled"):
+        return []
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
+    try:
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        html = op.open(urllib.request.Request("https://ebiz.khnp.co.kr/login.do", headers=ua), timeout=40).read().decode("utf-8", "replace")
+        tok = re.search(r'name="_csrf" content="([^"]+)"', html).group(1)
+        body = {"to_noti_dt": now.strftime("%Y-%m-%dT15:00:00.000Z"),
+                "from_noti_dt": (now - timedelta(days=int(cfg.get("days", 45)))).strftime("%Y-%m-%dT15:00:00.000Z"),
+                "rfx_nos": [], "rfx_no": "", "oper_org_cd": [], "timezone": "9",
+                "_page": {"manualQuery": False, "page": 1, "size": 1000, "start": 1, "end": 1000}}
+        req = urllib.request.Request("https://ebiz.khnp.co.kr/ui/sp/publicpro/bid/findListBidVdByNSMDI.do",
+                                     data=json.dumps(body).encode(), headers={
+                                         **ua, "Content-Type": "application/json", "Accept": "application/json",
+                                         "X-Requested-With": "XMLHttpRequest", "menucode": "TPRO11100", "X-CSRF-TOKEN": tok})
+        rows = json.loads(op.open(req, timeout=60).read()).get("content", [])
+    except Exception as e:
+        print(f"[한수원] 수집 실패: {str(e)[:200]}")
+        return []
+    SAMPLES["한수원"] = rows[:2]
+    ymd = lambda v: (f"20{v[:2]}-{v[3:5]}-{v[6:8]} {v[9:14]}" if v and len(v) >= 14 and v[2] == "/" else "")
+    aliases = CFG.get("region_aliases", [CFG["region"]]) + cfg.get("local_words", ["고리", "기장"])
+    lower, lower_src = lower_limit({}, None, ("한국수력원자력",))
+    out, svc = [], 0
+    for it in rows:
+        if it.get("item_typ") != "SV":           # 용역만
+            continue
+        svc += 1
+        no = it.get("rfx_no", "")
+        name = re.sub(r"\s+", " ", it.get("rfx_tit", "")).strip()
+        dept = it.get("bid_chr_dept_nm", "") or ""
+        if not no or no in seen_nos or "취소" in name:
+            continue
+        cat = classify(name)
+        if not cat or excluded(name):
+            continue
+        local = any(a in name or a in dept for a in aliases)
+        if not local:
+            continue      # 한수원은 참가지역을 목록에서 알 수 없어 부산(고리본부 등) 관련 공고만
+        close = ymd(it.get("rfx_close_dt", ""))
+        if close and parse_dt(close) and parse_dt(close) < now:
+            continue
+        out.append({
+            "no": no, "ord": str(it.get("rfx_rev", "")), "name": name, "cat": cat,
+            "group": "전력·원자력", "source": "한수원 전자조달", "org": "한국수력원자력", "demand": dept,
+            "posted": ymd(it.get("noti_dt", "")), "close": close, "open": "", "reg_close": ymd(it.get("bid_part_req_close_dt") or ""),
+            "presmpt": None, "budget": None, "bsis": None, "bsis_est": False,
+            "range": CFG["default_price_range"], "lower": lower, "lower_src": lower_src,
+            "method": it.get("prc_stl_typ_view", "") or "확인필요",
+            "price_based": False, "prices": None,
+            "region": "공고문 확인", "license": "공고문 확인", "local": True,
+            "url": "https://ebiz.khnp.co.kr",
+        })
+        seen_nos.add(no)
+    print(f"[한수원] 공고 {len(rows)}건 중 용역 {svc}건, {len(out)}건 추가")
+    return out
+
+
 def probe(url):
     key = os.environ.get("G2B_API_KEY", "")
     rows = http_items(url, {"serviceKey": key, "numOfRows": 3, "pageNo": 1})
@@ -892,6 +954,7 @@ def main():
             seen_nos = {r["no"] for r in results}
             results += collect_extra(key, now, seen_nos, stats)
             results += collect_korail(now, seen_nos, stats)
+            results += collect_khnp(now, seen_nos, stats)
             results.sort(key=lambda x: x["close"] or "9")
     except Exception as e:
         error = explain(str(e))
