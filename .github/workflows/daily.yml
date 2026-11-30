@@ -2,7 +2,7 @@ name: 매일 아침 입찰공고 수집
 
 on:
   schedule:
-    - cron: "17 21 * * *"   # 매일 아침 06:17 (한국시간) 수집 — 알림은 8시 '아침 8시 알림'이 보냄
+    - cron: "17 21 * * *"   # 매일 아침 06:17 (한국시간) 수집 — 알림은 9시 '아침 알림'이 한 번만 보냄
   push:                     # 코드·설정이 바뀌면 바로 한 번 실행
     branches: [main]
     paths: ["bidbot.py", "config.json", "template.html"]
@@ -12,8 +12,8 @@ on:
         description: "카카오톡 처음 연결할 때만: kakao.html에서 받은 인증 코드"
         required: false
         default: ""
-      quiet:
-        description: "알림 없이 수집만 (예: 수정 후 목록만 새로 고침)"
+      notify:
+        description: "수집이 끝나면 카톡·ntfy 알림도 보내기 (평소엔 끄고, 9시 알림이 빠졌을 때만)"
         type: boolean
         required: false
         default: false
@@ -57,7 +57,7 @@ jobs:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-          SKIP_NOTIFY: ${{ (github.event_name != 'workflow_dispatch' || inputs.quiet) && '1' || '' }}   # 정기 수집·코드 수정은 조용히 (알림은 '아침 8시 알림'이 보냄)
+          SKIP_NOTIFY: ${{ !(github.event_name == 'workflow_dispatch' && inputs.notify) && '1' || '' }}   # 수집은 항상 조용히 — 알림은 하루 한 번 9시 '아침 알림'만
         run: |
           python bidbot.py
           # 여기서 알림을 보냈으면 오늘은 보낸 것으로 기록 → 8시 예약 실행이 다시 보내지 않음

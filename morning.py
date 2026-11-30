@@ -16,6 +16,9 @@ mark, today = Path(".sent_date"), now.strftime("%Y-%m-%d")
 if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and mark.exists() and mark.read_text().strip() == today:
     print("오늘 아침 알림은 이미 처리했습니다")
     raise SystemExit(0)
+if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.hour >= 11:
+    print("GitHub 예약이 너무 늦게 실행돼 알림을 보내지 않습니다(하루 한 번, 아침에만)")
+    raise SystemExit(0)
 mark.write_text(today + "\n")
 if not str(meta.get("updated", "")).startswith(now.strftime("%Y-%m-%d")) and not meta.get("error"):
     meta["error"] = "오늘 아침 수집이 아직 끝나지 않아 어제 목록 기준입니다."
