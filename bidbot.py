@@ -513,6 +513,40 @@ def recommend_rate(stats, demand, org, lower=None):
     return fallback
 
 
+FIELD_PAT = {"전기": r"전기(공사|설비)?(감리|설계|분야)|전기공사업|전력기술", "통신": r"(정보)?통신(공사|설비)?(감리|설계|분야)|정보통신공사업",
+             "소방": r"소방(공사|시설)?(감리|설계|분야)|소방시설(설계|공사|감리)업", "기계설비": r"기계설비(공사)?(감리|설계|분야|성능)|기계(설비)?분야",
+             "토목": r"토목(분야|설계|감리)|건설기술용역업\(토목", "조경": r"조경(분야|설계|감리)"}
+
+
+def team_of(lic_rows, it, doc=None):
+    """건축사 단독 투찰인지, 전기·통신·소방·기계설비 등과 함께(공동수급) 들어가야 하는지"""
+    groups = {}
+    for r in lic_rows or []:
+        nm = str(first(r, "lcnsLmtNm") or "")
+        if nm:
+            groups.setdefault(str(r.get("lmtGrpNo", "1")), []).append(nm.split("/")[0])
+    need = []
+    for g, names in groups.items():          # 같은 제한그룹 안의 여러 업종 = 모두 갖춰야 함(공동수급)
+        if any(any(k in n for k in CFG["license_keywords"]) for n in names) and len(names) > 1:
+            for n in names:
+                if not any(k in n for k in CFG["license_keywords"]):
+                    f = next((k for k, pat in FIELD_PAT.items() if re.search(pat, n) or k in n), n[:8])
+                    if f not in need:
+                        need.append(f)
+    meth = str(it.get("cmmnSpldmdMethdNm") or "")
+    if need:
+        return {"type": "공동", "fields": need, "note": "면허 조건상 " + "·".join(need) + " 분야와 함께(공동수급)"}
+    if doc and doc.get("fields"):
+        return {"type": "공동", "fields": doc["fields"], "note": "공고문에 " + "·".join(doc["fields"]) + " 분야 공동수급 조건"}
+    if groups and any(any(k in n for k in CFG["license_keywords"]) for ns in groups.values() for n in ns):
+        if "불허" in meth or not meth or "단독" in meth:
+            return {"type": "단독", "fields": [], "note": "건축사 단독 투찰 가능" + (f" ({meth})" if meth else "")}
+        return {"type": "단독", "fields": [], "note": f"건축사 단독 가능 · 공동수급도 허용({meth})"}
+    if doc and doc.get("arch"):
+        return {"type": "단독", "fields": [], "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"}
+    return {"type": "확인", "fields": [], "note": "단독·공동 여부 공고문 확인 필요"}
+
+
 # ───────────────────────── 공고 수집 ─────────────────────────
 DOC_CACHE = DOCS / "doccheck.json"
 
@@ -549,7 +583,7 @@ def doc_check(items, now):
     for it in items:
         no = it["bidNtceNo"]
         key = f"{no}-{it.get('bidNtceOrd', '000')}"
-        if key in cache:
+        if key in cache and "fields" in cache[key]:
             out[no] = cache[key]
             continue
         if done >= limit or time.time() > deadline:
@@ -569,7 +603,13 @@ def doc_check(items, now):
         if not opened or not text.strip():
             continue                                   # 못 열었으면 판단 보류(캐시도 안 함)
         t = re.sub(r"\s+", "", text)
-        res = {"arch": bool(re.search(r"건축사(사무소|업무|법|자격|등록|면허)?", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
+        fields = []
+        for m in re.finditer(r"공동수급|공동도급|분담이행|공동이행|공동계약", t):
+            win = t[max(0, m.start() - 150): m.end() + 150]
+            for k, pat in FIELD_PAT.items():
+                if re.search(pat, win) and k not in fields:
+                    fields.append(k)
+        res = {"fields": fields, "arch": bool(re.search(r"건축사(사무소|업무|법|자격|등록|면허)?", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
                "busan": "부산광역시" in t or "부산" in t,
                "files": opened, "at": now.strftime("%Y-%m-%d")}
         cache[key] = out[no] = res
@@ -645,6 +685,10 @@ def collect(api, now, stats):
         elif res.get("arch"):
             it["_doc"] = res
             cands.append(it)
+    more = doc_check([c for c in cands if c["bidNtceNo"] not in checked], now)   # 단독·공동 판별용
+    checked.update(more)
+    for c in cands:
+        c["_doc"] = c.get("_doc") or checked.get(c["bidNtceNo"])
     nos = {c["bidNtceNo"] for c in cands}
     print(f"용역 공고 {len(latest)}건(진행 중 {len(open_nos)}건) → 면허로 {sum(c['_why'] == '면허' for c in cands)}건, "
           f"공고문 확인 {len(docq)}건 중 {sum(1 for c in cands if c.get('_doc'))}건 → 후보 {len(cands)}건")
@@ -697,6 +741,7 @@ def collect(api, now, stats):
             rows = []
         if not lic_known:
             continue          # 면허 조건을 확인 못 한 공고는 빼기
+        rows_lic = rows
         lic = " / ".join(dict.fromkeys(str(first(r, "lcnsLmtNm", "permsnIndstrytyList")) for r in rows
                                        if first(r, "lcnsLmtNm", "permsnIndstrytyList")))
         if lic and CFG["require_architect_license_when_listed"] and \
@@ -732,6 +777,7 @@ def collect(api, now, stats):
                                           "bidClseDt", "dcmtgOprtnDt", "opengDt") if it.get(k)},
             "reg_close": first(it, "bidQlfctRgstDt", "bidPrtcptRgstClseDt", "prtcptRgstClseDt"),
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
+            "team": team_of(lcn.get(no, []) if lcn is not None else rows_lic, it, it.get("_doc")),
             "range": rng, "lower": lower, "lower_src": lower_src,
             "method": method, "price_based": price_based,
             "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,

@@ -47,6 +47,8 @@
   .copy{cursor:pointer;border-bottom:1px dashed #999}
   a.bidbtn{display:inline-block;white-space:nowrap;background:#111;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:700;font-size:13px}
   a.bidbtn.gray{background:#fff;color:#111;border:1px solid #111}
+  .b.team.solo{background:#1F4E5A;border-color:#1F4E5A;color:#fff}
+  .b.team.joint{border-color:#E85D28;color:#E85D28;font-weight:700}
 </style>
 </head>
 <body>
@@ -119,7 +121,7 @@ function draw() {
     const why = !pr ? "" : myRate ? `내 사정률 ${pr.r}%` : (pr.rec && pr.rec.n ? `사정률 ${pr.r}% · ${esc(pr.rec.basis)} ${pr.rec.n}건 분석` : `사정률 ${pr.r}% · 기본값`);
     const rd = dday(i.reg_close), cd = dday(i.close);
     return `<tr>
-      <td><span class="b">${esc(i.cat)}</span><br><span class="b">${esc(i.group)}</span>${i.new ? '<br><span class="b new">신규</span>' : ""}</td>
+      <td><span class="b">${esc(i.cat)}</span><br><span class="b">${esc(i.group)}</span>${i.new ? '<br><span class="b new">신규</span>' : ""}<br>${(t => t.type === "단독" ? '<span class="b team solo">건축사 단독</span>' : t.type === "공동" ? `<span class="b team joint">공동: ${esc((t.fields||[]).join("·"))}</span>` : '<span class="b team">단독/공동 확인</span>')(i.team || {type: "확인"})}</td>
       <td class="name"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a><div class="org">${esc(i.demand || i.org)}${i.source && i.source !== "나라장터" ? " · " + esc(i.source) : ""} · ${esc(i.method)}</div></td>
       <td>${esc(i.region)}</td>
       <td class="num">${won(i.bsis)}${i.bsis_est ? '<div class="why">추정</div>' : ""}</td>

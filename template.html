@@ -54,6 +54,8 @@
   a.go{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
   .empty{text-align:center;color:var(--sub);padding:60px 20px}
   footer{color:var(--sub);font-size:11.5px;padding:0 16px 30px;max-width:720px;margin:0 auto;line-height:1.6}
+  .b.team.solo{background:#1F4E5A;border-color:#1F4E5A;color:#fff}
+  .b.team.joint{background:#fff5f0;border-color:#E85D28;color:#E85D28;font-weight:700}
 </style>
 </head>
 <body>
@@ -80,6 +82,10 @@
 </footer>
 <script>
 const DATA = /*__DATA__*/null;
+const teamBadge = it => { const t = it.team || {type: "확인"};
+  if (t.type === "단독") return `<span class="b team solo" title="${t.note||""}">건축사 단독</span>`;
+  if (t.type === "공동") return `<span class="b team joint" title="${t.note||""}">공동수급: ${(t.fields||[]).join("·")}</span>`;
+  return `<span class="b team" title="${t.note||""}">단독/공동 확인</span>`; };
 if (DATA && DATA.items) DATA.items = DATA.items.filter(i => i.method !== "설계공모");   // 설계공모는 compe.html에서만
 const CATS = ["전체","설계","감리","연구"];
 let cat = "전체";
@@ -130,7 +136,7 @@ function card(it){
   const badge = regDd ? `등록 ${regDd}` : dd;
   const urgent = /오늘|D-1$/.test(regDd || dd);
   return `<div class="card">
-    <div class="top"><span class="b">${it.cat}</span><span class="b">${it.group}</span>${it.source!=="나라장터"?`<span class="b src">${it.source}</span>`:""}${it.new?'<span class="b new">신규</span>':''}<span class="b">${it.method}</span>
+    <div class="top"><span class="b">${it.cat}</span><span class="b">${it.group}</span>${it.source!=="나라장터"?`<span class="b src">${it.source}</span>`:""}${it.new?'<span class="b new">신규</span>':''}<span class="b">${it.method}</span>${teamBadge(it)}
       <span class="b dd ${urgent?'urgent':''}">${badge}</span></div>
     <div class="name">${it.name}</div>
     <div class="org">${it.demand || it.org}${it.demand && it.org && it.demand!==it.org ? " · 공고 "+it.org : ""}</div>

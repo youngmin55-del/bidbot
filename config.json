@@ -604,6 +604,7 @@
     "부산"
   ],
   "window_days": 3,
+  "doc_check_seconds": 300,
   "khnp": {
     "enabled": true,
     "days": 45,
