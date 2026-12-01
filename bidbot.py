@@ -529,7 +529,7 @@ def team_of(lic_rows, it, doc=None):
     for g, names in groups.items():          # 같은 제한그룹 안의 여러 업종 = 모두 갖춰야 함(공동수급)
         if any(any(k in n for k in CFG["license_keywords"]) for n in names) and len(names) > 1:
             for n in names:
-                if not any(k in n for k in CFG["license_keywords"]):
+                if not any(k in n for k in CFG["license_keywords"]) and "학술" not in n and "연구" not in n:
                     f = next((k for k, pat in FIELD_PAT.items() if re.search(pat, n) or k in n), n[:8])
                     if f not in need:
                         need.append(f)
@@ -583,7 +583,7 @@ def doc_check(items, now):
     for it in items:
         no = it["bidNtceNo"]
         key = f"{no}-{it.get('bidNtceOrd', '000')}"
-        if key in cache and "fields" in cache[key]:
+        if key in cache and cache[key].get("v") == 2:
             out[no] = cache[key]
             continue
         if done >= limit or time.time() > deadline:
@@ -609,7 +609,7 @@ def doc_check(items, now):
             for k, pat in FIELD_PAT.items():
                 if re.search(pat, win) and k not in fields:
                     fields.append(k)
-        res = {"fields": fields, "arch": bool(re.search(r"건축사(사무소|업무|법|자격|등록|면허)?", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
+        res = {"v": 2, "fields": fields, "arch": bool(re.search(r"건축사(사무소|업무신고|법|자격|면허|등록)", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
                "busan": "부산광역시" in t or "부산" in t,
                "files": opened, "at": now.strftime("%Y-%m-%d")}
         cache[key] = out[no] = res
