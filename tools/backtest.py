@@ -8,7 +8,7 @@ api = bidbot.Api(K, bidbot.CFG["rate_stats"]["base_urls"], "낙찰정보", suffi
 stats = json.loads((bidbot.DOCS / "stats.json").read_text(encoding="utf-8"))["records"]
 # 1) 최근 90일 낙찰 목록에서 부산 공고 고르기 (수요기관 이름)
 picked = {}
-for b, e in bidbot.windows(now, 45, 1):
+for b, e in bidbot.windows(now, 120, 1):
     page = 1
     while True:
         try:
@@ -18,7 +18,9 @@ for b, e in bidbot.windows(now, 45, 1):
         for r in items:
             org = str(bidbot.first(r, "dminsttNm", "ntceInsttNm"))
             no = r.get("bidNtceNo")
-            if "부산" in org and no in stats and abs(stats[no]["rate"] - 100) > 1e-6:
+            nm = r.get("bidNtceNm", "")
+            if "부산" in org and no in stats and abs(stats[no]["rate"] - 100) > 1e-6 and bidbot.classify(nm) and not bidbot.excluded(nm) \
+                    and not any(k in nm for k in bidbot.CFG.get("exclude_always", [])):
                 picked[no] = {"org": org, "name": r.get("bidNtceNm", ""), "a": stats[no]["rate"],
                               "lw": bidbot.num(r.get("sucsfbidLwltRate")) or None}
         if page * 100 >= total or not items:
@@ -43,7 +45,7 @@ for no, p in list(picked.items())[:100]:
             pg += 1
     except Exception as ex:
         continue
-    amts = [bidbot.num(i.get("bidprcAmt")) for i in items if i.get("rmrk", "정상") == "정상"]
+    amts = [bidbot.num(i.get("bidprcAmt")) for i in items if bidbot.num(i.get("bidprcAmt"))]
     w = [i for i in items if str(i.get("opengRank")).strip() == "1"]
     if not amts or not w:
         continue
@@ -54,7 +56,7 @@ for no, p in list(picked.items())[:100]:
     plan = bidbot.num(w[0]["bidprcAmt"]) / (r1 / 100)
     bsis = plan / (p["a"] / 100)
     xs = sorted(a / (bsis * lw / 100) * 100 for a in amts)
-    if len(rows) < 6 or no in ("R26BK01856142", "R26BK01848708"):
+    if len(rows) < 4 or no in ("R26BK01856142", "R26BK01848708"):
         xw = bidbot.num(w[0]["bidprcAmt"]) / (bsis * lw / 100) * 100
         print("DBG", no, p["name"][:25], "total", total, "got", len(items), "정상", len(amts), "a", round(p["a"], 4), "lw", lw, "r1", r1, "x1", round(xw, 4), "xs[:3]", [round(v, 3) for v in xs[:3]], "xs[-1]", round(xs[-1], 3))
     rows.append({"no": no, "org": p["org"], "a": p["a"], "lw": lw, "xs": xs, "n": len(xs), "edu": "교육" in p["org"]})
