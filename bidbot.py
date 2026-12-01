@@ -39,6 +39,7 @@ OP_RGN = "getBidPblancListInfoPrtcptPsblRgn"
 OP_LCNS = "getBidPblancListInfoLicenseLimit"
 OP_PREPAR = "getOpengResultListInfoServcPreparPcDetail"   # 낙찰정보: 용역 복수예비가격 상세
 OP_WIN = "getScsbidListSttusServc"                          # 낙찰정보: 용역 낙찰자(낙찰률)
+OP_COMPT = "getOpengResultListInfoOpengCompt"               # 낙찰정보: 개찰순위(전체 투찰자)
 
 SAMPLES = {}   # API 응답 견본(필드명 확인용) → docs/api_sample.json
 FMT = "%Y%m%d%H%M"
@@ -368,10 +369,11 @@ def update_stats(key, now, stats):
         print(f"[낙찰정보] 수집 실패: {err}")
     # 낙찰자 투찰률(예정가격 대비 %) → "그 사정률로 썼으면 낙찰됐을까" 분석용
     won_n = 0
-    if not err and any("win" not in v for v in recs.values()):
+    if not err and any("win" not in v or not v.get("org") for v in recs.values()):
         wbudget = api.calls + int(cfg.get("max_win_calls_per_run", 300))
+        wdays = 60 if sum(1 for v in recs.values() if not v.get("org")) > 300 else days   # 기관명 없는 옛 기록 한 번 채우기
         try:
-            for b, e in windows(now, days, cfg.get("window_days", 1)):
+            for b, e in windows(now, wdays, cfg.get("window_days", 1)):
                 page = 1
                 while api.calls < wbudget:
                     try:
@@ -383,6 +385,9 @@ def update_stats(key, now, stats):
                         raise
                     for r in items:
                         v = recs.get(r.get("bidNtceNo"))
+                        if v is not None:
+                            v["org"] = v.get("org") or str(first(r, "dminsttNm", "ntceInsttNm"))[:40]
+                            v["name"] = v.get("name") or str(r.get("bidNtceNm", ""))[:60]
                         wr = num(first(r, "sucsfbidRate", "scsbidRate"))
                         if v is None or "win" in v or not wr or not 50 < wr < 120:
                             continue
@@ -401,6 +406,39 @@ def update_stats(key, now, stats):
         except Exception as ex:
             print(f"[낙찰정보] 낙찰자 조회 실패: {str(ex)[:300]}")
     print(f"[낙찰정보] 낙찰률 {won_n}건 연결")
+    # 부산(내 지역) 건축 설계·감리 공고는 전체 투찰자 금액까지 받아 '경쟁 업체가 어느 사정률에 몰리는지' 기록
+    xs_n, xbudget = 0, api.calls + int(cfg.get("max_compt_calls_per_run", 80))
+    aliases = CFG.get("region_aliases", [CFG["region"]])
+    todo = [(k, v) for k, v in recs.items() if v.get("win") and "xs" not in v and v.get("name")
+            and any(a in (v.get("org") or "") for a in aliases) and classify(v["name"])
+            and not any(w in v["name"] for w in CFG.get("exclude_always", []))]
+    for no, v in sorted(todo, key=lambda kv: kv[1].get("date", ""), reverse=True):
+        if api.calls >= xbudget:
+            break
+        try:
+            rows, pg = [], 1
+            while True:
+                it, total = api.get(OP_COMPT, {"bidNtceNo": no, "pageNo": pg, "numOfRows": 100})
+                rows += it
+                if pg * 100 >= total or not it or pg >= 8:
+                    break
+                pg += 1
+        except Exception as ex:
+            print(f"[낙찰정보] 투찰자 조회 실패: {str(ex)[:150]}")
+            break
+        top = [r for r in rows if str(r.get("opengRank", "")).strip() == "1"]
+        amts = [num(r.get("bidprcAmt")) for r in rows if num(r.get("bidprcAmt"))]
+        if not top or not amts:
+            v["xs"] = []
+            continue
+        r1 = num(top[0].get("bidprcrt")) or v["win"]
+        lw = v.get("lw") or max([c for c in (80.495, 84.245, 86.745, 87.745, 88.0, 89.745, 89.995, 90.0) if c <= r1 + 1e-9] or [87.745])
+        bsis = num(top[0]["bidprcAmt"]) / (r1 / 100) / (v["rate"] / 100)
+        v["lw"] = lw
+        v["xs"] = sorted(round(a / (bsis * lw / 100) * 100, 3) for a in amts)   # 업체별 '기초대비 사정률'
+        xs_n += 1
+    if xs_n:
+        print(f"[낙찰정보] 투찰자 분포 {xs_n}건 추가 (누적 {sum(1 for v in recs.values() if v.get('xs'))}건)")
     cut = (now - timedelta(days=int(cfg.get("keep_days", 180)))).strftime("%Y-%m-%d")
     stats["records"] = {k: v for k, v in recs.items() if v.get("date", "9") >= cut}
     stats["last"] = now.strftime("%Y-%m-%d %H:%M")
@@ -408,25 +446,39 @@ def update_stats(key, now, stats):
     return stats, err
 
 
-def best_rate(rows, lower):
-    """과거 낙찰 건마다 '내가 사정률 x로 썼다면 낙찰됐나'를 따져 가장 많이 이기는 x
-    유효: x ≥ 실제 사정률 a (하한 이상) / 1등: 내 금액 < 낙찰자 금액 ⇔ x < a × 낙찰률 ÷ 하한율"""
-    iv = []
-    for r in rows:
-        lw = r.get("lw") or lower
-        a, hi = r["rate"], r["rate"] * r["win"] / lw
-        if hi >= a and hi - a < 6:
-            iv.append((a, hi))
-    if len(iv) < 5:
+def best_rate(rows, lower=None):
+    """과거 공고마다 '내가 사정률 x로 썼다면 몇 등이었나'를 실제 전체 투찰자 분포로 계산해
+    1순위가 가장 많고(동률이면 10위 안이 많은) x를 고름.  유효: x ≥ 그 공고의 예정가격 사정률 a"""
+    rows = [r for r in rows if r.get("xs")]
+    if len(rows) < 15:
         return None
-    scores = [(i / 100, sum(1 for a, hi in iv if a <= i / 100 < hi)) for i in range(9700, 10301)]
-    best = max(k for _, k in scores)
-    i0 = next(i for i, (_, k) in enumerate(scores) if k == best)
-    i1 = i0
-    while i1 + 1 < len(scores) and scores[i1 + 1][1] == best:
-        i1 += 1
-    bx = scores[(i0 + i1) // 2][0]   # 가장 많이 이기는 구간의 가운데
-    return bx, best, len(iv)
+    best = None
+    for i in range(9850, 10151):
+        x = i / 100
+        win = top10 = 0
+        for r in rows:
+            if x < r["rate"]:
+                continue
+            rank = 1 + sum(1 for v in r["xs"] if r["rate"] <= v < x)
+            win += rank == 1
+            top10 += rank <= 10
+        key = (win, top10)
+        if best is None or key > best[0]:
+            best = (key, x)
+    (win, top10), x = best
+    return x, win, top10, len(rows)
+
+
+def peak_rate(rates):
+    """예정가격 사정률이 가장 자주 나온 자리(0.15% 폭으로 매끄럽게 본 최빈값)"""
+    rates = [a for a in rates if abs(a - 100) > 1e-6]      # 단일예가(정확히 100%) 제외
+    best = None
+    for i in range(9850, 10151):
+        x = i / 100
+        sc = sum(math.exp(-((x - a) / 0.15) ** 2 / 2) for a in rates)
+        if best is None or sc > best[1]:
+            best = (x, sc)
+    return best[0]
 
 
 def recommend_rate(stats, demand, org, lower=None):
@@ -439,24 +491,25 @@ def recommend_rate(stats, demand, org, lower=None):
     region = CFG["region"]
     grp = agency_group(demand, org)
     tiers = [
-        (f"{demand or org}", lambda r: r["org"] and r["org"] == (demand or org), 5),
-        (f"{region} {grp}", lambda r: region in (r["org"] or "") and agency_group(r["org"]) == grp, 10),
-        (f"{grp}", lambda r: agency_group(r["org"]) == grp, 15),
+        (f"{demand or org}", lambda r: r.get("org") and r["org"] == (demand or org), 5),
+        (f"{region} {grp}", lambda r: region in (r.get("org") or "") and agency_group(r.get("org") or "") == grp, 10),
+        (f"{grp}", lambda r: agency_group(r.get("org") or "") == grp, 15),
         ("전체 용역", lambda r: True, 30),
     ]
     for label, f, need in tiers:
         rows = [r for r in recs if f(r)]
-        wins = [r for r in rows if r.get("win")]
-        if lower and len(wins) >= need:
-            res = best_rate(wins, lower)
-            if res:
-                x, k, n = res
-                return {"rate": x, "n": n, "wins": k, "basis": f"{label} 낙찰", "q1": x, "q3": x}
+        res = best_rate(rows)
+        if res:
+            x, w, t, n = res
+            return {"rate": x, "n": n, "wins": w, "top10": t,
+                    "basis": f"{label} 과거 {n}건 전체 투찰자 분석 — 이 사정률이면 1순위 {w}회·10위 안 {t}회",
+                    "q1": x, "q3": x}
         rates = sorted(r["rate"] for r in rows)
         if len(rates) >= need:
             q = statistics.quantiles(rates, n=4) if len(rates) >= 4 else [rates[0], 0, rates[-1]]
-            return {"rate": round(statistics.median(rates), 3), "n": len(rates),
-                    "basis": f"{label} 사정률", "q1": round(q[0], 3), "q3": round(q[-1], 3)}
+            pk = peak_rate(rates)
+            return {"rate": pk, "n": len(rates),
+                    "basis": f"{label} 예정가격 사정률 {len(rates)}건 중 가장 자주 나온 값", "q1": round(q[0], 3), "q3": round(q[-1], 3)}
     return fallback
 
 
