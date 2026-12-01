@@ -1,11 +1,11 @@
 {
  "meta": {
-  "updated": "2026-12-01 21:07",
-  "scanned": 5737,
-  "count": 26,
-  "new": 9,
+  "updated": "2026-12-01 21:51",
+  "scanned": 5735,
+  "count": 22,
+  "new": 7,
   "region": "부산",
-  "calls": 407,
+  "calls": 408,
   "error": null,
   "stats_n": 3839,
   "stats_error": null,
@@ -14,10 +14,10 @@
    "경찰": 0,
    "국방": 3,
    "전력·원자력": 0,
-   "지자체·교육청": 12,
+   "지자체·교육청": 10,
    "공기업": 2,
-   "국가기관": 6,
-   "기타": 3
+   "국가기관": 5,
+   "기타": 2
   }
  },
  "items": [
@@ -462,135 +462,6 @@
    "new": false
   },
   {
-   "no": "R26BK01862319",
-   "ord": "000",
-   "name": "연암공과대학교 중장기 교육인프라 구축 계획 수립 연구 용역",
-   "cat": "연구",
-   "group": "기타",
-   "source": "나라장터",
-   "org": "연암공과대학교산학협력단",
-   "demand": "연암공과대학교산학협력단",
-   "posted": "2026-11-27 15:09:06",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 10:00:00",
-    "opengDt": "2026-12-08 11:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 50000000.0,
-   "budget": 55000000.0,
-   "bsis": 55000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862319&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01861411",
-   "ord": "000",
-   "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 수원시",
-   "demand": "경기도 수원시",
-   "posted": "2026-11-27 11:28:33",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 16:00:00",
-    "opengDt": "2026-12-08 17:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 90909091.0,
-   "budget": 100000000.0,
-   "bsis": 100000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861411&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01857654",
-   "ord": "000",
-   "name": "화성시 산업안전 문화공간 조성사업 디자인 및 실시설계 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 화성시",
-   "demand": "경기도 화성시",
-   "posted": "2026-11-26 09:51:35",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 16:00:00",
-    "opengDt": "2026-12-08 17:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 49472727.0,
-   "budget": 54420000.0,
-   "bsis": 54420000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857654&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
    "no": "R26BK01856511",
    "ord": "000",
    "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
@@ -634,31 +505,31 @@
    "new": false
   },
   {
-   "no": "R26BK01865218",
+   "no": "R26BK01861411",
    "ord": "000",
-   "name": "공공건설임대주택 표준건축비 개선방안 연구",
-   "cat": "연구",
-   "group": "국가기관",
+   "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
    "source": "나라장터",
-   "org": "국토교통부",
-   "demand": "국토교통부",
-   "posted": "2026-11-30 17:17:27",
-   "close": "2026-12-11 10:00:00",
-   "open": "2026-12-11 11:00:00",
+   "org": "경기도 수원시",
+   "demand": "경기도 수원시",
+   "posted": "2026-11-27 11:28:33",
+   "close": "2026-12-08 16:00:00",
+   "open": "2026-12-08 17:00:00",
    "dates": {
-    "bidQlfctRgstDt": "2026-12-10 18:00",
-    "bidClseDt": "2026-12-11 10:00:00",
-    "opengDt": "2026-12-11 11:00:00"
+    "bidQlfctRgstDt": "2026-12-07 18:00",
+    "bidClseDt": "2026-12-08 16:00:00",
+    "opengDt": "2026-12-08 17:00:00"
    },
-   "reg_close": "2026-12-10 18:00",
-   "presmpt": 44545455.0,
-   "budget": 49000000.0,
-   "bsis": 49000000.0,
+   "reg_close": "2026-12-07 18:00",
+   "presmpt": 90909091.0,
+   "budget": 100000000.0,
+   "bsis": 100000000.0,
    "bsis_est": true,
    "team": {
-    "type": "확인",
+    "type": "단독",
     "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
    },
    "range": [
     -2.0,
@@ -672,9 +543,9 @@
    "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865218&bidPbancOrd=000",
-   "first_seen": "2026-12-01",
-   "new": true
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861411&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
+   "new": false
   },
   {
    "no": "R26BK01871015",
@@ -794,49 +665,6 @@
    "new": true
   },
   {
-   "no": "R26BK01869229",
-   "ord": "000",
-   "name": "(긴급)전남광주통합특별시 동부청사 별관 건립 타당성 조사 및 기본계획 수립 용역 (협상) 수정",
-   "cat": "연구",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "전남광주통합특별시 광주청사",
-   "demand": "전남광주통합특별시 광주청사",
-   "posted": "2026-12-01 15:10:21",
-   "close": "2026-12-14 17:00:00",
-   "open": "2026-12-18 14:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 17:00:00",
-    "opengDt": "2026-12-18 14:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 100000000.0,
-   "budget": 110000000.0,
-   "bsis": 110000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869229&bidPbancOrd=000",
-   "first_seen": "2026-12-01",
-   "new": true
-  },
-  {
    "no": "R26BK01862151",
    "ord": "000",
    "name": "(가칭)의료바이오센터 기본구상 및 타당성 조사 용역",
@@ -880,44 +708,44 @@
    "new": false
   },
   {
-   "no": "R26BK01865387",
-   "ord": "001",
-   "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
+   "no": "R26BK01864440",
+   "ord": "000",
+   "name": "한국인공지능고 기숙사 증축공사 설계공모",
    "cat": "설계",
-   "group": "공기업",
+   "group": "지자체·교육청",
    "source": "나라장터",
-   "org": "부산도시공사",
-   "demand": "부산도시공사",
-   "posted": "2026-11-30 15:04:31",
+   "org": "강원특별자치도교육청 강원특별자치도화천교육지원청",
+   "demand": "강원특별자치도교육청 강원특별자치도화천교육지원청",
+   "posted": "2026-11-30 10:40:35",
    "close": "",
-   "open": "2027-02-12 17:00:00",
+   "open": "2027-01-08 16:00:00",
    "dates": {
-    "dcmtgOprtnDt": "2026-12-14 14:00:00",
-    "opengDt": "2027-02-12 17:00:00"
+    "dcmtgOprtnDt": "2026-12-08 13:30:00",
+    "opengDt": "2027-01-08 16:00:00"
    },
    "reg_close": "",
-   "presmpt": 128278182.0,
-   "budget": 141106000.0,
-   "bsis": 141106000.0,
+   "presmpt": 478578182.0,
+   "budget": 526436000.0,
+   "bsis": 526436000.0,
    "bsis_est": true,
    "team": {
     "type": "단독",
     "fields": [],
-    "note": "건축사 단독 가능 · 공동수급도 허용((수기)공동이행)"
+    "note": "건축사 단독 가능 · 공동수급도 허용((전자)혼합방식)"
    },
    "range": [
     -2.0,
     2.0
    ],
-   "lower": 89.745,
+   "lower": 88.745,
    "lower_src": "기준표",
    "method": "설계공모",
    "price_based": false,
    "prices": null,
    "region": "전국",
-   "local": true,
+   "local": false,
    "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=001",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01864440&bidPbancOrd=000",
    "first_seen": "2026-11-30",
    "new": false
   },
@@ -968,46 +796,128 @@
    "new": false
   },
   {
-   "no": "R26BK01864440",
-   "ord": "000",
-   "name": "한국인공지능고 기숙사 증축공사 설계공모",
+   "no": "R26BK01865387",
+   "ord": "001",
+   "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
    "cat": "설계",
-   "group": "지자체·교육청",
+   "group": "공기업",
    "source": "나라장터",
-   "org": "강원특별자치도교육청 강원특별자치도화천교육지원청",
-   "demand": "강원특별자치도교육청 강원특별자치도화천교육지원청",
-   "posted": "2026-11-30 10:40:35",
+   "org": "부산도시공사",
+   "demand": "부산도시공사",
+   "posted": "2026-11-30 15:04:31",
    "close": "",
-   "open": "2027-01-08 16:00:00",
+   "open": "2027-02-12 17:00:00",
    "dates": {
-    "dcmtgOprtnDt": "2026-12-08 13:30:00",
-    "opengDt": "2027-01-08 16:00:00"
+    "dcmtgOprtnDt": "2026-12-14 14:00:00",
+    "opengDt": "2027-02-12 17:00:00"
    },
    "reg_close": "",
-   "presmpt": 478578182.0,
-   "budget": 526436000.0,
-   "bsis": 526436000.0,
+   "presmpt": 128278182.0,
+   "budget": 141106000.0,
+   "bsis": 141106000.0,
    "bsis_est": true,
    "team": {
     "type": "단독",
     "fields": [],
-    "note": "건축사 단독 가능 · 공동수급도 허용((전자)혼합방식)"
+    "note": "건축사 단독 가능 · 공동수급도 허용((수기)공동이행)"
    },
    "range": [
     -2.0,
     2.0
    ],
-   "lower": 88.745,
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=001",
+   "first_seen": "2026-11-30",
+   "new": false
+  },
+  {
+   "no": "R26BK01857027",
+   "ord": "000",
+   "name": "국방국가산단 전력지원체계 구축사업 건축 설계공모 공고",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "충청남도개발공사",
+   "demand": "충청남도개발공사",
+   "posted": "2026-11-25 18:30:42",
+   "close": "",
+   "open": "2027-01-11 16:00:00",
+   "dates": {
+    "opengDt": "2027-01-11 16:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 881245455.0,
+   "budget": 969370001.0,
+   "bsis": 969370001.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 87.495,
    "lower_src": "기준표",
    "method": "설계공모",
    "price_based": false,
    "prices": null,
    "region": "전국",
    "local": false,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01864440&bidPbancOrd=000",
-   "first_seen": "2026-11-30",
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857027&bidPbancOrd=000",
+   "first_seen": "2026-11-28",
    "new": false
+  },
+  {
+   "no": "R26BK01867518",
+   "ord": "000",
+   "name": "당진시 군부대 이전 타당성 검토용역 입찰 공고(협상에의한계약)(재공고)",
+   "cat": "연구",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "충청남도 당진시",
+   "demand": "충청남도 당진시",
+   "posted": "2026-11-30 20:41:54",
+   "close": "",
+   "open": "2026-12-21 14:00:00",
+   "dates": {
+    "opengDt": "2026-12-21 14:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 181818182.0,
+   "budget": 200000000.0,
+   "bsis": 200000000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867518&bidPbancOrd=000",
+   "first_seen": "2026-12-01",
+   "new": true
   },
   {
    "no": "R26BK01857395",
@@ -1128,47 +1038,6 @@
    "new": true
   },
   {
-   "no": "R26BK01867518",
-   "ord": "000",
-   "name": "당진시 군부대 이전 타당성 검토용역 입찰 공고(협상에의한계약)(재공고)",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "충청남도 당진시",
-   "demand": "충청남도 당진시",
-   "posted": "2026-11-30 20:41:54",
-   "close": "",
-   "open": "2026-12-21 14:00:00",
-   "dates": {
-    "opengDt": "2026-12-21 14:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 181818182.0,
-   "budget": 200000000.0,
-   "bsis": 200000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867518&bidPbancOrd=000",
-   "first_seen": "2026-12-01",
-   "new": true
-  },
-  {
    "no": "R26BK01869860",
    "ord": "000",
    "name": "제주항 임항창고 신축공사(건축) 기본 및 실시설계(P.Q_사업수행 능력평가)",
@@ -1244,47 +1113,6 @@
    "new": true
   },
   {
-   "no": "R26BK01857027",
-   "ord": "000",
-   "name": "국방국가산단 전력지원체계 구축사업 건축 설계공모 공고",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "충청남도개발공사",
-   "demand": "충청남도개발공사",
-   "posted": "2026-11-25 18:30:42",
-   "close": "",
-   "open": "2027-01-11 16:00:00",
-   "dates": {
-    "opengDt": "2027-01-11 16:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 881245455.0,
-   "budget": 969370001.0,
-   "bsis": 969370001.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857027&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
    "no": "R26BK01867638",
    "ord": "000",
    "name": "영동 청소년 꿈둥지 조성사업 설계공모",
@@ -1305,9 +1133,9 @@
    "bsis": 161146000.0,
    "bsis_est": true,
    "team": {
-    "type": "확인",
+    "type": "단독",
     "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
    },
    "range": [
     -2.0,
