@@ -226,8 +226,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 44027821,
-  "rec_rate": 100.12,
+  "rec_price": 43979448,
+  "rec_rate": 100.01,
   "bsis": 49000000.0,
   "lower": 89.745
  },
@@ -250,8 +250,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 25152465,
-  "rec_rate": 100.12,
+  "rec_price": 25132367,
+  "rec_rate": 100.04,
   "bsis": 27993000.0,
   "lower": 89.745
  },
@@ -262,8 +262,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 80823397,
-  "rec_rate": 100.12,
+  "rec_price": 80758816,
+  "rec_rate": 100.04,
   "bsis": 89951000.0,
   "lower": 89.745
  },
@@ -275,8 +275,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 171681818.0,
-  "rec_price": 164866368,
-  "rec_rate": 100.64,
+  "rec_price": 164129187,
+  "rec_rate": 100.19,
   "bsis": 188850000.0,
   "lower": 86.745
  },
@@ -391,5 +391,67 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 146496364.0
+ },
+ "R26BK01865218": {
+  "name": "공공건설임대주택 표준건축비 개선방안 연구",
+  "org": "국토교통부",
+  "open": "2026-12-11 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865218&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 44545455.0
+ },
+ "R26BK01871015": {
+  "name": "주택건설공사 감리자(건축) 모집공고(진도 예다음 아파트 신축공사))",
+  "org": "전남광주통합특별시 진도군",
+  "open": "2026-12-11 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01871015&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 186833864.0,
+  "rec_price": 153753767,
+  "rec_rate": 99.87,
+  "bsis": 181228848.0,
+  "lower": 84.95
+ },
+ "R26BK01870849": {
+  "name": "「우리가 꿈꾸는 서울, 서울의 주택정책을 고민하다(가제) -서울시 주택정책의 현주소와 미래 과제-」 정책연구",
+  "org": "서울특별시 의회사무처",
+  "open": "2026-12-14 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01870849&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 46818182.0
+ },
+ "R26BK01869229": {
+  "name": "(긴급)전남광주통합특별시 동부청사 별관 건립 타당성 조사 및 기본계획 수립 용역 (협상) 수정",
+  "org": "전남광주통합특별시 광주청사",
+  "open": "2026-12-18 14:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869229&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 100000000.0
+ },
+ "R26BK01869654": {
+  "name": "사업수행능력평가서 제출 안내 공고(장성군 재난대비 통합창고 기본 및 실시설계용역)",
+  "org": "전남광주통합특별시 장성군",
+  "open": "2026-12-14 11:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869654&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 194363636.0,
+  "rec_price": 185219711,
+  "rec_rate": 99.87
+ },
+ "R26BK01869860": {
+  "name": "제주항 임항창고 신축공사(건축) 기본 및 실시설계(P.Q_사업수행 능력평가)",
+  "org": "제주특별자치도",
+  "open": "2026-12-09 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01869860&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 195675455.0,
+  "rec_price": 186469815,
+  "rec_rate": 99.87
  }
 }
