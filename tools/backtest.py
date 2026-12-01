@@ -27,9 +27,15 @@ for b, e in bidbot.windows(now, 45, 1):
 print("부산 공고", len(picked), "호출", api.calls)
 # 2) 공고별 전체 투찰자 → 각자의 '기초대비 사정률' x_i
 rows = []
-for no, p in list(picked.items())[:120]:
+for no, p in list(picked.items())[:100]:
+    items, pg = [], 1
     try:
-        items, total = api.get("getOpengResultListInfoOpengCompt", {"bidNtceNo": no, "pageNo": 1, "numOfRows": 999})
+        while True:
+            it, total = api.get("getOpengResultListInfoOpengCompt", {"bidNtceNo": no, "pageNo": pg, "numOfRows": 100})
+            items += it
+            if pg * 100 >= total or not it or pg >= 8:
+                break
+            pg += 1
     except Exception as ex:
         continue
     amts = [bidbot.num(i.get("bidprcAmt")) for i in items if i.get("rmrk", "정상") == "정상"]
@@ -37,7 +43,8 @@ for no, p in list(picked.items())[:120]:
     if not amts or not w:
         continue
     r1 = bidbot.num(w[0]["bidprcrt"])              # 1순위 예가대비 투찰률
-    lw = p["lw"] or 87.745
+    std = [80.495, 84.245, 86.745, 87.745, 88.0, 89.745, 89.995, 90.0]
+    lw = max([c for c in std if c <= r1 + 1e-9] or [87.745])   # 1순위는 하한율 바로 위
     # 1순위 금액 = 예정가격 × r1 → 예정가격 → 기초금액 = 예정가격 / a
     plan = bidbot.num(w[0]["bidprcAmt"]) / (r1 / 100)
     bsis = plan / (p["a"] / 100)
