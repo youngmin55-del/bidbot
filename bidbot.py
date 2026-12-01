@@ -549,6 +549,7 @@ def team_of(lic_rows, it, doc=None):
 
 # ───────────────────────── 공고 수집 ─────────────────────────
 DOC_CACHE = DOCS / "doccheck.json"
+SEEN_ALL = set()
 
 
 def doc_text(name, data):
@@ -632,6 +633,7 @@ def collect(api, now, stats):
             continue
         if no not in latest or str(it.get("bidNtceOrd", "")) > str(latest[no].get("bidNtceOrd", "")):
             latest[no] = it
+    SEEN_ALL.update(latest)              # 오늘 나라장터에서 확인한 공고번호(이어받기 판단용)
 
     # 1차: 기간 전체의 면허·참가지역을 먼저 받음 (제목이 아니라 공고 조건으로 판단하기 위해)
     mock = isinstance(api, MockApi)
@@ -1182,7 +1184,8 @@ def main():
             except Exception:
                 prev = []
             have = {r["no"] for r in results}
-            kept = [p for p in prev if p.get("no") not in have and not excluded(p.get("name", ""))
+            # 오늘 목록에서 다시 확인한 공고(기준에 안 맞아 빠진 것)는 이어받지 않음 — 수집 기간이 지난 공고만 유지
+            kept = [p for p in prev if p.get("no") not in have and p.get("no") not in SEEN_ALL and not excluded(p.get("name", ""))
                     and parse_dt(p.get("close") or "") and parse_dt(p["close"]) >= now]
             if kept:
                 print(f"[이어받기] 어제 목록에서 마감 전 공고 {len(kept)}건 유지")
