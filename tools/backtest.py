@@ -8,11 +8,11 @@ api = bidbot.Api(K, bidbot.CFG["rate_stats"]["base_urls"], "낙찰정보", suffi
 stats = json.loads((bidbot.DOCS / "stats.json").read_text(encoding="utf-8"))["records"]
 # 1) 최근 90일 낙찰 목록에서 부산 공고 고르기 (수요기관 이름)
 picked = {}
-for b, e in bidbot.windows(now, 90, 7):
+for b, e in bidbot.windows(now, 45, 1):
     page = 1
     while True:
         try:
-            items, total = api.get(bidbot.OP_WIN, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e, "pageNo": page, "numOfRows": 999})
+            items, total = api.get(bidbot.OP_WIN, {"inqryDiv": 1, "inqryBgnDt": b, "inqryEndDt": e, "pageNo": page, "numOfRows": 100})
         except Exception as ex:
             print("WIN ERR", str(ex)[:120]); break
         for r in items:
@@ -21,7 +21,7 @@ for b, e in bidbot.windows(now, 90, 7):
             if "부산" in org and no in stats and abs(stats[no]["rate"] - 100) > 1e-6:
                 picked[no] = {"org": org, "name": r.get("bidNtceNm", ""), "a": stats[no]["rate"],
                               "lw": bidbot.num(r.get("sucsfbidLwltRate")) or None}
-        if page * 999 >= total or not items:
+        if page * 100 >= total or not items:
             break
         page += 1
 print("부산 공고", len(picked), "호출", api.calls)
