@@ -1,15 +1,13 @@
-"""수집기 점검용 — 개찰순위(전체 투찰자) API 확인 (키는 출력하지 않음)"""
-import sys, os, json
-sys.path.insert(0, ".")
-import bidbot
-K = os.environ.get("G2B_API_KEY", "")
-api = bidbot.Api(K, bidbot.CFG["rate_stats"]["base_urls"], "낙찰정보", suffixes=("", "02"))
-for op in ["getOpengResultListInfoOpengCompt", "getOpengResultListInfoServcOpengCompt"]:
-    for p in [{"bidNtceNo": "R26BK01856142"}, {"bidNtceNo": "R26BK01856142", "bidNtceOrd": "000"}, {"inqryDiv": 4, "bidNtceNo": "R26BK01856142"}, {"inqryDiv": 2, "bidNtceNo": "R26BK01856142"}]:
-        try:
-            items, total = api.get(op, {**p, "pageNo": 1, "numOfRows": 5})
-            print(op, p, "total", total, json.dumps(items[:2], ensure_ascii=False)[:1200])
-            break
-        except Exception as e:
-            print(op, p, "ERR", str(e)[:200])
-print("base", bidbot.CFG["rate_stats"]["base_urls"])
+"""한전 접속 경로 점검 (해외 서버에서 어떤 주소가 열리는지)"""
+import urllib.request, ssl, time
+ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+for u in ["https://bigdata.kepco.co.kr/", "https://bigdata.kepco.co.kr/openapi/v1/powerUsage/contractType.do",
+          "https://srm.kepco.net/index.do", "http://srm.kepco.net/index.do", "https://home.kepco.co.kr/kepco/main.do",
+          "https://www.kepco.co.kr/", "https://cyber.kepco.co.kr/"]:
+    t = time.time()
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25, context=ctx)
+        b = r.read()[:200]
+        print("OK ", r.status, round(time.time() - t, 1), u, b[:120])
+    except Exception as e:
+        print("ERR", round(time.time() - t, 1), u, type(e).__name__, str(e)[:100])
