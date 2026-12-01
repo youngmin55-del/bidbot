@@ -1,20 +1,20 @@
 {
  "meta": {
-  "updated": "2026-12-01 20:11",
-  "scanned": 5725,
-  "count": 27,
+  "updated": "2026-12-01 21:07",
+  "scanned": 5737,
+  "count": 26,
   "new": 9,
   "region": "부산",
-  "calls": 405,
+  "calls": 407,
   "error": null,
-  "stats_n": 3838,
+  "stats_n": 3839,
   "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 0,
    "국방": 3,
    "전력·원자력": 0,
-   "지자체·교육청": 13,
+   "지자체·교육청": 12,
    "공기업": 2,
    "국가기관": 6,
    "기타": 3
@@ -71,8 +71,8 @@
     },
     "recommend": {
      "rate": 100.01,
-     "n": 3838,
-     "basis": "전체 용역 예정가격 사정률 3838건 중 가장 자주 나온 값",
+     "n": 3839,
+     "basis": "전체 용역 예정가격 사정률 3839건 중 가장 자주 나온 값",
      "q1": 99.345,
      "q3": 100.312,
      "price": 43979448
@@ -376,6 +376,49 @@
    "new": false
   },
   {
+   "no": "R26BK01858351",
+   "ord": "000",
+   "name": "2026년 공공건축물 리뉴얼 지원 및 관리",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "조달청 대전지방조달청",
+   "demand": "국토교통부",
+   "posted": "2026-11-26 13:20:56",
+   "close": "2026-12-08 10:00:00",
+   "open": "2026-12-08 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-07 18:00",
+    "bidClseDt": "2026-12-08 10:00:00",
+    "opengDt": "2026-12-08 11:00:00"
+   },
+   "reg_close": "2026-12-07 18:00",
+   "presmpt": 218181818.0,
+   "budget": 242134000.0,
+   "bsis": 242134000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "건축사 단독 가능 · 공동수급도 허용((전자)분담이행)"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "학술.연구용역/1169 / 건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858351&bidPbancOrd=000",
+   "first_seen": "2026-11-30",
+   "new": false
+  },
+  {
    "no": "R26BK01858549",
    "ord": "001",
    "name": "[일반용역,37번]질병관리청 본청 청사 증축사업 건축기획업무 용역",
@@ -419,51 +462,6 @@
    "new": false
   },
   {
-   "no": "R26BK01858351",
-   "ord": "000",
-   "name": "2026년 공공건축물 리뉴얼 지원 및 관리",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "조달청 대전지방조달청",
-   "demand": "국토교통부",
-   "posted": "2026-11-26 13:20:56",
-   "close": "2026-12-08 10:00:00",
-   "open": "2026-12-08 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 10:00:00",
-    "opengDt": "2026-12-08 11:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 218181818.0,
-   "budget": 242134000.0,
-   "bsis": 242134000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "학술.연구용역"
-    ],
-    "note": "면허 조건상 학술.연구용역 분야와 함께(공동수급)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "학술.연구용역/1169 / 건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858351&bidPbancOrd=000",
-   "first_seen": "2026-11-30",
-   "new": false
-  },
-  {
    "no": "R26BK01862319",
    "ord": "000",
    "name": "연암공과대학교 중장기 교육인프라 구축 계획 수립 연구 용역",
@@ -485,6 +483,11 @@
    "budget": 55000000.0,
    "bsis": 55000000.0,
    "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
    "range": [
     -2.0,
     2.0
@@ -499,49 +502,6 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862319&bidPbancOrd=000",
    "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01856511",
-   "ord": "000",
-   "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시",
-   "demand": "서울특별시",
-   "posted": "2026-11-25 17:58:11",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 16:00:00",
-    "opengDt": "2026-12-08 17:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 60000000.0,
-   "budget": 66000000.0,
-   "bsis": 66000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856511&bidPbancOrd=000",
-   "first_seen": "2026-11-30",
    "new": false
   },
   {
@@ -609,6 +569,11 @@
    "budget": 54420000.0,
    "bsis": 54420000.0,
    "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
    "range": [
     -2.0,
     2.0
@@ -623,6 +588,49 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857654&bidPbancOrd=000",
    "first_seen": "2026-11-28",
+   "new": false
+  },
+  {
+   "no": "R26BK01856511",
+   "ord": "000",
+   "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시",
+   "demand": "서울특별시",
+   "posted": "2026-11-25 17:58:11",
+   "close": "2026-12-08 16:00:00",
+   "open": "2026-12-08 17:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-07 18:00",
+    "bidClseDt": "2026-12-08 16:00:00",
+    "opengDt": "2026-12-08 17:00:00"
+   },
+   "reg_close": "2026-12-07 18:00",
+   "presmpt": 60000000.0,
+   "budget": 66000000.0,
+   "bsis": 66000000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856511&bidPbancOrd=000",
+   "first_seen": "2026-11-30",
    "new": false
   },
   {
@@ -851,11 +859,9 @@
    "bsis": 105654000.0,
    "bsis_est": true,
    "team": {
-    "type": "공동",
-    "fields": [
-     "학술.연구용역"
-    ],
-    "note": "면허 조건상 학술.연구용역 분야와 함께(공동수급)"
+    "type": "단독",
+    "fields": [],
+    "note": "건축사 단독 가능 · 공동수급도 허용((전자)분담이행)"
    },
    "range": [
     -2.0,
@@ -871,6 +877,48 @@
    "license": "건축사사무소/4817 / 학술.연구용역/1169",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01862151&bidPbancOrd=000",
    "first_seen": "2026-11-28",
+   "new": false
+  },
+  {
+   "no": "R26BK01865387",
+   "ord": "001",
+   "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "부산도시공사",
+   "demand": "부산도시공사",
+   "posted": "2026-11-30 15:04:31",
+   "close": "",
+   "open": "2027-02-12 17:00:00",
+   "dates": {
+    "dcmtgOprtnDt": "2026-12-14 14:00:00",
+    "opengDt": "2027-02-12 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 128278182.0,
+   "budget": 141106000.0,
+   "bsis": 141106000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "건축사 단독 가능 · 공동수급도 허용((수기)공동이행)"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "건축사사무소/4817",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=001",
+   "first_seen": "2026-11-30",
    "new": false
   },
   {
@@ -962,30 +1010,31 @@
    "new": false
   },
   {
-   "no": "R26BK01865387",
-   "ord": "001",
-   "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
+   "no": "R26BK01857395",
+   "ord": "000",
+   "name": "[설계공모] 공주시 유용미생물 배양실 스마트 기반 구축사업 건축설계공모",
    "cat": "설계",
-   "group": "공기업",
+   "group": "국가기관",
    "source": "나라장터",
-   "org": "부산도시공사",
-   "demand": "부산도시공사",
-   "posted": "2026-11-30 15:04:31",
+   "org": "충청남도 공주시",
+   "demand": "충청남도 공주시",
+   "posted": "2026-12-01 07:06:21",
    "close": "",
-   "open": "2027-02-12 17:00:00",
+   "open": "2026-12-21 18:00:00",
    "dates": {
-    "dcmtgOprtnDt": "2026-12-14 14:00:00",
-    "opengDt": "2027-02-12 17:00:00"
+    "opengDt": "2026-12-21 18:00:00"
    },
    "reg_close": "",
-   "presmpt": 128278182.0,
-   "budget": 141106000.0,
-   "bsis": 141106000.0,
+   "presmpt": 181045455.0,
+   "budget": 199150000.0,
+   "bsis": 199150000.0,
    "bsis_est": true,
    "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "건축사 단독 가능 · 공동수급도 허용((수기)공동이행)"
+    "type": "공동",
+    "fields": [
+     "소방"
+    ],
+    "note": "공고문에 소방 분야 공동수급 조건"
    },
    "range": [
     -2.0,
@@ -997,50 +1046,9 @@
    "price_based": false,
    "prices": null,
    "region": "전국",
-   "local": true,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=001",
-   "first_seen": "2026-11-30",
-   "new": false
-  },
-  {
-   "no": "R26BK01867518",
-   "ord": "000",
-   "name": "당진시 군부대 이전 타당성 검토용역 입찰 공고(협상에의한계약)(재공고)",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "충청남도 당진시",
-   "demand": "충청남도 당진시",
-   "posted": "2026-11-30 20:41:54",
-   "close": "",
-   "open": "2026-12-21 14:00:00",
-   "dates": {
-    "opengDt": "2026-12-21 14:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 181818182.0,
-   "budget": 200000000.0,
-   "bsis": 200000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867518&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857395&bidPbancOrd=000",
    "first_seen": "2026-12-01",
    "new": true
   },
@@ -1120,31 +1128,29 @@
    "new": true
   },
   {
-   "no": "R26BK01857395",
+   "no": "R26BK01867518",
    "ord": "000",
-   "name": "[설계공모] 공주시 유용미생물 배양실 스마트 기반 구축사업 건축설계공모",
-   "cat": "설계",
+   "name": "당진시 군부대 이전 타당성 검토용역 입찰 공고(협상에의한계약)(재공고)",
+   "cat": "연구",
    "group": "국가기관",
    "source": "나라장터",
-   "org": "충청남도 공주시",
-   "demand": "충청남도 공주시",
-   "posted": "2026-12-01 07:06:21",
+   "org": "충청남도 당진시",
+   "demand": "충청남도 당진시",
+   "posted": "2026-11-30 20:41:54",
    "close": "",
-   "open": "2026-12-21 18:00:00",
+   "open": "2026-12-21 14:00:00",
    "dates": {
-    "opengDt": "2026-12-21 18:00:00"
+    "opengDt": "2026-12-21 14:00:00"
    },
    "reg_close": "",
-   "presmpt": 181045455.0,
-   "budget": 199150000.0,
-   "bsis": 199150000.0,
+   "presmpt": 181818182.0,
+   "budget": 200000000.0,
+   "bsis": 200000000.0,
    "bsis_est": true,
    "team": {
-    "type": "공동",
-    "fields": [
-     "소방"
-    ],
-    "note": "공고문에 소방 분야 공동수급 조건"
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
    },
    "range": [
     -2.0,
@@ -1152,13 +1158,13 @@
    ],
    "lower": 89.745,
    "lower_src": "기준표",
-   "method": "설계공모",
+   "method": "협상에 의한 계약",
    "price_based": false,
    "prices": null,
    "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857395&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867518&bidPbancOrd=000",
    "first_seen": "2026-12-01",
    "new": true
   },
@@ -1238,24 +1244,24 @@
    "new": true
   },
   {
-   "no": "R26BK01856913",
+   "no": "R26BK01857027",
    "ord": "000",
-   "name": "금오시장 일원 도시재생사업 노인 일자리 창출 프로그램 연구용역",
-   "cat": "연구",
-   "group": "지자체·교육청",
+   "name": "국방국가산단 전력지원체계 구축사업 건축 설계공모 공고",
+   "cat": "설계",
+   "group": "공기업",
    "source": "나라장터",
-   "org": "경상북도 구미시",
-   "demand": "경상북도 구미시",
-   "posted": "2026-11-25 17:56:35",
+   "org": "충청남도개발공사",
+   "demand": "충청남도개발공사",
+   "posted": "2026-11-25 18:30:42",
    "close": "",
-   "open": "2026-12-07 18:00:00",
+   "open": "2027-01-11 16:00:00",
    "dates": {
-    "opengDt": "2026-12-07 18:00:00"
+    "opengDt": "2027-01-11 16:00:00"
    },
    "reg_close": "",
-   "presmpt": 54545455.0,
-   "budget": 60000000.0,
-   "bsis": 60000000.0,
+   "presmpt": 881245455.0,
+   "budget": 969370001.0,
+   "bsis": 969370001.0,
    "bsis_est": true,
    "team": {
     "type": "확인",
@@ -1266,15 +1272,15 @@
     -2.0,
     2.0
    ],
-   "lower": 89.745,
+   "lower": 87.495,
    "lower_src": "기준표",
-   "method": "협상에 의한 계약",
+   "method": "설계공모",
    "price_based": false,
    "prices": null,
    "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856913&bidPbancOrd=000",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857027&bidPbancOrd=000",
    "first_seen": "2026-11-28",
    "new": false
   },
@@ -1318,47 +1324,6 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867638&bidPbancOrd=000",
    "first_seen": "2026-12-01",
    "new": true
-  },
-  {
-   "no": "R26BK01857027",
-   "ord": "000",
-   "name": "국방국가산단 전력지원체계 구축사업 건축 설계공모 공고",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "충청남도개발공사",
-   "demand": "충청남도개발공사",
-   "posted": "2026-11-25 18:30:42",
-   "close": "",
-   "open": "2027-01-11 16:00:00",
-   "dates": {
-    "opengDt": "2027-01-11 16:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 881245455.0,
-   "budget": 969370001.0,
-   "bsis": 969370001.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857027&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
   }
  ],
  "seen": {
