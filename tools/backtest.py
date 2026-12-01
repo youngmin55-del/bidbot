@@ -24,6 +24,11 @@ for b, e in bidbot.windows(now, 45, 1):
         if page * 100 >= total or not items:
             break
         page += 1
+for no in ("R26BK01856142", "R26BK01848708"):
+    if no in stats:
+        picked[no] = {"org": "부산광역시교육청", "name": no, "a": stats[no]["rate"], "lw": None}
+    else:
+        print("stats에 없음", no)
 print("부산 공고", len(picked), "호출", api.calls)
 # 2) 공고별 전체 투찰자 → 각자의 '기초대비 사정률' x_i
 rows = []
@@ -49,6 +54,9 @@ for no, p in list(picked.items())[:100]:
     plan = bidbot.num(w[0]["bidprcAmt"]) / (r1 / 100)
     bsis = plan / (p["a"] / 100)
     xs = sorted(a / (bsis * lw / 100) * 100 for a in amts)
+    if len(rows) < 6 or no in ("R26BK01856142", "R26BK01848708"):
+        xw = bidbot.num(w[0]["bidprcAmt"]) / (bsis * lw / 100) * 100
+        print("DBG", no, p["name"][:25], "total", total, "got", len(items), "정상", len(amts), "a", round(p["a"], 4), "lw", lw, "r1", r1, "x1", round(xw, 4), "xs[:3]", [round(v, 3) for v in xs[:3]], "xs[-1]", round(xs[-1], 3))
     rows.append({"no": no, "org": p["org"], "a": p["a"], "lw": lw, "xs": xs, "n": len(xs), "edu": "교육" in p["org"]})
 print("투찰자 받은 공고", len(rows), "평균 투찰자", round(statistics.mean(r["n"] for r in rows)) if rows else 0)
 def evaluate(x, rs):
