@@ -226,8 +226,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 44084988,
-  "rec_rate": 100.25,
+  "rec_price": 44027821,
+  "rec_rate": 100.12,
   "bsis": 49000000.0,
   "lower": 89.745
  },
@@ -250,8 +250,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 25185124,
-  "rec_rate": 100.25,
+  "rec_price": 25152465,
+  "rec_rate": 100.12,
   "bsis": 27993000.0,
   "lower": 89.745
  },
@@ -262,8 +262,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 80928342,
-  "rec_rate": 100.25,
+  "rec_price": 80823397,
+  "rec_rate": 100.12,
   "bsis": 89951000.0,
   "lower": 89.745
  },
@@ -338,9 +338,58 @@
   "name": "(긴급)호천마을 통합공공임대주택 복합개발사업 건축설계용역",
   "org": "부산도시공사",
   "open": "2027-02-12 17:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=000",
-  "ord": "000",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01865387&bidPbancOrd=001",
+  "ord": "001",
   "source": "나라장터",
   "presmpt": 128278182.0
+ },
+ "R26BK01864748": {
+  "name": "취·정수장 자동부하절체개폐기(ALTS) 설치 실시설계 용역",
+  "org": "서울특별시 서울아리수본부",
+  "open": "2026-12-01 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01864748&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 50000000.0,
+  "rec_price": 49418982,
+  "rec_rate": 100.12
+ },
+ "R26BK01866197": {
+  "name": "서귀포시 남원읍 농촌중심지활성화사업 건축기획 용역",
+  "org": "한국농어촌공사 제주지역본부",
+  "open": "2026-12-01 12:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01866197&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 19254545.0,
+  "rec_price": 19030801,
+  "rec_rate": 100.12
+ },
+ "R26BK01867518": {
+  "name": "당진시 군부대 이전 타당성 검토용역 입찰 공고(협상에의한계약)(재공고)",
+  "org": "충청남도 당진시",
+  "open": "2026-12-21 14:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867518&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 181818182.0
+ },
+ "R26BK01857395": {
+  "name": "[설계공모] 공주시 유용미생물 배양실 스마트 기반 구축사업 건축설계공모",
+  "org": "충청남도 공주시",
+  "open": "2026-12-21 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01857395&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 181045455.0
+ },
+ "R26BK01867638": {
+  "name": "영동 청소년 꿈둥지 조성사업 설계공모",
+  "org": "충청북도 영동군",
+  "open": "2026-12-28 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01867638&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 146496364.0
  }
 }
