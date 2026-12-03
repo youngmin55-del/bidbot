@@ -673,30 +673,6 @@
  ],
  "한국수자원공사": [],
  "한국가스공사": [],
- "한국지역난방공사": [
-  {
-   "bidAnnoNo": "312100-26108",
-   "bidChasu": "00",
-   "bidDt": "20261209",
-   "bidGbn": "용역",
-   "caseNm": "2027년 동탄지사 굴뚝자동측정기기(TMS) 유지보수 용역(재공고)",
-   "gdeptNm": "동탄지사 고객지원부",
-   "regiDt": "20261203",
-   "rnum": "1",
-   "status": "진행중"
-  },
-  {
-   "bidAnnoNo": "100354-26458",
-   "bidChasu": "00",
-   "bidDt": "20270122",
-   "bidGbn": "용역",
-   "caseNm": "SRF 열병합 발전시설의 안정적 장기 운전방안 연구",
-   "gdeptNm": "재무처 계약부",
-   "regiDt": "20261203",
-   "rnum": "2",
-   "status": "진행중"
-  }
- ],
  "한국마사회": [
   {
    "BCode": "2026040700",
@@ -715,7 +691,7 @@
    "registEndDate": "20260506",
    "registEndTime": "14:00",
    "renotifyCnt": "0",
-   "sendDate": "2026-12-04T06:07:52+09:00",
+   "sendDate": "2026-12-04T06:49:37+09:00",
    "status": "98",
    "workType": "03"
   },
@@ -736,7 +712,7 @@
    "registEndDate": "20260630",
    "registEndTime": "10:00",
    "renotifyCnt": "0",
-   "sendDate": "2026-12-04T06:07:52+09:00",
+   "sendDate": "2026-12-04T06:49:37+09:00",
    "status": "99",
    "workType": "03"
   }
