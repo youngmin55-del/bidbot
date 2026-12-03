@@ -473,8 +473,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 50000000.0,
-  "rec_price": 49379494,
-  "rec_rate": 100.04
+  "rec_price": 49384430,
+  "rec_rate": 100.05
  },
  "R26BK01874832": {
   "name": "필수의료 특성화센터 증축 관련 마스터플랜 수립 용역 입찰",
@@ -484,8 +484,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 45454545.0,
-  "rec_price": 44598778,
-  "rec_rate": 99.39
+  "rec_price": 44607753,
+  "rec_rate": 99.41
  },
  "R26BK01871441": {
   "name": "「공예태후 역사문화자원 개발사업」 건축 설계공모 공고",
@@ -513,5 +513,96 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 971514545.0
+ },
+ "R26BK01875641": {
+  "name": "부산구화학교 설계공모 운영 위탁 용역",
+  "org": "부산광역시교육청 부산구화학교",
+  "open": "2026-12-04 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01875641&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 10020545.0
+ },
+ "R26BK01858123": {
+  "name": "경기고 외 2교(개일초, 경기여고) 내진보강 및 기타공사 건축감리용역",
+  "org": "서울특별시교육청 서울특별시강남서초교육지원청",
+  "open": "2026-12-04 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858123&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 18544546.0,
+  "rec_price": 18199071,
+  "rec_rate": 99.41
+ },
+ "R26BK01863654": {
+  "name": "대명중 외 1교(서일초) 내진보강, 화장실개선공사 및 기타공사 건축감리용역",
+  "org": "서울특별시교육청 서울특별시강남서초교육지원청",
+  "open": "2026-12-04 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863654&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 17340000.0,
+  "rec_price": 17016966,
+  "rec_rate": 99.41
+ },
+ "R26BK01863642": {
+  "name": "신중초 외 1교(서울고) 교육시설환경개선공사 건축감리용역",
+  "org": "서울특별시교육청 서울특별시강남서초교육지원청",
+  "open": "2026-12-04 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863642&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 36810000.0,
+  "rec_price": 36124250,
+  "rec_rate": 99.41
+ },
+ "R26BK01858162": {
+  "name": "서초중 외 1교(대현초) 통합형 시설개선 및 기타공사 건축감리용역",
+  "org": "서울특별시교육청 서울특별시강남서초교육지원청",
+  "open": "2026-12-04 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01858162&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14600000.0,
+  "rec_price": 14328011,
+  "rec_rate": 99.41
+ },
+ "R26BK01863655": {
+  "name": "대왕중 외 1교(양재고) 화장실개선공사 및 기타공사 건축감리용역",
+  "org": "서울특별시교육청 서울특별시강남서초교육지원청",
+  "open": "2026-12-04 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863655&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 25090910.0,
+  "rec_price": 24623480,
+  "rec_rate": 99.41
+ },
+ "R26BK01878566": {
+  "name": "양식장 태양광발전시설 구축 타당성 및 추진방안",
+  "org": "해양수산부",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01878566&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 63636364.0
+ },
+ "R26BK01876039": {
+  "name": "(가칭)에코1고등학교 교사신축 건축설계공모",
+  "org": "부산광역시교육청",
+  "open": "2027-02-10 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876039&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 1153903873.0
+ },
+ "R26BK01871870": {
+  "name": "세류3동 행정복지센터 건립 설계공모 공고",
+  "org": "경기도 수원시 권선구",
+  "open": "2027-01-22 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01871870&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 619227273.0
  }
 }
