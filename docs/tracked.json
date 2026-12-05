@@ -409,8 +409,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 186833864.0,
-  "rec_price": 152891625,
-  "rec_rate": 99.31,
+  "rec_price": 152845439,
+  "rec_rate": 99.28,
   "bsis": 181228848.0,
   "lower": 84.95
  },
@@ -604,5 +604,49 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 619227273.0
+ },
+ "R26BK01879527": {
+  "name": "대저중앙초등학교 교사재배치공사 감리용역",
+  "org": "부산광역시교육청 부산광역시북부교육지원청",
+  "open": "2026-12-10 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879527&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 8110000.0,
+  "rec_price": 7981530,
+  "rec_rate": 99.41,
+  "bsis": 8921000.0,
+  "lower": 90.0
+ },
+ "R26BK01881796": {
+  "name": "지성정(국궁장) 이전사업 기본 및 실시설계용역(건축)",
+  "org": "충청남도 서산시",
+  "open": "2026-12-10 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881796&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 93600000.0,
+  "rec_price": 89907144,
+  "rec_rate": 99.23,
+  "bsis": 102960000.0,
+  "lower": 88.0
+ },
+ "R26BK01877792": {
+  "name": "문성중학교 공간 재구조화 사업 설계 공모 안내",
+  "org": "경상북도교육청 경상북도김천교육지원청 문성중학교",
+  "open": "2027-01-05 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01877792&bidPbancOrd=002",
+  "ord": "002",
+  "source": "나라장터",
+  "presmpt": 128181818.0
+ },
+ "R26BK01880425": {
+  "name": "국가식품클러스터 근로자 기숙사 건립 설계공모",
+  "org": "전북특별자치도 익산시",
+  "open": "2027-01-20 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01880425&bidPbancOrd=001",
+  "ord": "001",
+  "source": "나라장터",
+  "presmpt": 745320000.0
  }
 }
