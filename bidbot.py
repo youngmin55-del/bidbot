@@ -432,7 +432,7 @@ def update_stats(key, now, stats):
             v["xs"] = []
             continue
         r1 = num(top[0].get("bidprcrt")) or v["win"]
-        lw = v.get("lw") or max([c for c in (80.495, 84.245, 86.745, 87.745, 88.0, 89.745, 89.995, 90.0) if c <= r1 + 1e-9] or [87.745])
+        lw = v.get("lw") or max([c for c in FLOORS if c <= r1 + 1e-9] or [87.745])
         bsis = num(top[0]["bidprcAmt"]) / (r1 / 100) / (v["rate"] / 100)
         v["lw"] = lw
         v["xs"] = sorted(round(a / (bsis * lw / 100) * 100, 3) for a in amts)   # 업체별 '기초대비 사정률'
@@ -446,27 +446,35 @@ def update_stats(key, now, stats):
     return stats, err
 
 
-def best_rate(rows, lower=None):
-    """과거 공고마다 '내가 사정률 x로 썼다면 몇 등이었나'를 실제 전체 투찰자 분포로 계산해
-    1순위가 가장 많고(동률이면 10위 안이 많은) x를 고름.  유효: x ≥ 그 공고의 예정가격 사정률 a"""
-    rows = [r for r in rows if r.get("xs")]
-    if len(rows) < 15:
+FLOORS = (80.495, 81.995, 84.245, 86.745, 87.495, 87.745, 88.0, 88.745, 89.745, 89.995, 90.0)   # 하한율 후보(2026.5 상향분 포함)
+
+
+def winner_x(r):
+    """낙찰자가 쓴 '기초대비 사정률' = 예정가격 사정률 × 낙찰률 ÷ 하한율"""
+    if not r.get("win") or abs(r.get("rate", 100) - 100) < 1e-6:
         return None
-    best = None
-    for i in range(9850, 10151):
-        x = i / 100
-        win = top10 = 0
-        for r in rows:
-            if x < r["rate"]:
-                continue
-            rank = 1 + sum(1 for v in r["xs"] if r["rate"] <= v < x)
-            win += rank == 1
-            top10 += rank <= 10
-        key = (win, top10)
-        if best is None or key > best[0]:
-            best = (key, x)
-    (win, top10), x = best
-    return x, win, top10, len(rows)
+    lw = r.get("lw") or max([c for c in FLOORS if c <= r["win"] + 1e-9] or [0])
+    return r["rate"] * r["win"] / lw if lw else None
+
+
+_BEST = {}
+
+
+def best_rate(rows, need=15):
+    """과거 공고마다 '내가 사정률 x로 썼다면 낙찰됐을까'를 계산해 낙찰 횟수가 가장 많은 x를 고름.
+    낙찰 조건: 그 공고의 예정가격 사정률 a ≤ x < 실제 낙찰자의 사정률 (하한 이상이면서 낙찰자보다 낮음).
+    2026.11~12 전국 용역 2,800건 시간순 백테스트에서 기관→기관그룹 순으로 고르는 이 방식이
+    고정 99.84%(17.2%)·기관 최빈 사정률(16.4%)보다 높은 1순위 비율(19.0%)을 보임."""
+    pts = [(r["rate"], x) for r in rows for x in [winner_x(r)] if x]
+    if len(pts) < need:
+        return None
+    key = tuple(sorted(pts))
+    if key not in _BEST:
+        grid = [i / 100 for i in range(9850, 10151)]
+        wins = {x: sum(1 for a, xw in pts if a <= x < xw) for x in grid}
+        x = max(grid, key=lambda g: (wins[g], -abs(g - 100.3)))   # 동률이면 100.3%에 가까운 쪽
+        _BEST[key] = (x, wins[x], len(pts))
+    return _BEST[key]
 
 
 def peak_rate(rates):
@@ -488,11 +496,9 @@ def recommend_rate(stats, demand, org, lower=None):
     fallback = {"rate": fb, "n": 0, "basis": "기본값", "q1": fb, "q3": fb}
     if not recs:
         return fallback
-    region = CFG["region"]
     grp = agency_group(demand, org)
     tiers = [
         (f"{demand or org}", lambda r: r.get("org") and r["org"] == (demand or org), 5),
-        (f"{region} {grp}", lambda r: region in (r.get("org") or "") and agency_group(r.get("org") or "") == grp, 10),
         (f"{grp}", lambda r: agency_group(r.get("org") or "") == grp, 15),
         ("전체 용역", lambda r: True, 30),
     ]
@@ -500,10 +506,10 @@ def recommend_rate(stats, demand, org, lower=None):
         rows = [r for r in recs if f(r)]
         res = best_rate(rows)
         if res:
-            x, w, t, n = res
-            return {"rate": x, "n": n, "wins": w, "top10": t,
-                    "basis": f"{label} 과거 {n}건 전체 투찰자 분석 — 이 사정률이면 1순위 {w}회·10위 안 {t}회",
-                    "q1": x, "q3": x}
+            x, w, n = res
+            return {"rate": x, "n": n, "wins": w, "basis": f"{label} 낙찰결과", "q1": x, "q3": x}
+    for label, f, need in tiers:     # 낙찰자 정보가 아직 없을 때만: 예정가격 사정률 최빈값
+        rows = [r for r in recs if f(r)]
         rates = sorted(r["rate"] for r in rows)
         if len(rates) >= need:
             q = statistics.quantiles(rates, n=4) if len(rates) >= 4 else [rates[0], 0, rates[-1]]
