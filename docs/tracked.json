@@ -648,5 +648,16 @@
   "ord": "001",
   "source": "나라장터",
   "presmpt": 745320000.0
+ },
+ "R26BK01882627": {
+  "name": "[수의시담]신도시 복합커뮤니티센터 건립공사 설계의도 구현 용역",
+  "org": "경상북도 안동시",
+  "open": "2026-12-07 13:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882627&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 45263636.0,
+  "rec_price": 44898519,
+  "rec_rate": 100.48
  }
 }
