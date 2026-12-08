@@ -1,0 +1,56 @@
+name: 세움터 설계공모(지난 공모) 수집
+
+on:
+  schedule:
+    - cron: "40 18 * * 0"   # 매주 월요일 03:40 (한국시간)
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "최대 수집 시간(분)"
+        required: false
+        default: "240"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 세움터 수집
+        run: python -u seumter.py
+        env:
+          SEUMTER_MINUTES: ${{ inputs.minutes || '60' }}
+      - name: 저장
+        run: |
+          git config user.name "bidbot"
+          git config user.email "bidbot@users.noreply.github.com"
+          git add docs/compe/archive.json
+          git diff --cached --quiet || git commit -m "세움터 설계공모 갱신 [skip ci]"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
