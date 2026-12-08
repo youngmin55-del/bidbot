@@ -578,6 +578,103 @@ def doc_text(name, data):
     return ""
 
 
+COMPE_CACHE = DOCS / "compeinfo.json"
+_DT = re.compile(r"(?:(20\d\d)\s*[.\-년/]\s*)?(\d{1,2})\s*[.\-월/]\s*(\d{1,2})\s*[.일]?\s*(?:\([월화수목금토일]\))?\s*(?:(\d{1,2})\s*[:시]\s*(\d{2})?)?")
+
+
+def _dates_after(text, kw_pat, year, span=110):
+    """키워드 뒤 span 글자 안의 날짜들(연도 생략 시 앞 날짜 연도 이어받기) → ['YYYY-MM-DD', ...]"""
+    m = re.search(kw_pat, text)
+    if not m:
+        return []
+    seg, out, y = text[m.end(): m.end() + span], [], year
+    nxt = re.search(r"심사|발표|등록|접수|제출|설명회|질의|현장", seg[3:])
+    if nxt:
+        seg = seg[: nxt.start() + 3]                   # 다음 일정 항목 전까지만
+    for d in _DT.finditer(seg):
+        yy, mm, dd = d.group(1), int(d.group(2)), int(d.group(3))
+        if not (1 <= mm <= 12 and 1 <= dd <= 31):
+            continue
+        y = int(yy) if yy else y
+        out.append(f"{y:04d}-{mm:02d}-{dd:02d}")
+        if len(out) == 2:
+            break
+    return out
+
+
+def _method_after(text, kw_pat, span=160):
+    m = re.search(kw_pat, text)
+    if not m:
+        return ""
+    seg = text[m.start(): m.end() + span]
+    for word, label in (("나라장터", "나라장터"), ("전자우편", "이메일"), ("이메일", "이메일"), ("e-mail", "이메일"),
+                        ("웹사이트", "웹사이트"), ("홈페이지", "웹사이트"), ("온라인", "웹사이트"), ("방문", "방문"), ("우편", "우편")):
+        if word in seg:
+            return label
+    return ""
+
+
+COMPE_CAT = [("교육/연구", r"학교|교사|교육|유치원|대학|도서관|연구"), ("행정/업무", r"청사|행정복지|주민센터|119|소방|경찰|파출소|사무"),
+             ("도시/교통", r"주차|역세권|터미널|교통|광장|도시재생|가로"), ("문화", r"문화|역사|박물관|미술관|공연|기념관|전시"),
+             ("의료/복지", r"복지|병원|의료|보건|요양|돌봄|노인|장애"), ("주거", r"주택|기숙사|숙소|임대|주거"),
+             ("관광/여가", r"공원|탐방|관광|체육|수영장|캠핑|휴양|안내소")]
+REGION_SHORT = {"서울": "서울", "부산": "부산", "대구": "대구", "인천": "인천", "광주": "광주", "대전": "대전", "울산": "울산", "세종": "세종",
+                "경기": "경기", "강원": "강원", "충청북": "충북", "충북": "충북", "충청남": "충남", "충남": "충남", "전북": "전북", "전라북": "전북",
+                "전남": "전남", "전라남": "전남", "경상북": "경북", "경북": "경북", "경상남": "경남", "경남": "경남", "제주": "제주"}
+
+
+def compe_info(it, now):
+    """설계공모 공고문·지침서를 열어 일정·연면적·방식 등을 뽑음 (공고 차수별 한 번, 결과 보관)"""
+    no, ord_ = it.get("bidNtceNo", ""), it.get("bidNtceOrd", "000")
+    name = it.get("bidNtceNm", "")
+    try:
+        cache = json.loads(COMPE_CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
+    key = f"{no}-{ord_}"
+    info = cache.get(key)
+    if info is None:
+        files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
+        files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
+        files.sort(key=lambda f: (0 if "지침" in f[0] else 1 if "공고" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
+        text = ""
+        ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
+        for n, u in files[:3]:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=20) as r:
+                    text += "\n" + doc_text(n, r.read())
+            except Exception:
+                pass
+        t = re.sub(r"[ \t\r\f\v]+", " ", text)
+        y = now.year
+        area = re.search(r"연\s*면\s*적[^0-9]{0,20}([\d,]+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)", t)
+        judges = re.search(r"심사위원[^0-9\n]{0,25}(\d{1,2})\s*(?:인|명)", t)
+        info = {
+            "area": float(area.group(1).replace(",", "")) if area else None,
+            "reg": _dates_after(t, r"참가\s*(?:등록|신청)\s*(?:기간|일시|접수|마감)?", y),
+            "reg_how": _method_after(t, r"참가\s*(?:등록|신청)"),
+            "sub": _dates_after(t, r"(?:작품|설계\s*도서|제안서|공모\s*작품)\s*(?:접수|제출)\s*(?:기간|일시|마감)?", y),
+            "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
+            "judge": (_dates_after(t, r"(?:본\s*심사|작품\s*심사|심사\s*(?:일시|일정|위원회\s*개최))", y) or [None])[0],
+            "result": (_dates_after(t, r"(?:당선작|입상작|심사\s*결과)\s*(?:발표|공고|게시)", y) or [None])[0],
+            "judges": int(judges.group(1)) if judges else None,
+            "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"),
+        }
+        if info["read"]:
+            cache[key] = info
+            cut = (now - timedelta(days=120)).strftime("%Y-%m-%d")
+            COMPE_CACHE.write_text(json.dumps({k: v for k, v in cache.items() if v.get("at", "") >= cut}, ensure_ascii=False), encoding="utf-8")
+    org = it.get("dminsttNm") or it.get("ntceInsttNm") or ""
+    out = dict(info)
+    out["type"] = "제안" if "제안" in name else "2단계" if "2단계" in name else "제한" if "제한" in name else "일반"
+    out["scope"] = next((w for w in ("리모델링", "재구조화", "대수선", "증축", "개축", "신축", "건립") if w in name), "")
+    out["scope"] = {"재구조화": "개축", "건립": "신축"}.get(out["scope"], out["scope"])
+    out["cats"] = [c for c, pat in COMPE_CAT if re.search(pat, name)][:2]
+    out["area_code"] = next((v for k, v in REGION_SHORT.items() if org.startswith(k) or k in org[:6]), "")
+    return out
+
+
 def doc_check(items, now):
     """공고문·과업지시서를 열어 '건축사' 참가자격과 지역을 확인 (공고별 한 번만, 결과는 저장해 재사용)"""
     try:
@@ -786,6 +883,7 @@ def collect(api, now, stats):
             "reg_close": first(it, "bidQlfctRgstDt", "bidPrtcptRgstClseDt", "prtcptRgstClseDt"),
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
             "team": team_of(lcn.get(no, []) if lcn is not None else rows_lic, it, it.get("_doc")),
+            "compe": compe_info(it, now) if method == "설계공모" else None,
             "range": rng, "lower": lower, "lower_src": lower_src,
             "method": method, "price_based": price_based,
             "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,

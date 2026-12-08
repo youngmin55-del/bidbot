@@ -1,13 +1,13 @@
-"""한전 접속 경로 점검 (해외 서버에서 어떤 주소가 열리는지)"""
-import urllib.request, ssl, time
-ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
-for u in ["https://bigdata.kepco.co.kr/", "https://bigdata.kepco.co.kr/openapi/v1/powerUsage/contractType.do",
-          "https://srm.kepco.net/index.do", "http://srm.kepco.net/index.do", "https://home.kepco.co.kr/kepco/main.do",
-          "https://www.kepco.co.kr/", "https://cyber.kepco.co.kr/"]:
-    t = time.time()
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25, context=ctx)
-        b = r.read()[:200]
-        print("OK ", r.status, round(time.time() - t, 1), u, b[:120])
-    except Exception as e:
-        print("ERR", round(time.time() - t, 1), u, type(e).__name__, str(e)[:100])
+"""설계공모 지침서 정보 추출 시험"""
+import sys, os, json, datetime
+sys.path.insert(0, ".")
+import bidbot
+K = os.environ.get("G2B_API_KEY", "")
+api = bidbot.Api(K, bidbot.CFG["base_urls"], "입찰")
+now = datetime.datetime.now(bidbot.KST)
+bidbot.COMPE_CACHE = __import__("pathlib").Path("/tmp/ci.json")
+d = json.loads((bidbot.DOCS / "data.json").read_text(encoding="utf-8"))
+for i in [x for x in d["items"] if x.get("method") == "설계공모"]:
+    it = bidbot.per_notice(api, bidbot.OP_LIST, {"bidNtceNo": i["no"], "bidNtceOrd": i.get("ord") or "000"}, now)
+    it = it[0] if it else {}
+    print(i["name"][:30], "|", json.dumps(bidbot.compe_info(it, now), ensure_ascii=False))
