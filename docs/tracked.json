@@ -409,8 +409,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 186833864.0,
-  "rec_price": 154692886,
-  "rec_rate": 100.48,
+  "rec_price": 154785258,
+  "rec_rate": 100.54,
   "bsis": 181228848.0,
   "lower": 84.95
  },
@@ -440,8 +440,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 194363636.0,
-  "rec_price": 186351022,
-  "rec_rate": 100.48
+  "rec_price": 186462299,
+  "rec_rate": 100.54
  },
  "R26BK01869860": {
   "name": "제주항 임항창고 신축공사(건축) 기본 및 실시설계(P.Q_사업수행 능력평가)",
@@ -451,8 +451,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 195675455.0,
-  "rec_price": 187608761,
-  "rec_rate": 100.48
+  "rec_price": 187720789,
+  "rec_rate": 100.54
  },
  "R26BK01874788": {
   "name": "제6차 시설물 안전 및 유지관리 기본계획 수립 연구",
@@ -484,8 +484,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 45454545.0,
-  "rec_price": 45087888,
-  "rec_rate": 100.48
+  "rec_price": 45114812,
+  "rec_rate": 100.54
  },
  "R26BK01871441": {
   "name": "「공예태후 역사문화자원 개발사업」 건축 설계공모 공고",
@@ -613,8 +613,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 8110000.0,
-  "rec_price": 8067439,
-  "rec_rate": 100.48,
+  "rec_price": 8072257,
+  "rec_rate": 100.54,
   "bsis": 8921000.0,
   "lower": 90.0
  },
@@ -659,5 +659,64 @@
   "presmpt": 45263636.0,
   "rec_price": 44898519,
   "rec_rate": 100.48
+ },
+ "R26BK01882013": {
+  "name": "서울묵동초 외 2교(휘봉고, 신현고) 급식실 환기시설 개선공사 감리용역(용역154)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882013&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14229091.0,
+  "rec_price": 14122741,
+  "rec_rate": 100.54
+ },
+ "SCL0013": {
+  "name": "00학교 해양교육훈련 신축 간이해양이용협의 용역",
+  "org": "해군사관학교",
+  "open": "2026-12-11 10:30",
+  "url": "https://www.d2b.go.kr",
+  "ord": "000",
+  "source": "국방전자조달(D2B) 시설",
+  "rec_price": 36033848,
+  "rec_rate": 100.63,
+  "bsis": 39900000.0,
+  "lower": 89.745
+ },
+ "R26BK01876800": {
+  "name": "입양기록관 건립 타당성 조사 및 기본계획 수립 연구용역",
+  "org": "국가아동권리보장원",
+  "open": "2026-12-18 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876800&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 90909091.0
+ },
+ "R26BK01882636": {
+  "name": "화성소방서 마도119안전센터 신축 설계공모",
+  "org": "경기도 소방재난본부",
+  "open": "2027-02-11 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882636&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 340576364.0
+ },
+ "R26BK01882839": {
+  "name": "어룡동 복합청사 건립 사업 건축 설계(공모)(2단계)",
+  "org": "전남광주통합특별시 광산구",
+  "open": "2027-04-07 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882839&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 448110000.0
+ },
+ "R26BK01883980": {
+  "name": "태백산국립공원 탐방안내소 신축 설계 용역 공모",
+  "org": "국립공원공단 태백산국립공원사무소",
+  "open": "2027-01-26 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01883980&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 130254545.0
  }
 }
