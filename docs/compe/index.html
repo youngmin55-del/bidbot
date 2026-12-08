@@ -144,6 +144,7 @@ function loadArchive() {
     .catch(() => { A = []; draw(); });
 }
 const seum = i => `https://www.eais.go.kr/moct/awp/aia01/AWPAIA01V01?pssrpPblancSeqno=${encodeURIComponent(i.id)}`;
+const jMain = i => (i.judges || []).filter(j => !/예비/.test(j[2] || "")), jRsv = i => (i.judges || []).filter(j => /예비/.test(j[2] || ""));
 const winOf = i => (i.wins || []).find(w => /당선/.test(w[0]));
 const ACOLS = [
   ["state", "진행상태", i => `<span class="st ${/심사완료/.test(i.state) ? "end" : /등록/.test(i.state) ? "" : "mk"}">${esc(i.state.replace("(결과 미등록)", ""))}</span>`],
@@ -152,7 +153,7 @@ const ACOLS = [
   ["org", "발주처", i => esc(i.org)],
   ["rg", "지역", i => esc(i.sido)],
   ["fee", "설계비", i => eok(i.fee) || NA, "num"],
-  ["judges", "심사위원", i => i.judges && i.judges.length ? `<button class="jb" data-a="${esc(i.id)}">${IC.users} ${i.judges.length}인</button>` : (i.judges ? NA : '<span class="grey">수집 중</span>')],
+  ["judges", "심사위원", i => jMain(i).length ? `<button class="jb" data-a="${esc(i.id)}">${IC.users} ${jMain(i).length}인</button>` : (i.judges ? NA : '<span class="grey">수집 중</span>')],
   ["win", "당선작", i => { const w = winOf(i); return w ? `<button class="jb win" data-a="${esc(i.id)}">${esc(w[1])}</button>` : (i.wins && i.wins.length ? `<button class="jb" data-a="${esc(i.id)}">입상 ${i.wins.length}</button>` : NA); }],
   ["type", "공모방식", i => esc(i.method)],
   ["s1", "작품제출", i => ymd(i.sub) || NA],
@@ -304,7 +305,7 @@ hd.addEventListener("drop", e => { e.preventDefault(); const th = e.target.close
 function exportCsv() {
   if (tab === AR) {
     const strip = h => String(h).replace(/<[^>]+>/g, "").replace(/–/g, "").trim();
-    const lines = [ACOLS.map(c => c[1]).concat(["심사위원 명단", "당선·입상"])].concat(aFiltered().map(i => ACOLS.map(c => strip(c[2](i))).concat([(i.judges || []).map(j => j[0] + "(" + j[1] + ")").join(", "), (i.wins || []).map(w => w[0] + ":" + w[1]).join(", ")])));
+    const lines = [ACOLS.map(c => c[1]).concat(["심사위원 명단", "당선·입상"])].concat(aFiltered().map(i => ACOLS.map(c => strip(c[2](i))).concat([(i.judges || []).map(j => j[0] + "(" + j[1] + (/예비/.test(j[2] || "") ? ", 예비" : "") + ")").join(", "), (i.wins || []).map(w => w[0] + ":" + w[1]).join(", ")])));
     const csv = "\ufeff" + lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
     a.download = `지난설계공모_${new Date().toISOString().slice(0,10)}.csv`; a.click(); return;
@@ -340,7 +341,9 @@ document.addEventListener("click", e => {
   if (b.dataset.a) {
     const i = (A || []).find(x => x.id === b.dataset.a); if (!i) return;
     const W = i.wins || [];
-    tip.innerHTML = `<h5>${IC.users} 심사위원 ${(i.judges || []).length}인</h5>` + ((i.judges || []).length ? `<ol>${li(i.judges.map(j => [j[0], j[1]]))}</ol>` : `<div style="color:var(--sub)">세움터에 심사위원이 등록되지 않았습니다.</div>`)
+    const JM = jMain(i), JR = jRsv(i);
+    tip.innerHTML = `<h5>${IC.users} 심사위원 ${JM.length}인</h5>` + (JM.length ? `<ol>${li(JM.map(j => [j[0], j[1]]))}</ol>` : `<div style="color:var(--sub)">세움터에 심사위원이 등록되지 않았습니다.</div>`)
+      + (JR.length ? `<div class="rv">예비: ${JR.map(j => esc(j[0]) + (j[1] ? ` (${esc(j[1])})` : "")).join(", ")}</div>` : "")
       + (W.length ? `<h5 style="margin-top:12px">당선·입상작</h5><ol>${W.map(([r, o]) => `<li><b class="wr">${esc(r)}</b><span>${esc(o)}</span></li>`).join("")}</ol>` : "")
       + `<div class="ft">세움터 건축설계공모 기준 · <a href="${seum(i)}" target="_blank" rel="noopener">세움터에서 보기</a></div>`;
     return showTip(b, key);
