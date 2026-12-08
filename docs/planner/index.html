@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>플래너</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="플래너">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1424">
+<style>
+html,body{margin:0;height:100%;background:#0b1424;color:#eef1f8;font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+img{width:96px;height:96px;border-radius:22px}
+a{display:inline-block;padding:12px 22px;border-radius:12px;background:#85ced1;color:#0b1f3a;font-weight:700;text-decoration:none}
+p{margin:0;color:#a9abc6}
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <p id="msg">플래너를 여는 중…</p>
+  <a id="go" href="https://claude.ai/artifact/KsBYjRN3NPx1EVrpHv5Z3B">플래너 열기</a>
+</main>
+<script>
+  var url = "https://claude.ai/artifact/KsBYjRN3NPx1EVrpHv5Z3B";
+  setTimeout(function () { location.replace(url); }, 50);
+  setTimeout(function () { document.getElementById("msg").textContent = "열리지 않으면 아래 버튼을 눌러주세요."; }, 2500);
+</script>
+</body>
+</html>
