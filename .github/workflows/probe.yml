@@ -7,6 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null && pip install --quiet pyhwp six
-      - run: python tools/probe.py; python tools/probe_eais.py || true
+      - run: python tools/probe_eais.py
         env:
           G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
