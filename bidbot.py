@@ -630,7 +630,7 @@ REGION_SHORT = {"서울": "서울", "부산": "부산", "대구": "대구", "인
 
 
 _J_ORG = re.compile(r"(대학교|대학|사무소|건축|센터|공사|공단|연구|엔지니어링|그룹|디자인|플랜|아키텍|파트너스|스튜디오|교육청|광역시|㈜|\(주\)|\(유\)|주식회사|^\S{4,}[청부원소처시도군구]$|기술|공간|랩|LAB|lab|[A-Za-z]{3,})")
-_J_VOC = re.compile(r"^(학계\d?|심사위원|명단|건축계획\S*|전문분야|건축사|교수|위원|비고|본위원|예비\d?|계획|구조|시공|설비|전기|조경|토목|기계|소방|건축계획|건축설계|설계|도시|실무|공무원|위원장|부교수|조교수|전공|분야|자격|공공|민간|외부|내부|기타|일반|전문가)$")
+_J_VOC = re.compile(r"^(학계\d?|심사위원|명단|기술사|구조안전|건축계획\S*|전문분야|건축사|교수|위원|비고|본위원|예비\d?|계획|구조|시공|설비|전기|조경|토목|기계|소방|건축계획|건축설계|설계|도시|실무|공무원|위원장|부교수|조교수|전공|분야|자격|공공|민간|외부|내부|기타|일반|전문가)$")
 _J_NAME = re.compile(r"^[가-힣]{2,4}$")
 
 
@@ -677,13 +677,17 @@ def parse_judges(text):
         rows = re.split(r"(?:^|\s)(?=(?:\d{1,2}|예\s?비\s?(?:심사\s?)?(?:위원)?\s?\d?|-)\s+(?!심사)(?:[가-힣(㈜]))", " " + seg)
         rows = [r.strip() for r in rows if r.strip()]
         fixed = []
-        for r in rows:                                    # '… 이태영 예비위원 9 파크…' → '예비위원'은 앞 사람의 비고
-            mm = re.match(r"(예\s?비\s?(?:심사\s?)?(?:위원)?)\s+(\d{1,2}\s+\S.*)$", r)
-            if fixed and re.fullmatch(r"예\s?비\s?(?:심사\s?)?위원", r):
+        for ri, r in enumerate(rows):                     # '예비위원'이 앞 사람 비고인지, 예비위원 표의 시작인지 구분
+            lab = re.fullmatch(r"예\s?비\s?(?:심사\s?)?위원", r)
+            mm = re.match(r"(예\s?비\s?(?:심사\s?)?(?:위원)?)\s+(\d{1,2})(\s+\S.*)$", r)
+            nxt = re.match(r"(\d{1,2})\s", rows[ri + 1]) if lab and ri + 1 < len(rows) else None
+            if fixed and lab and not (nxt and nxt.group(1) == "1"):
                 fixed[-1] += " " + r
-            elif mm and fixed:
+            elif fixed and mm and mm.group(2) != "1":
                 fixed[-1] += " " + mm.group(1)
-                fixed.append(mm.group(2))
+                fixed.append(mm.group(2) + mm.group(3))
+            elif mm:
+                fixed += [mm.group(1), mm.group(2) + mm.group(3)]
             else:
                 fixed.append(r)
         rows = fixed
@@ -769,7 +773,7 @@ def compe_info(it, now):
         cache = {}
     key = f"{no}-{ord_}"
     info = cache.get(key)
-    if info is None or info.get("v") != 5:
+    if info is None or info.get("v") != 6:
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
         files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if ("지침" in f[0] or "심사" in f[0]) else 2, 0 if f[0].lower().endswith(".pdf") else 1))
@@ -831,7 +835,7 @@ def compe_info(it, now):
             "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
             "judges": max(jn) if jn else None, "jlist": jlist,
             "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
-            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 5,
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 6,
         }
         if info["read"]:
             cache[key] = info
