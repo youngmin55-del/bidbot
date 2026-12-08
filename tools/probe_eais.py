@@ -15,8 +15,15 @@ def req(path, body=None, h=None):
         return e.code, f"{dict(e.headers)} | {e.read()[:300]}"
 print(req("/moct/awp/aia01/AWPAIA01L01", h={"Accept": "text/html"})[0], [c.name for c in CJ])
 print("R01", req("/awp/AWPAIA01R01?code=PB001")[:2][1][:300] if True else "")
+import re
+for f in ["/_nuxt/a98832c.js", "/_nuxt/01884e8.js", "/_nuxt/2d1694d.js", "/_nuxt/87f4505.js"]:
+    st, js = req(f, h={"Accept": "*/*"})
+    for m in re.finditer(r"interceptors\.request|headers\.common|X-CSRF|csrf|AJAX|setHeader|\$axios\.defaults|withCredentials", js):
+        print("JS", f, m.group(0), js[max(0, m.start()-250): m.start()+350].replace("\n", " ")); 
 VO = {"pssrpPblancSidoCd": "", "pssrpPblancMthdCd": "", "pssrpKikTypeCd": "", "pssrpPblancPrposCd": "", "pssrpPblancScale": "", "pssrpDsgnAmt": "", "pssrpBildngTypeCd": "", "pssrpPblancRegYear": "", "pssrpPblancType": "all", "condition": "", "pssrpProgStatNm": "finJudgeRegist", "currentPage": 0, "countPerPage": 3, "searchActiveYn": "", "gubun": ""}
-st, t = req("/awp/AWPAIA01R02", VO); print("R02", st, t[:2500])
+for extra in [{}, {"X-Requested-With": "XMLHttpRequest"}, {"AJAX": "true"}]:
+    st, t = req("/awp/AWPAIA01R02", VO, extra); print("R02", extra, st, t[:1500])
+    if st == 200: break
 print("cookies", [c.name for c in CJ])
 try:
     L = json.loads(t)["dataList"]; sq = L[0]["pssrpPblancSeqno"]
