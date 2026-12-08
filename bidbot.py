@@ -676,6 +676,17 @@ def parse_judges(text):
         main, rsv = [], []
         rows = re.split(r"(?:^|\s)(?=(?:\d{1,2}|예\s?비\s?(?:심사\s?)?(?:위원)?\s?\d?|-)\s+(?!심사)(?:[가-힣(㈜]))", " " + seg)
         rows = [r.strip() for r in rows if r.strip()]
+        fixed = []
+        for r in rows:                                    # '… 이태영 예비위원 9 파크…' → '예비위원'은 앞 사람의 비고
+            mm = re.match(r"(예\s?비\s?(?:심사\s?)?(?:위원)?)\s+(\d{1,2}\s+\S.*)$", r)
+            if fixed and re.fullmatch(r"예\s?비\s?(?:심사\s?)?위원", r):
+                fixed[-1] += " " + r
+            elif mm and fixed:
+                fixed[-1] += " " + mm.group(1)
+                fixed.append(mm.group(2))
+            else:
+                fixed.append(r)
+        rows = fixed
         numbered = sum(1 for r in rows if re.match(r"\d{1,2}\s", r)) >= 3
         if numbered:
             reserve_mode, nums = False, []
