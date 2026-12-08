@@ -1,12 +1,12 @@
 {
  "meta": {
-  "updated": "2026-12-08 16:07",
+  "updated": "2026-12-08 16:13",
   "scanned": 0,
   "count": 21,
   "new": 8,
   "region": "부산",
-  "calls": 6,
-  "error": " [원문] URLError: <urlopen error _ssl.c:994: The handshake operation timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02",
+  "calls": 10,
+  "error": " [원문] HTTP 500 Internal Server Error | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"APPLICATION_ERROR\",       \"returnAuthMsg\": \"어플리케이션 에러\",       \"returnReasonCode\": \"01\"     }   } }",
   "stats_n": 6198,
   "stats_error": " [원문] HTTP 500 Internal Server Error | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"APPLICATION_ERROR\",       \"returnAuthMsg\": \"어플리케이션 에러\",       \"returnReasonCode\": \"01\"     }   } }",
   "groups": {
