@@ -639,7 +639,7 @@ def compe_info(it, now):
         cache = {}
     key = f"{no}-{ord_}"
     info = cache.get(key)
-    if info is None or info.get("v") != 3:
+    if info is None or info.get("v") != 4:
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
         files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "지침" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
@@ -686,7 +686,7 @@ def compe_info(it, now):
             "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
             "judges": max(jn) if jn else None,
             "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
-            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 3,
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 4,
         }
         if info["read"]:
             cache[key] = info
