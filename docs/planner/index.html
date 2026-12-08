@@ -28,8 +28,13 @@ p{margin:0;color:#a9abc6}
 </main>
 <script>
   var url = "https://claude.ai/artifact/KsBYjRN3NPx1EVrpHv5Z3B";
-  setTimeout(function () { location.replace(url); }, 50);
-  setTimeout(function () { document.getElementById("msg").textContent = "열리지 않으면 아래 버튼을 눌러주세요."; }, 2500);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if (standalone) {
+    setTimeout(function () { location.replace(url); }, 50);
+    setTimeout(function () { document.getElementById("msg").textContent = "열리지 않으면 아래 버튼을 눌러주세요."; }, 2500);
+  } else {
+    document.getElementById("msg").innerHTML = "지금 이 화면에서 아래쪽 <b>공유 버튼 → 홈 화면에 추가</b>를 누르세요.<br>홈 화면 아이콘으로 열면 바로 플래너가 열립니다.";
+  }
 </script>
 </body>
 </html>
