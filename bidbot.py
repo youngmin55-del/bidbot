@@ -639,37 +639,54 @@ def compe_info(it, now):
         cache = {}
     key = f"{no}-{ord_}"
     info = cache.get(key)
-    if info is None or info.get("v") != 2:
+    if info is None or info.get("v") != 3:
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
         files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "지침" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
-        text = ""
         ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
+        texts = []
         for n, u in files[:3]:
             try:
                 with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=20) as r:
-                    text += "\n" + doc_text(n, r.read())
+                    texts.append(re.sub(r"[ \t\r\f\v]+", " ", doc_text(n, r.read())))
             except Exception:
                 pass
-        t = re.sub(r"[ \t\r\f\v]+", " ", text)
-        y = now.year
+        t = "\n".join(texts)
         posted = str(it.get("bidNtceDt") or now.strftime("%Y-%m-%d"))[:10]
         p0 = datetime.strptime(posted, "%Y-%m-%d")
         lo, hi = (p0 - timedelta(days=3)).strftime("%Y-%m-%d"), (p0 + timedelta(days=270)).strftime("%Y-%m-%d")
         y = p0.year
+        official_sub = str(it.get("opengDt") or "")[:10]       # 나라장터에 등록된 공식 날짜(작품 제출=개찰)
+        K_REG = r"참가\s*(?:등록|신청)\s*(?:\(응모신청서\s*접수\))?\s*(?:기간|일시|접수|마감)?\s*[:：]?"
+        K_SUB = r"(?:작품|설계\s*도서|제안서|공모\s*작품)\s*(?:접수|제출)\s*(?:기간|일시|마감|온라인\s*제출)?\s*[:：]?"
+        K_JDG = r"(?:본\s*심사|작품\s*심사|발표\s*심사|심\s?사\s*(?:일시|일정|위원회\s*개최)?)\s*[:：]?"
+        K_RES = r"(?:당선작|입상작|심사\s*결과)\s*(?:발표|공고|게시)"
+        # 날짜는 '검증된 것만' 표시: 그 파일에서 읽은 작품제출일이 나라장터 공식 날짜와 같을 때만 그 파일의 일정을 믿음
+        sched = {"reg": [], "judge": None, "result": None, "verified": False}
+        for tx in texts:
+            sub = _dates_after(tx, K_SUB, y, lo=lo, hi=hi)
+            if not official_sub or not sub or official_sub not in sub:
+                continue
+            reg = _dates_after(tx, K_REG, y, lo=lo, hi=hi)
+            jdg = (_dates_after(tx, K_JDG, y, lo=official_sub, hi=hi) or [None])[0]
+            res = (_dates_after(tx, K_RES, y, lo=official_sub, hi=hi) or [None])[0]
+            if reg and reg[-1] > official_sub:
+                reg = []
+            if jdg and res and res < jdg:
+                res = None
+            sched = {"reg": reg, "judge": jdg, "result": res, "verified": True}
+            break
         area = re.search(r"연\s*면\s*적[^0-9]{0,20}([\d,]+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)", t)
         jn = [int(x) for x in re.findall(r"심사위원[^0-9\n]{0,25}?(\d{1,2})\s*(?:인|명)", t) if 3 <= int(x) <= 15]
         info = {
             "area": float(area.group(1).replace(",", "")) if area else None,
-            "reg": _dates_after(t, r"참가\s*(?:등록|신청)\s*(?:\(응모신청서\s*접수\))?\s*(?:기간|일시|접수|마감)?\s*[:：]?", y, lo=lo, hi=hi),
+            "reg": sched["reg"], "judge": sched["judge"], "result": sched["result"], "verified": sched["verified"],
+            "sub": [official_sub] if official_sub else [],
             "reg_how": _method_after(t, r"참가\s*(?:등록|신청)"),
-            "sub": _dates_after(t, r"(?:작품|설계\s*도서|제안서|공모\s*작품)\s*(?:접수|제출)\s*(?:기간|일시|마감|온라인\s*제출)?\s*[:：]?", y, lo=lo, hi=hi),
             "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
-            "judge": (_dates_after(t, r"(?:본\s*심사|작품\s*심사|발표\s*심사|심\s?사\s*(?:일시|일정|위원회\s*개최)?)\s*[:：]?", y, lo=lo, hi=hi) or [None])[0],
-            "result": (_dates_after(t, r"(?:당선작|입상작|심사\s*결과)\s*(?:발표|공고|게시)", y, lo=lo, hi=hi) or [None])[0],
             "judges": max(jn) if jn else None,
             "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
-            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 2,
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 3,
         }
         if info["read"]:
             cache[key] = info
@@ -677,10 +694,10 @@ def compe_info(it, now):
             COMPE_CACHE.write_text(json.dumps({k: v for k, v in cache.items() if v.get("at", "") >= cut}, ensure_ascii=False), encoding="utf-8")
     org = it.get("dminsttNm") or it.get("ntceInsttNm") or ""
     out = dict(info)
-    if not out.get("reg") and it.get("bidQlfctRgstDt"):
-        out["reg"] = [str(it["bidQlfctRgstDt"])[:10]]
-    if not out.get("sub") and it.get("opengDt"):
-        out["sub"] = [str(it["opengDt"])[:10]]        # 설계공모는 개찰일 = 작품 제출 마감인 경우가 대부분
+    if it.get("bidQlfctRgstDt"):                        # 나라장터 공식 참가등록 마감이 있으면 그것이 우선
+        out["reg"] = (out.get("reg") or [])[:1] + [str(it["bidQlfctRgstDt"])[:10]] if out.get("reg") and out["reg"][0] <= str(it["bidQlfctRgstDt"])[:10] else [str(it["bidQlfctRgstDt"])[:10]]
+    if it.get("opengDt"):
+        out["sub"] = [str(it["opengDt"])[:10]]
     out["type"] = "제안" if "제안" in name else "2단계" if "2단계" in name else "제한" if "제한" in name else "일반"
     out["scope"] = next((w for w in ("리모델링", "재구조화", "대수선", "증축", "개축", "신축", "건립") if w in name), "")
     out["scope"] = {"재구조화": "개축", "건립": "신축"}.get(out["scope"], out["scope"])

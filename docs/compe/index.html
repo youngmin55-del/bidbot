@@ -94,7 +94,7 @@
 </div>
 <div class="wrap"><table><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div>
 <div class="pager" id="pg"></div>
-<footer>나라장터 설계공모 공고와 첨부된 공고문·지침서에서 일정·연면적·심사위원 수 등을 자동으로 읽었습니다. 자동 추출이라 틀릴 수 있으니 참가 전 반드시 공모지침서로 확인하세요. 빈 칸(–)은 공고문에서 찾지 못한 항목입니다.</footer>
+<footer>작품접수 마감은 나라장터 공식 일정입니다. 참가등록·심사·발표일은 공고문 원문의 일정표를 읽되, 그 공고문의 작품제출일이 나라장터 공식 날짜와 정확히 같을 때만 표시하고, 다르거나 못 읽은 경우에는 날짜를 추측하지 않고 '공고문 확인'으로 둡니다. 빈 칸(–)은 공고문에서 찾지 못한 항목입니다.</footer>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -106,6 +106,7 @@ const ymd = s => s ? String(s).slice(2,10).replace(/-/g, ".") + "." : "";
 const eok = v => v ? (v/1e8).toFixed(1) + "억" : "";
 const dbadge = s => { const n = dleft(s); if (n === null || n < 0) return ""; return `<span class="d ${n > 7 ? "far" : ""}">D-${n}</span>`; };
 const NA = '<span class="grey">–</span>';
+const CHK = i => `<a class="grey" href="${esc(i.url)}" target="_blank" rel="noopener" title="공고문 일정과 나라장터 날짜가 일치하지 않거나 못 읽어서 표시하지 않음">공고문 확인</a>`;
 
 let stars = LS("compeStars", {}), bells = LS("compeBells", {});
 let tab = "전체", q = "", page = 1, per = LS("compePer", 50), hidden = LS("compeHidden", []), F = LS("compeFilter", {});
@@ -133,14 +134,14 @@ const COLS = [
   ["area", "연면적", i => i.compe && i.compe.area ? Math.round(i.compe.area).toLocaleString("ko-KR") + "m²" : NA, "num"],
   ["judges", "심사위원", i => i.compe && i.compe.judges ? `👥 ${i.compe.judges}인` : NA],
   ["org", "발주처", i => esc(i.demand || i.org || "")],
-  ["r0", "참가등록 시작", i => { const r = i.compe?.reg || []; return r.length > 1 ? ymd(r[0]) : NA; }],
-  ["r1", "참가등록 마감", i => { const v = regEnd(i); return v ? ymd(v) + dbadge(v) : NA; }],
+  ["r0", "참가등록 시작", i => { const r = i.compe?.reg || []; return r.length > 1 ? ymd(r[0]) : CHK(i); }],
+  ["r1", "참가등록 마감", i => { const v = regEnd(i); return v ? ymd(v) + dbadge(v) : CHK(i); }],
   ["rh", "참가등록 방식", i => i.compe?.reg_how || NA],
   ["s1", "작품접수 마감", i => { const v = subEnd(i); return v ? ymd(v) + dbadge(v) : NA; }],
   ["sh", "작품접수 방식", i => i.compe?.sub_how || NA],
   ["form", "제출물", i => i.compe?.form ? esc(i.compe.form) : NA],
-  ["jd", "심사일", i => ymd(i.compe?.judge) || NA],
-  ["res", "입상작 발표", i => ymd(i.compe?.result) || NA],
+  ["jd", "심사일", i => ymd(i.compe?.judge) || CHK(i)],
+  ["res", "입상작 발표", i => ymd(i.compe?.result) || CHK(i)],
   ["rg", "지역", i => esc(i.compe?.area_code || (i.local ? "부산" : ""))],
   ["type", "공모방식", i => esc(i.compe?.type || "일반")],
   ["scope", "사업범위", i => esc(i.compe?.scope || "")],
