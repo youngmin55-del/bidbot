@@ -649,8 +649,10 @@ def _j_org(tok):
     for k, w in enumerate(tok):
         if _J_VOC.match(w) or w in ("·", "-", "위", "원", "예", "비") or re.fullmatch(r"\d+", w):
             return " ".join(out).strip(), None
-        if out and _J_ORG.search(out[-1]) and _j_name_at(tok, k)[0]:
-            return " ".join(out).strip(), k
+        if out and _J_ORG.search(out[-1]):
+            nm, k2 = _j_name_at(tok, k)
+            if nm and k2 < len(tok) and _J_ORG.search(tok[k2]):     # 이름 + 소속이 이어질 때만 다음 사람
+                return " ".join(out).strip(), k
         out.append(w)
     return " ".join(out).strip(), None
 

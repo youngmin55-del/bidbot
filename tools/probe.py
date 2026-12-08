@@ -7,7 +7,7 @@ api = bidbot.Api(K, bidbot.CFG["base_urls"], "입찰")
 now = datetime.datetime.now(bidbot.KST)
 d = json.loads((bidbot.DOCS / "data.json").read_text(encoding="utf-8"))
 ua = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.g2b.go.kr/"}
-for i in [x for x in d["items"] if x.get("method") == "설계공모"]:
+for i in [x for x in d["items"] if x.get("method") == "설계공모" and any(w in x["name"] for w in ("에코", "어룡", "거창", "세류", "문성"))]:
     it = bidbot.per_notice(api, bidbot.OP_LIST, {"bidNtceNo": i["no"], "bidNtceOrd": i.get("ord") or "000"}, now)
     it = it[0] if it else {}
     print("=====", i["name"][:34], "| 나라장터 개찰:", it.get("opengDt"), "참가등록마감:", it.get("bidQlfctRgstDt"), "공고일:", it.get("bidNtceDt"))
@@ -22,5 +22,5 @@ for i in [x for x in d["items"] if x.get("method") == "설계공모"]:
         jl = bidbot.parse_judges(t)
         print("  [" + n[:30] + "]", json.dumps(jl, ensure_ascii=False) if jl else "-")
         t = re.sub(r"\s+", " ", t)
-        m = re.search(r"심사위원\s*명단", t)
-        if m: print("    >", t[m.start(): m.start() + 700])
+        for m in list(re.finditer(r"심사\s*위원\s*(명단|구성)", t))[:3]:
+            print("    >", t[m.start(): m.start() + 1100])
