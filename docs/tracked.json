@@ -409,8 +409,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 186833864.0,
-  "rec_price": 154785258,
-  "rec_rate": 100.54,
+  "rec_price": 154692886,
+  "rec_rate": 100.48,
   "bsis": 181228848.0,
   "lower": 84.95
  },
@@ -440,8 +440,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 194363636.0,
-  "rec_price": 186462299,
-  "rec_rate": 100.54
+  "rec_price": 186351022,
+  "rec_rate": 100.48
  },
  "R26BK01869860": {
   "name": "제주항 임항창고 신축공사(건축) 기본 및 실시설계(P.Q_사업수행 능력평가)",
@@ -451,8 +451,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 195675455.0,
-  "rec_price": 187720789,
-  "rec_rate": 100.54
+  "rec_price": 187608761,
+  "rec_rate": 100.48
  },
  "R26BK01874788": {
   "name": "제6차 시설물 안전 및 유지관리 기본계획 수립 연구",
@@ -613,8 +613,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 8110000.0,
-  "rec_price": 8072257,
-  "rec_rate": 100.54,
+  "rec_price": 8067439,
+  "rec_rate": 100.48,
   "bsis": 8921000.0,
   "lower": 90.0
  },
@@ -727,8 +727,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 45454545.0,
-  "rec_price": 45114812,
-  "rec_rate": 100.54
+  "rec_price": 45087888,
+  "rec_rate": 100.48
  },
  "R26BK01882095": {
   "name": "중곡초 수영장 전면 보수공사 감리용역(용역157)",
@@ -749,9 +749,75 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 4220000.0,
-  "rec_price": 4200361,
-  "rec_rate": 100.54,
+  "rec_price": 4197854,
+  "rec_rate": 100.48,
   "bsis": 4642000.0,
   "lower": 90.0
+ },
+ "R26BK01882208": {
+  "name": "서울면목초 체육관 전면보수 건축감리용역(용역161)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882208&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 11909091.0,
+  "rec_price": 11813027,
+  "rec_rate": 100.48
+ },
+ "R26BK01882213": {
+  "name": "면일초 수영장 기계실개선공사 감리용역(용역162)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882213&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 5533636.0,
+  "rec_price": 5489000,
+  "rec_rate": 100.48
+ },
+ "R26BK01882216": {
+  "name": "용마중 교사동 내진보강공사 건축감리용역(용역164)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 16:10:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882216&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 15112727.0,
+  "rec_price": 14990822,
+  "rec_rate": 100.48
+ },
+ "R26BK01882215": {
+  "name": "중곡초 수영장 전면 기계공사 감리용역(용역163)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 16:10:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882215&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 15810909.0,
+  "rec_price": 15683371,
+  "rec_rate": 100.48
+ },
+ "R26BK01882126": {
+  "name": "면일초 학교시설 통합개선 감리용역(용역158)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 16:20:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882126&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 44252727.0,
+  "rec_price": 43895765,
+  "rec_rate": 100.48
+ },
+ "R26BK01887238": {
+  "name": "[긴급] 건식화재 소화시험장 건립 사업 건축·전기 감리 용역",
+  "org": "호서대학교 산학협력단",
+  "open": "2026-12-15 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887238&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 54545455.0,
+  "rec_price": 54358547,
+  "rec_rate": 100.95
  }
 }
