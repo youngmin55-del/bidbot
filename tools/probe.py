@@ -20,7 +20,10 @@ for i in [x for x in d["items"] if x.get("method") == "설계공모"]:
         except Exception:
             continue
         t = re.sub(r"\s+", " ", t)
-        m = re.search(r"(공모\s*일정|추진\s*일정|일\s*정\s*[:：]|설계공모 일정)", t)
-        if m:
-            print("  [" + n[:24] + "]", t[m.start(): m.start() + 420])
-            break
+        hits = [m.start() for m in re.finditer(r"심사위원\s*(명단|구성|현황|위촉|공개)|위원장|소\s*속.{0,10}성\s*명|성\s*명.{0,10}소\s*속", t)]
+        print("  [" + n[:30] + "] hits", len(hits))
+        last = -9999
+        for h in hits[:6]:
+            if h - last < 300: continue
+            last = h
+            print("    >", t[max(0, h - 60): h + 360])
