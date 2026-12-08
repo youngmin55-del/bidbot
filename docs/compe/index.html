@@ -6,103 +6,238 @@
 <title>디엘에스건축사사무소 설계공모</title>
 <link rel="icon" type="image/png" href="favicon.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<meta name="theme-color" content="#F6F4F0">
 <link rel="manifest" href="manifest.json?v=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="디엘에스건축사사무소 설계공모">
+<meta name="theme-color" content="#ffffff">
 <style>
-  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28}
+  :root{--ink:#1b1b1b;--sub:#777;--line:#e8e8e8;--soft:#f6f6f6;--acc:#E5322D;--teal:#1F4E5A;--hd:#f1f1f1}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px 18px 10px}
-  .wrap{max-width:960px;margin:0 auto}
-  h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px}
-  h1 small{font-size:14px;font-weight:500;margin-left:6px}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:5px;vertical-align:top}
-  .nav{display:flex;gap:14px;margin-top:6px;font-size:13px}
-  .nav a{color:var(--sub)}
-  .meta{color:var(--sub);font-size:12.5px;margin-top:4px}
-  .tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-  .tabs button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
-  .tabs button.on{background:var(--ink);color:#fff}
-  main{padding:14px 18px 40px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-  .top{display:flex;gap:8px;align-items:flex-start}
-  .name{font-weight:700;font-size:16.5px;line-height:1.4;flex:1}
-  .star{border:0;background:none;font-size:22px;cursor:pointer;line-height:1;color:#bbb;padding:0 2px}
-  .star.on{color:var(--acc)}
-  .org{color:var(--sub);font-size:13px;margin-top:2px}
-  .b{display:inline-block;font-size:11.5px;border:1px solid #cfcac0;border-radius:4px;padding:0 6px;margin:6px 4px 0 0;color:#444}
-  .b.new{background:var(--acc);border-color:var(--acc);color:#fff}
-  .b.loc{border-color:#111;color:#111}
-  .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
-  .st{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-  .st .k{font-size:12px;color:var(--sub)}
-  .st .v{font-weight:600;font-size:14px}
-  .st .d{font-size:12.5px;font-weight:700;margin-top:2px}
-  .st.past{opacity:.45}
-  .st.next{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-  .soon{color:var(--acc)}
-  .fee{margin-top:10px;font-size:13.5px}
-  .btns{display:flex;gap:8px;margin-top:12px}
-  .btns a{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--ink);color:var(--ink)}
-  .btns a.go{background:var(--ink);color:#fff}
-  .empty{text-align:center;color:#888;padding:40px 0}
-  footer{color:var(--sub);font-size:12px;padding:0 18px 30px;line-height:1.6}
+  body{margin:0;background:#fff;color:var(--ink);font:13.5px/1.45 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+  a{color:inherit}
+  .top{padding:18px 22px 6px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand b{font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--acc)}
+  .brand span{font-size:13px;color:var(--sub)}
+  .meta{color:var(--sub);font-size:12px;margin-top:2px}
+  .search{display:flex;align-items:center;gap:10px;margin:18px 0 10px;border-bottom:2px solid var(--ink);padding:6px 2px;max-width:640px}
+  .search svg{flex:none}
+  .search input{border:0;outline:0;font:inherit;font-size:18px;width:100%;background:transparent}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .chip{border:1px solid #d6d6d6;background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;cursor:pointer}
+  .chip.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+  .tool{border:1px solid #d6d6d6;background:#fff;border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+  .tool:hover,.chip:hover{background:var(--soft)}
+  .hint{color:#999;font-size:11.5px;margin:6px 0 4px}
+  .panel{display:none;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0;background:#fafafa;max-width:900px}
+  .panel.show{display:block}
+  .panel h4{margin:6px 0 4px;font-size:12px;color:var(--sub)}
+  .panel label{display:inline-flex;align-items:center;gap:4px;margin:0 12px 6px 0;font-size:13px}
+  .wrap{overflow:auto;max-height:calc(100vh - 210px);border-top:1px solid var(--line)}
+  table{border-collapse:separate;border-spacing:0;min-width:100%}
+  th{position:sticky;top:0;z-index:3;background:var(--hd);font-weight:600;font-size:12px;color:#444;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;cursor:grab;user-select:none}
+  th.drag{opacity:.4} th.over{box-shadow:inset 3px 0 0 var(--acc)}
+  td{padding:9px 8px;border-bottom:1px solid #f0f0f0;vertical-align:middle;white-space:nowrap}
+  tr:hover td{background:#fcfcfc}
+  tr.urgent td{background:#fff6f5}
+  .stk{position:sticky;left:0;z-index:2;background:#fff}
+  th.stk{z-index:4;background:var(--hd)}
+  .stk2{position:sticky;left:30px;z-index:2;background:#fff}
+  th.stk2{z-index:4;background:var(--hd)}
+  .stk3{position:sticky;left:60px;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line)}
+  th.stk3{z-index:4;background:var(--hd)}
+  .ic{border:0;background:none;cursor:pointer;font-size:15px;color:#c4c4c4;padding:0;width:22px}
+  .ic.on{color:var(--acc)}
+  .ic.bell{filter:grayscale(1);opacity:.3}.ic.bell.on{filter:none;opacity:1}
+  .nm{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  td.stk3{white-space:normal;min-width:260px;max-width:360px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--acc);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+  .tag.new{background:none;color:var(--acc)}
+  .ext{color:#aaa;margin-left:4px;text-decoration:none}
+  .st{display:inline-block;border-radius:4px;padding:2px 7px;font-size:11.5px;font-weight:700;color:#fff;background:#e0525d}
+  .st.pre{background:#f3a3a8} .st.mk{background:#4a7bd0} .st.sub{background:#E5322D} .st.jd{background:#8a63c9} .st.end{background:#bbb}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .d{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;color:#fff;background:var(--acc);border-radius:3px;padding:0 4px}
+  .d.far{background:#f08a84}
+  .grey{color:#bbb}
+  .ctg{display:inline-block;border:1px solid #ddd;border-radius:4px;padding:0 6px;font-size:11.5px;color:#666;margin-right:3px;background:#fafafa}
+  .go{display:inline-block;background:var(--teal);color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;text-decoration:none}
+  .pager{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0 30px;font-size:13px}
+  .pager button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+  .pager button.on{border-color:var(--ink);font-weight:700}
+  .empty{padding:40px;text-align:center;color:#999}
+  footer{color:#999;font-size:11.5px;padding:0 22px 30px}
+  @media (max-width:700px){td.stk3{min-width:165px;max-width:185px;font-size:12.5px}.top{padding:14px 12px 4px}.brand b{font-size:22px}.search input{font-size:16px}.wrap{max-height:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>디엘에스건축사사무소<small>설계공모</small><span class="dot"></span></h1>
-  <div class="nav"><a href="javascript:location.reload()">새로고침 ↻</a></div>
+<div class="top">
+  <div class="brand"><b>설계공모</b><span>디엘에스건축사사무소</span></div>
   <div class="meta" id="meta">불러오는 중…</div>
-  <div class="tabs" id="tabs"></div>
-</div></header>
-<main class="wrap" id="list"></main>
-<footer class="wrap">
-  나라장터에 올라온 설계공모(자체조달 연계 포함) 중 부산 업체가 참가할 수 있거나 지역제한이 없는 공고입니다. 일정은 나라장터 기준(참가등록 마감 → 작품·제안서 제출 → 개찰·심사)이며, 질의 마감·현장설명·심사일 등 세부 일정은 반드시 공모지침서로 확인하세요. ☆를 누르면 관심 공모로 표시됩니다(이 기기에만 저장).
-</footer>
+  <div class="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+    <input id="q" placeholder="공모명·발주처·지역 검색">
+  </div>
+  <div class="row" id="chips"></div>
+  <div class="row">
+    <button class="tool" data-p="pf">☰ 필터 설정</button>
+    <button class="tool" data-p="pr">≡ 행 개수 설정</button>
+    <button class="tool" data-p="pc">◎ 열 숨김 설정</button>
+    <button class="tool" id="xls">▦ 엑셀 내보내기</button>
+    <button class="tool" onclick="location.reload()">↻ 새로고침</button>
+  </div>
+  <div class="panel" id="pf"></div>
+  <div class="panel" id="pr"></div>
+  <div class="panel" id="pc"></div>
+  <div class="hint">↔ 표를 좌우로 밀어 보고, 열 제목을 끌어다 놓으면 순서가 바뀝니다. ☆ 관심 · 🔔 알림 표시는 이 기기에 저장됩니다.</div>
+</div>
+<div class="wrap"><table><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div>
+<div class="pager" id="pg"></div>
+<footer>나라장터 설계공모 공고와 첨부된 공고문·지침서에서 일정·연면적·심사위원 수 등을 자동으로 읽었습니다. 자동 추출이라 틀릴 수 있으니 참가 전 반드시 공모지침서로 확인하세요. 빈 칸(–)은 공고문에서 찾지 못한 항목입니다.</footer>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const eok = v => !v ? "-" : v >= 1e8 ? (v/1e8).toFixed(2).replace(/\.?0+$/,"") + "억원" : Math.round(v/1e4).toLocaleString("ko-KR") + "만원";
-const toDate = s => { if (!s) return null; const d = new Date(String(s).replace(" ", "T").slice(0,16) + ":00+09:00"); return isNaN(d) ? null : d; };
-const kday = x => Math.floor((x.getTime() + 9*3600e3) / 864e5);
-const dd = s => { const d = toDate(s); if (!d) return ""; if (d < Date.now()) return "지남"; const n = kday(d) - kday(new Date()); return n <= 0 ? "오늘" : "D-" + n; };
-let stars = {}; try { stars = JSON.parse(localStorage.getItem("compeStars") || "{}"); } catch (e) {}
-const save = () => { try { localStorage.setItem("compeStars", JSON.stringify(stars)); } catch (e) {} };
-let tab = "전체", D = [];
-function draw() {
-  const isLocal = i => i.local;
-  const soon = i => { const d = toDate(i.reg_close || i.close); return d && d > Date.now() && (d - Date.now()) < 7*864e5; };
-  const T = [["전체", D.length], ["관심 ☆", D.filter(i => stars[i.no]).length], ["부산", D.filter(isLocal).length], ["7일 내 마감", D.filter(soon).length]];
-  document.getElementById("tabs").innerHTML = T.map(([t, n]) => `<button class="${t === tab ? "on" : ""}" data-t="${t}">${t} ${n}</button>`).join("");
-  const rows = D.filter(i => tab === "전체" || (tab === "관심 ☆" ? stars[i.no] : tab === "부산" ? isLocal(i) : soon(i)));
-  document.getElementById("list").innerHTML = rows.map(i => {
-    const L = {pqApplDocRcptDt: "PQ서류 접수", bidQlfctRgstDt: "참가등록 마감", tpEvalApplClseDt: "제안서 제출 마감",
-               arsltReqstdocRcptDt: "실적서류 접수", bidClseDt: "작품·입찰 마감", dcmtgOprtnDt: "서류 개봉", opengDt: "개찰·심사"};
-    const dt = Object.assign({bidQlfctRgstDt: i.reg_close, bidClseDt: i.close, opengDt: i.open}, i.dates || {});
-    let steps = Object.entries(L).filter(([k]) => dt[k]).map(([k, n]) => [n, dt[k]]).sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-    if (!steps.length) steps = [["개찰·심사", i.open]];
-    const nextIdx = steps.findIndex(([, v]) => { const d = toDate(v); return d && d > Date.now(); });
-    const st = steps.map(([k, v], n) => { const x = dd(v);
-      return `<div class="st ${x === "지남" ? "past" : ""} ${n === nextIdx ? "next" : ""}"><div class="k">${k}</div><div class="v">${esc(String(v || "공고문 확인").slice(0,16))}</div><div class="d ${/오늘|D-[1-3]$/.test(x) ? "soon" : ""}">${x}</div></div>`; }).join("");
-    const bid = i.source === "나라장터" ? `https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc` : i.url;
-    return `<div class="card"><div class="top"><div class="name">${esc(i.name)}</div><button class="star ${stars[i.no] ? "on" : ""}" data-no="${esc(i.no)}" aria-label="관심">${stars[i.no] ? "★" : "☆"}</button></div>
-      <div class="org">${esc(i.demand || i.org)}${i.source && i.source !== "나라장터" ? " · " + esc(i.source) : ""}</div>
-      <div>${i.new ? '<span class="b new">신규</span>' : ""}${i.local ? '<span class="b loc">부산</span>' : ""}<span class="b">${esc(i.group)}</span><span class="b">참가지역 ${esc(i.region)}</span></div>
-      <div class="tl">${st}</div>
-      <div class="fee">설계비(추정가격) <b>${eok(i.presmpt)}</b>${i.budget ? ` · 배정예산 ${eok(i.budget)}` : ""}</div>
-      <div class="btns"><a href="${esc(i.url)}" target="_blank" rel="noopener">공고·지침서 보기</a><a class="go" href="${esc(bid)}" target="_blank" rel="noopener">참가 신청 ↗</a></div></div>`;
-  }).join("") || `<div class="empty">조건에 맞는 설계공모가 없습니다</div>`;
+const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const SV = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const day = s => { if (!s) return null; const d = new Date(String(s).slice(0,10) + "T00:00:00+09:00"); return isNaN(d) ? null : d; };
+const today = day(new Date(Date.now() + 9*3600e3).toISOString());
+const dleft = s => { const d = day(s); return d ? Math.round((d - today) / 864e5) : null; };
+const ymd = s => s ? String(s).slice(2,10).replace(/-/g, ".") + "." : "";
+const eok = v => v ? (v/1e8).toFixed(1) + "억" : "";
+const dbadge = s => { const n = dleft(s); if (n === null || n < 0) return ""; return `<span class="d ${n > 7 ? "far" : ""}">D-${n}</span>`; };
+const NA = '<span class="grey">–</span>';
+
+let stars = LS("compeStars", {}), bells = LS("compeBells", {});
+let tab = "전체", q = "", page = 1, per = LS("compePer", 50), hidden = LS("compeHidden", []), F = LS("compeFilter", {});
+let D = [];
+
+function status(i) {
+  const c = i.compe || {}, r = c.reg || [], s = c.sub || [];
+  const r0 = dleft(r[0]), r1 = dleft(r[1] || r[0]), s1 = dleft(s[1] || s[0]), j = dleft(c.judge), res = dleft(c.result);
+  if (r0 !== null && r0 > 0) return ["예정", "pre"];
+  if (r1 !== null && r1 >= 0) return ["참가등록중", ""];
+  if (s1 !== null && s1 > 0) return ["작품준비", "mk"];
+  if (s1 === 0) return ["작품접수", "sub"];
+  if ((res !== null && res >= 0) || (j !== null && j >= 0)) return ["심사중", "jd"];
+  return s1 === null ? ["진행중", "mk"] : ["마감", "end"];
 }
-document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.t; draw(); } };
-document.getElementById("list").onclick = e => { const b = e.target.closest(".star"); if (!b) return;
-  const no = b.dataset.no; if (stars[no]) delete stars[no]; else stars[no] = 1; save(); draw(); };
+const regEnd = i => { const r = i.compe?.reg || []; return r[1] || (r.length === 1 ? r[0] : ""); };
+const subEnd = i => { const s = i.compe?.sub || []; return s[1] || s[0] || ""; };
+const COLS = [
+  ["star", "", i => `<button class="ic ${stars[i.no] ? "on" : ""}" data-star="${esc(i.no)}" title="관심">${stars[i.no] ? "★" : "☆"}</button>`, "stk"],
+  ["bell", "", i => `<button class="ic bell ${bells[i.no] ? "on" : ""}" data-bell="${esc(i.no)}" title="알림 표시">🔔</button>`, "stk2"],
+  ["name", "공모명", i => `<a class="nm" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${(dleft(i.posted) ?? -9) >= -3 ? '<span class="tag new">new</span>' : ""}${(i.presmpt || 0) >= 1e9 ? '<span class="tag">hot</span>' : ""}<a class="ext" href="${esc(i.url)}" target="_blank" rel="noopener">↗</a>`, "stk3"],
+  ["st", "진행상태", i => { const [t, c] = status(i); return `<span class="st ${c}">${t}</span>`; }],
+  ["posted", "공고일", i => ymd(i.posted)],
+  ["fee", "설계비(추정)", i => eok(i.presmpt), "num"],
+  ["area", "연면적", i => i.compe && i.compe.area ? Math.round(i.compe.area).toLocaleString("ko-KR") + "m²" : NA, "num"],
+  ["judges", "심사위원", i => i.compe && i.compe.judges ? `👥 ${i.compe.judges}인` : NA],
+  ["org", "발주처", i => esc(i.demand || i.org || "")],
+  ["r0", "참가등록 시작", i => { const r = i.compe?.reg || []; return r.length > 1 ? ymd(r[0]) : NA; }],
+  ["r1", "참가등록 마감", i => { const v = regEnd(i); return v ? ymd(v) + dbadge(v) : NA; }],
+  ["rh", "참가등록 방식", i => i.compe?.reg_how || NA],
+  ["s1", "작품접수 마감", i => { const v = subEnd(i); return v ? ymd(v) + dbadge(v) : NA; }],
+  ["sh", "작품접수 방식", i => i.compe?.sub_how || NA],
+  ["form", "제출물", i => i.compe?.form ? esc(i.compe.form) : NA],
+  ["jd", "심사일", i => ymd(i.compe?.judge) || NA],
+  ["res", "입상작 발표", i => ymd(i.compe?.result) || NA],
+  ["rg", "지역", i => esc(i.compe?.area_code || (i.local ? "부산" : ""))],
+  ["type", "공모방식", i => esc(i.compe?.type || "일반")],
+  ["scope", "사업범위", i => esc(i.compe?.scope || "")],
+  ["cat", "카테고리", i => (i.compe?.cats || []).map(c => `<span class="ctg">${esc(c)}</span>`).join("")],
+  ["team", "단독/공동", i => { const t = i.team || {}; return t.type === "공동" ? `<span title="${esc(t.note)}">공동: ${esc((t.fields || []).join("·"))}</span>` : t.type === "단독" ? "건축사 단독" : '<span class="grey">확인</span>'; }],
+  ["apply", "참가", i => `<a class="go" target="_blank" rel="noopener" href="${i.source === "나라장터" ? `https://www.g2b.go.kr/link/PBPA021_01/?bidPbancNo=${encodeURIComponent(i.no)}&bidPbancOrd=${encodeURIComponent(i.ord || "000")}&pbancType=pbanc` : esc(i.url)}">참가 신청 ↗</a>`],
+];
+let order = LS("compeOrder", null);
+if (!order || COLS.some(c => !order.includes(c[0]))) order = COLS.map(c => c[0]);
+const col = k => COLS.find(c => c[0] === k);
+const urgent = i => [regEnd(i), subEnd(i)].some(v => { const n = dleft(v); return n !== null && n >= 0 && n <= 3; });
+
+function filtered() {
+  let rows = D.slice();
+  if (tab === "신규") rows = rows.filter(i => i.new || (dleft(i.posted) ?? -9) >= -3);
+  if (tab === "마감 임박") rows = rows.filter(i => [regEnd(i), subEnd(i)].some(v => { const n = dleft(v); return n !== null && n >= 0 && n <= 7; }));
+  if (tab === "참가등록중") rows = rows.filter(i => status(i)[0] === "참가등록중");
+  if (tab === "관심 ☆") rows = rows.filter(i => stars[i.no]);
+  if (tab === "알림 🔔") rows = rows.filter(i => bells[i.no]);
+  if (q) rows = rows.filter(i => [i.name, i.demand, i.org, i.compe?.area_code].join(" ").includes(q));
+  if (F.regions?.length) rows = rows.filter(i => F.regions.includes(i.compe?.area_code || ""));
+  if (F.types?.length) rows = rows.filter(i => F.types.includes(i.compe?.type || "일반"));
+  if (F.cats?.length) rows = rows.filter(i => (i.compe?.cats || []).some(c => F.cats.includes(c)));
+  if (F.minfee) rows = rows.filter(i => (i.presmpt || 0) >= F.minfee * 1e8);
+  return rows;
+}
+function drawHead() {
+  document.getElementById("hd").innerHTML = order.filter(k => !hidden.includes(k)).map(k => { const c = col(k);
+    return `<th draggable="true" data-k="${k}" class="${c[3] && c[3].startsWith("stk") ? c[3] : ""}">${c[1]}</th>`; }).join("");
+}
+function draw() {
+  const T = ["전체", "신규", "마감 임박", "참가등록중", "관심 ☆", "알림 🔔"];
+  document.getElementById("chips").innerHTML = T.map(t => `<button class="chip ${t === tab ? "on" : ""}" data-t="${t}">${t}</button>`).join("");
+  const rows = filtered(), pages = Math.max(1, Math.ceil(rows.length / per));
+  page = Math.min(page, pages);
+  const vis = order.filter(k => !hidden.includes(k));
+  document.getElementById("bd").innerHTML = rows.slice((page - 1) * per, page * per).map(i =>
+    `<tr class="${urgent(i) ? "urgent" : ""}">${vis.map(k => { const c = col(k); return `<td class="${c[3] || ""}">${c[2](i)}</td>`; }).join("")}</tr>`).join("")
+    || `<tr><td colspan="${vis.length}" class="empty">조건에 맞는 설계공모가 없습니다</td></tr>`;
+  document.getElementById("pg").innerHTML = pages > 1 ? Array.from({length: pages}, (_, n) => `<button class="${n + 1 === page ? "on" : ""}" data-pg="${n + 1}">${n + 1}</button>`).join("") : "";
+  document.getElementById("meta").textContent = `${window._upd || ""} 기준 · 진행 중 설계공모 ${D.length}건 · 표시 ${rows.length}건`;
+}
+function panels() {
+  const regs = [...new Set(D.map(i => i.compe?.area_code).filter(Boolean))].sort();
+  const cats = [...new Set(D.flatMap(i => i.compe?.cats || []))];
+  const box = (name, vals, sel) => vals.map(v => `<label><input type="checkbox" data-f="${name}" value="${esc(v)}" ${(sel || []).includes(v) ? "checked" : ""}>${esc(v)}</label>`).join("");
+  document.getElementById("pf").innerHTML = `<h4>지역</h4>${box("regions", regs, F.regions)}<h4>공모방식</h4>${box("types", ["일반", "제안", "2단계", "제한"], F.types)}<h4>카테고리</h4>${box("cats", cats, F.cats)}
+    <h4>설계비</h4><label>최소 <input type="number" id="minfee" value="${F.minfee || ""}" style="width:70px"> 억 이상</label> <button class="tool" id="freset">필터 초기화</button>`;
+  document.getElementById("pr").innerHTML = [20, 50, 100, 300].map(n => `<label><input type="radio" name="per" value="${n}" ${n === per ? "checked" : ""}>${n}개씩</label>`).join("");
+  document.getElementById("pc").innerHTML = COLS.filter(c => c[1]).map(c => `<label><input type="checkbox" data-col="${c[0]}" ${hidden.includes(c[0]) ? "" : "checked"}>${c[1]}</label>`).join("") + ` <button class="tool" id="creset">열 순서·표시 초기화</button>`;
+}
+document.querySelector(".top").addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; page = 1; draw(); return; }
+  const p = e.target.closest("[data-p]");
+  if (p) { const open = document.getElementById(p.dataset.p).classList.contains("show");
+    ["pf", "pr", "pc"].forEach(id => document.getElementById(id).classList.remove("show"));
+    if (!open) document.getElementById(p.dataset.p).classList.add("show"); return; }
+  if (e.target.id === "freset") { F = {}; SV("compeFilter", F); panels(); draw(); }
+  if (e.target.id === "creset") { hidden = []; order = COLS.map(c => c[0]); SV("compeHidden", hidden); SV("compeOrder", order); panels(); drawHead(); draw(); }
+  if (e.target.id === "xls") exportCsv();
+});
+document.querySelector(".top").addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.f) F[el.dataset.f] = [...document.querySelectorAll(`[data-f="${el.dataset.f}"]:checked`)].map(x => x.value);
+  if (el.id === "minfee") F.minfee = parseFloat(el.value) || 0;
+  if (el.name === "per") { per = +el.value; SV("compePer", per); }
+  if (el.dataset.col) { hidden = [...document.querySelectorAll("[data-col]")].filter(x => !x.checked).map(x => x.dataset.col); SV("compeHidden", hidden); drawHead(); }
+  SV("compeFilter", F); page = 1; draw();
+});
+document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim(); page = 1; draw(); });
+document.getElementById("bd").addEventListener("click", e => {
+  const s = e.target.closest("[data-star]"); if (s) { const n = s.dataset.star; stars[n] ? delete stars[n] : stars[n] = 1; SV("compeStars", stars); draw(); }
+  const b = e.target.closest("[data-bell]"); if (b) { const n = b.dataset.bell; bells[n] ? delete bells[n] : bells[n] = 1; SV("compeBells", bells); draw(); }
+});
+document.getElementById("pg").addEventListener("click", e => { const b = e.target.closest("[data-pg]"); if (b) { page = +b.dataset.pg; draw(); } });
+let dragK = null;
+const hd = document.getElementById("hd");
+hd.addEventListener("dragstart", e => { const th = e.target.closest("th"); dragK = th?.dataset.k; th?.classList.add("drag"); });
+hd.addEventListener("dragend", () => hd.querySelectorAll("th").forEach(t => t.classList.remove("drag", "over")));
+hd.addEventListener("dragover", e => { e.preventDefault(); const th = e.target.closest("th"); hd.querySelectorAll("th").forEach(t => t.classList.toggle("over", t === th)); });
+hd.addEventListener("drop", e => { e.preventDefault(); const th = e.target.closest("th"); if (!th || !dragK || th.dataset.k === dragK) return;
+  order.splice(order.indexOf(dragK), 1); order.splice(order.indexOf(th.dataset.k), 0, dragK); SV("compeOrder", order); drawHead(); draw(); });
+function exportCsv() {
+  const vis = order.filter(k => !hidden.includes(k) && col(k)[1] && k !== "apply");
+  const strip = h => String(h).replace(/<[^>]+>/g, "").replace(/[☆★🔔🔕👥↗–]/g, "").trim();
+  const lines = [vis.map(k => col(k)[1])].concat(filtered().map(i => vis.map(k => strip(col(k)[2](i)))));
+  const csv = "﻿" + lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = `설계공모_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+}
 fetch("../data.json?t=" + Date.now()).then(r => r.json()).then(d => {
-  D = d.items.filter(i => i.method === "설계공모").sort((a, b) => String(a.reg_close || a.close).localeCompare(String(b.reg_close || b.close)));
-  document.getElementById("meta").textContent = `${d.meta.updated} 기준 · 진행 중 설계공모 ${D.length}건 · 신규 ${D.filter(i => i.new).length}건`;
-  draw();
+  window._upd = d.meta.updated;
+  const key = i => regEnd(i) || subEnd(i) || "9999";
+  D = d.items.filter(i => i.method === "설계공모").sort((a, b) => {
+    const pa = (dleft(key(a)) ?? 999) < 0, pb = (dleft(key(b)) ?? 999) < 0;
+    return pa - pb || key(a).localeCompare(key(b)); });
+  panels(); drawHead(); draw();
 }).catch(e => document.getElementById("meta").textContent = "불러오지 못했습니다: " + e);
 </script>
 </body>
