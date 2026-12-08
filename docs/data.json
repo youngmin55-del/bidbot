@@ -1,112 +1,26 @@
 {
  "meta": {
-  "updated": "2026-12-08 15:58",
+  "updated": "2026-12-08 16:07",
   "scanned": 0,
-  "count": 23,
+  "count": 21,
   "new": 8,
   "region": "부산",
-  "calls": 10,
-  "error": " [원문] HTTP 500 Internal Server Error | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"APPLICATION_ERROR\",       \"returnAuthMsg\": \"어플리케이션 에러\",       \"returnReasonCode\": \"01\"     }   } }",
-  "stats_n": 6229,
+  "calls": 6,
+  "error": " [원문] URLError: <urlopen error _ssl.c:994: The handshake operation timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02",
+  "stats_n": 6198,
   "stats_error": " [원문] HTTP 500 Internal Server Error | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"APPLICATION_ERROR\",       \"returnAuthMsg\": \"어플리케이션 에러\",       \"returnReasonCode\": \"01\"     }   } }",
   "groups": {
    "철도": 0,
    "경찰": 0,
    "국방": 1,
    "전력·원자력": 0,
-   "지자체·교육청": 16,
+   "지자체·교육청": 14,
    "공기업": 1,
    "국가기관": 3,
    "기타": 2
   }
  },
  "items": [
-  {
-   "no": "R26BK01861411",
-   "ord": "000",
-   "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 수원시",
-   "demand": "경기도 수원시",
-   "posted": "2026-11-27 11:28:33",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 16:00:00",
-    "opengDt": "2026-12-08 17:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 90909091.0,
-   "budget": 100000000.0,
-   "bsis": 100000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01861411&bidPbancOrd=000",
-   "first_seen": "2026-11-28",
-   "new": false
-  },
-  {
-   "no": "R26BK01856511",
-   "ord": "000",
-   "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시",
-   "demand": "서울특별시",
-   "posted": "2026-11-25 17:58:11",
-   "close": "2026-12-08 16:00:00",
-   "open": "2026-12-08 17:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-07 18:00",
-    "bidClseDt": "2026-12-08 16:00:00",
-    "opengDt": "2026-12-08 17:00:00"
-   },
-   "reg_close": "2026-12-07 18:00",
-   "presmpt": 60000000.0,
-   "budget": 66000000.0,
-   "bsis": 66000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01856511&bidPbancOrd=000",
-   "first_seen": "2026-11-30",
-   "new": false
-  },
   {
    "no": "R26BK01879527",
    "ord": "000",
