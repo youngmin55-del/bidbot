@@ -678,8 +678,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 36033848,
-  "rec_rate": 100.63,
+  "rec_price": 36041009,
+  "rec_rate": 100.65,
   "bsis": 39900000.0,
   "lower": 89.745
  },
@@ -718,5 +718,16 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 130254545.0
+ },
+ "R26BK01886915": {
+  "name": "필수의료 특성화센터 증축 관련 마스터플랜 수립 용역",
+  "org": "전남광주통합특별시 순천의료원",
+  "open": "2026-12-21 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01886915&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 45454545.0,
+  "rec_price": 45114812,
+  "rec_rate": 100.54
  }
 }
