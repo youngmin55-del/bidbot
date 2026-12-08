@@ -15,19 +15,20 @@ def req(path, body=None, h=None):
         return e.code, f"{dict(e.headers)} | {e.read()[:300]}"
 print(req("/moct/awp/aia01/AWPAIA01L01", h={"Accept": "text/html"})[0], [c.name for c in CJ])
 print("R01", req("/awp/AWPAIA01R01?code=PB001")[:2][1][:300] if True else "")
-import re
-for f in ["/_nuxt/a98832c.js", "/_nuxt/01884e8.js", "/_nuxt/2d1694d.js", "/_nuxt/87f4505.js"]:
-    st, js = req(f, h={"Accept": "*/*"})
-    for m in re.finditer(r"interceptors\.request|headers\.common|X-CSRF|csrf|AJAX|setHeader|\$axios\.defaults|withCredentials", js):
-        print("JS", f, m.group(0), js[max(0, m.start()-250): m.start()+350].replace("\n", " ")); 
 VO = {"pssrpPblancSidoCd": "", "pssrpPblancMthdCd": "", "pssrpKikTypeCd": "", "pssrpPblancPrposCd": "", "pssrpPblancScale": "", "pssrpDsgnAmt": "", "pssrpBildngTypeCd": "", "pssrpPblancRegYear": "", "pssrpPblancType": "all", "condition": "", "pssrpProgStatNm": "finJudgeRegist", "currentPage": 0, "countPerPage": 3, "searchActiveYn": "", "gubun": ""}
-for extra in [{}, {"X-Requested-With": "XMLHttpRequest"}, {"AJAX": "true"}]:
+for extra in [{"UntClsfCd": "1000"}]:
     st, t = req("/awp/AWPAIA01R02", VO, extra); print("R02", extra, st, t[:1500])
     if st == 200: break
 print("cookies", [c.name for c in CJ])
 try:
     L = json.loads(t)["dataList"]; sq = L[0]["pssrpPblancSeqno"]
     for p in ["/awp/AWPAIA01R03", "/awp/AWPAIA01R04", "/awp/AWPAIA01R05"]:
-        s2, t2 = req(p, {"pssrpPblancSeqno": sq}); print(p, s2, t2[:1800])
+        s2, t2 = req(p, {"pssrpPblancSeqno": sq}, {"UntClsfCd": "1000"}); print(p, s2, t2[:1800])
 except Exception as e:
     print("parse", e)
+
+VO.update({"pssrpProgStatNm": "finJudgeRegist", "countPerPage": 2, "condition": "부산", "pssrpPblancType": "all"})
+print("SEARCH", req("/awp/AWPAIA01R02", VO, {"UntClsfCd": "1000"})[1][:600])
+for stn in ["progRegist", "progReceipt", "finJudgeUnregist"]:
+    VO.update({"pssrpProgStatNm": stn, "condition": "", "countPerPage": 1})
+    print(stn, req("/awp/AWPAIA01R02", VO, {"UntClsfCd": "1000"})[1][:400])
