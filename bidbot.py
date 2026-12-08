@@ -582,7 +582,7 @@ COMPE_CACHE = DOCS / "compeinfo.json"
 _DT = re.compile(r"(?:(20\d\d|[‘’'`]\s?\d{2})\s*[.\-년/]\s*)?(\d{1,2})\s*[.\-월/]\s*(\d{1,2})\s*[.일]?\s*(?:\([월화수목금토일]\))?")
 
 
-def _dates_after(text, kw_pat, year, span=110):
+def _dates_after(text, kw_pat, year, span=110, lo="2000-01-01", hi="2100-12-31"):
     """키워드 바로 뒤(40자 안)에 날짜가 오는 첫 자리에서 날짜 1~2개를 읽음 → ['YYYY-MM-DD', ...]
     (본문 설명 속 키워드는 건너뜀, 연도 생략·'26. 형식 처리)"""
     for m in re.finditer(kw_pat, text):
@@ -603,8 +603,8 @@ def _dates_after(text, kw_pat, year, span=110):
             out.append(f"{y:04d}-{mm:02d}-{dd:02d}")
             if len(out) == 2:
                 break
-        if out:
-            return out
+        if out and all(lo <= d <= hi for d in out) and out == sorted(out):
+            return out                                  # 공고일 기준 앞뒤로 말이 되는 날짜일 때만
     return []
 
 
@@ -639,10 +639,10 @@ def compe_info(it, now):
         cache = {}
     key = f"{no}-{ord_}"
     info = cache.get(key)
-    if info is None:
+    if info is None or info.get("v") != 2:
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
-        files.sort(key=lambda f: (0 if "지침" in f[0] else 1 if "공고" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
+        files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "지침" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
         text = ""
         ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
         for n, u in files[:3]:
@@ -653,19 +653,23 @@ def compe_info(it, now):
                 pass
         t = re.sub(r"[ \t\r\f\v]+", " ", text)
         y = now.year
+        posted = str(it.get("bidNtceDt") or now.strftime("%Y-%m-%d"))[:10]
+        p0 = datetime.strptime(posted, "%Y-%m-%d")
+        lo, hi = (p0 - timedelta(days=3)).strftime("%Y-%m-%d"), (p0 + timedelta(days=270)).strftime("%Y-%m-%d")
+        y = p0.year
         area = re.search(r"연\s*면\s*적[^0-9]{0,20}([\d,]+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)", t)
         jn = [int(x) for x in re.findall(r"심사위원[^0-9\n]{0,25}?(\d{1,2})\s*(?:인|명)", t) if 3 <= int(x) <= 15]
         info = {
             "area": float(area.group(1).replace(",", "")) if area else None,
-            "reg": _dates_after(t, r"참가\s*(?:등록|신청)\s*(?:\(응모신청서\s*접수\))?\s*(?:기간|일시|접수|마감)?\s*[:：]?", y),
+            "reg": _dates_after(t, r"참가\s*(?:등록|신청)\s*(?:\(응모신청서\s*접수\))?\s*(?:기간|일시|접수|마감)?\s*[:：]?", y, lo=lo, hi=hi),
             "reg_how": _method_after(t, r"참가\s*(?:등록|신청)"),
-            "sub": _dates_after(t, r"(?:작품|설계\s*도서|제안서|공모\s*작품)\s*(?:접수|제출)\s*(?:기간|일시|마감|온라인\s*제출)?\s*[:：]?", y),
+            "sub": _dates_after(t, r"(?:작품|설계\s*도서|제안서|공모\s*작품)\s*(?:접수|제출)\s*(?:기간|일시|마감|온라인\s*제출)?\s*[:：]?", y, lo=lo, hi=hi),
             "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
-            "judge": (_dates_after(t, r"(?:본\s*심사|작품\s*심사|발표\s*심사|심\s?사\s*(?:일시|일정|위원회\s*개최)?)\s*[:：]?", y) or [None])[0],
-            "result": (_dates_after(t, r"(?:당선작|입상작|심사\s*결과)\s*(?:발표|공고|게시)", y) or [None])[0],
+            "judge": (_dates_after(t, r"(?:본\s*심사|작품\s*심사|발표\s*심사|심\s?사\s*(?:일시|일정|위원회\s*개최)?)\s*[:：]?", y, lo=lo, hi=hi) or [None])[0],
+            "result": (_dates_after(t, r"(?:당선작|입상작|심사\s*결과)\s*(?:발표|공고|게시)", y, lo=lo, hi=hi) or [None])[0],
             "judges": max(jn) if jn else None,
             "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
-            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"),
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 2,
         }
         if info["read"]:
             cache[key] = info
