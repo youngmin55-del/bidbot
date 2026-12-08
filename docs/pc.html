@@ -4,51 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>디엘에스건축사사무소 입찰시스템 · PC</title>
-<link rel="icon" type="image/png" href="favicon.png?v=4">
+<link rel="icon" type="image/png" href="favicon.png?v=5">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#F6F4F0">
+<meta name="theme-color" content="#F0EEE9">
 <style>
-  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28;--ok:#1f7a3a;--bad:#a03a12}
+  :root{--bg:#F0EEE9;--ink:#2E2B28;--sub:#7A746D;--line:#E2DDD5;--card:#F7F5F1;--acc:#4E6475;--hot:#B06A52;--ok:#5B6F6A;--bad:#B06A52}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:18px 28px 12px}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--acc);padding:18px 28px 12px}
   .top{display:flex;align-items:flex-end;gap:16px}
-  h1{margin:0;font-size:26px;letter-spacing:-.5px;font-weight:800}
+  h1{margin:0;color:var(--acc);font-size:26px;letter-spacing:-.5px;font-weight:800}
   h1 small{font-size:15px;font-weight:500;margin-left:8px}
   .dot{width:12px;height:12px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:6px;vertical-align:top}
   .meta{color:var(--sub);font-size:13px;margin-left:auto;text-align:right}
   .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px}
-  .seg{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+  .seg{display:flex;border:1px solid var(--acc);border-radius:8px;overflow:hidden}
   .seg button{border:0;background:transparent;padding:6px 12px;font:inherit;cursor:pointer}
-  .seg button+button{border-left:1px solid var(--ink)}
-  .seg button.on{background:var(--ink);color:#fff}
+  .seg button+button{border-left:1px solid var(--acc)}
+  .seg button.on{background:var(--acc);color:#fff}
   .bar label{display:flex;align-items:center;gap:6px}
-  input[type=number],input[type=search]{font:inherit;padding:5px 8px;border:1px solid #bbb;border-radius:6px;background:#fff}
+  input[type=number],input[type=search]{font:inherit;padding:5px 8px;border:1px solid #bbb;border-radius:6px;background:var(--card)}
   input[type=search]{width:220px}
   main{padding:16px 28px 40px}
-  #err{display:none;margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fff1ec;color:var(--bad)}
+  #err{display:none;margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#F3E8E2;color:var(--bad)}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
   th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{position:sticky;top:0;background:#efece6;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;user-select:none}
+  th{position:sticky;top:0;background:#E4E3DF;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;user-select:none}
   th.num,td.num{text-align:right;white-space:nowrap}
-  tr:hover td{background:#faf8f4}
+  tr:hover td{background:#FBFAF7}
   td.name a{color:var(--ink);font-weight:600;text-decoration:none}
   td.name a:hover{text-decoration:underline}
   .org{color:var(--sub);font-size:12.5px}
   .b{display:inline-block;font-size:11.5px;border:1px solid #cfcac0;border-radius:4px;padding:0 5px;margin-right:4px;color:#444}
-  .b.new{background:var(--acc);border-color:var(--acc);color:#fff}
+  .b.new{background:var(--hot);border-color:var(--hot);color:#fff}
   .price{font-weight:800;font-size:15px}
   .why{color:var(--sub);font-size:11.5px}
-  .soon{color:var(--acc);font-weight:700}
+  .soon{color:var(--hot);font-weight:700}
   details{background:var(--card);border:1px solid var(--line);margin:0 0 14px;padding:10px 14px}
   summary{font-weight:700;cursor:pointer}
   .v-ok{color:var(--ok);font-weight:700}.v-bad{color:var(--bad);font-weight:700}
   footer{color:var(--sub);font-size:12px;padding:0 28px 30px;line-height:1.6}
   .copy{cursor:pointer;border-bottom:1px dashed #999}
-  a.bidbtn{display:inline-block;white-space:nowrap;background:#111;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:700;font-size:13px}
-  a.bidbtn.gray{background:#fff;color:#111;border:1px solid #111}
-  .b.team.solo{background:#1F4E5A;border-color:#1F4E5A;color:#fff}
-  .b.team.joint{border-color:#E85D28;color:#E85D28;font-weight:700}
+  a.bidbtn{display:inline-block;white-space:nowrap;background:var(--acc);color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:700;font-size:13px}
+  a.bidbtn.gray{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+  .b.team.solo{background:#5B6F6A;border-color:#5B6F6A;color:#fff}
+  .b.team.joint{border-color:#B06A52;color:#B06A52;font-weight:700}
+  svg.i{display:inline-block;vertical-align:-3px;flex:none}
 </style>
 </head>
 <body>
@@ -82,6 +83,7 @@
   추천 투찰금액 = 기초금액 × 추천 사정률 × 낙찰하한율 (원 미만 절상). 추천 사정률은 최근 실제 낙찰 결과를 분석해 가장 많이 1등을 했을 값입니다. 낙찰을 보장하지 않으며, 하한율·참가자격·면허는 반드시 공고문으로 확인하세요. 금액을 누르면 복사됩니다. '투찰하기'를 누르면 나라장터 입찰진행/참가 화면에 그 공고가 바로 열립니다(로그인 필요). 공고명을 누르면 공고 상세가 열립니다.
 </footer>
 <script>
+const IC={refresh:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4.5v4.2h-4.2"/></svg>`,ext:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="3" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M10 14 19.5 4.5M13.5 4.5h6v6"/></svg>`,back:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg>`,star:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor" fill-opacity=".12"/></svg>`,starOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor"/></svg>`,bell:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor" fill-opacity=".12"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,bellOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,users:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16.5 14c2.2 0 3.8 1.5 4.2 4"/></svg>`,filter:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="currentColor" fill-opacity=".18"/><circle cx="10" cy="17" r="2.2" fill="currentColor" fill-opacity=".18"/></svg>`,swap:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>`};
 const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D = null, loc = "전체", cat = "전체", grp = "전체기관", sortK = "close", sortAsc = true;

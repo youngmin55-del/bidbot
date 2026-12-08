@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>개찰결과 · 디엘에스건축사사무소 입찰시스템</title>
-<link rel="icon" type="image/png" href="favicon.png?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-<meta name="theme-color" content="#F6F4F0">
+<link rel="icon" type="image/png" href="favicon.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<meta name="theme-color" content="#F0EEE9">
 <style>
-  :root{--bg:#F6F4F0;--ink:#111;--sub:#6b6b66;--line:#e2dfd8;--card:#fff;--acc:#E85D28;--ok:#1d7a46}
+  :root{--bg:#F0EEE9;--ink:#2E2B28;--sub:#7A746D;--line:#E2DDD5;--card:#F7F5F1;--acc:#4E6475;--hot:#B06A52;--ok:#5B6F6A}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px 18px 10px}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--acc);padding:16px 18px 10px}
   .wrap{max-width:760px;margin:0 auto}
-  h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.4px}
+  h1{margin:0;color:var(--acc);font-size:21px;font-weight:800;letter-spacing:-.4px}
   h1 small{font-size:14px;font-weight:500;margin-left:6px}
   .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:5px;vertical-align:top}
   .nav{display:flex;gap:14px;margin-top:6px;font-size:13px}
@@ -24,30 +24,32 @@
   .org{color:var(--sub);font-size:13px;margin-top:2px}
   .st{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--ink)}
   .st.done{background:var(--ink);color:#fff}
-  .st.wait{border-color:var(--acc);color:var(--acc)}
+  .st.wait{border-color:var(--hot);color:var(--hot)}
   .big{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:12px;font-variant-numeric:tabular-nums}
   .big small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .kv{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
   .kv .k{font-size:12px;color:var(--sub)}
   .kv .v{font-weight:700;font-variant-numeric:tabular-nums}
-  .vd{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f3f1ec;font-size:14px}
-  .vd b.good{color:var(--ok)} .vd b.bad{color:var(--acc)}
+  .vd{margin-top:12px;padding:10px 12px;border-radius:10px;background:#E9E6E0;font-size:14px}
+  .vd b.good{color:var(--ok)} .vd b.bad{color:var(--hot)}
   a.go{display:block;text-align:center;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
-  a.go.dark{background:var(--ink);color:#fff}
+  a.go.dark{background:var(--acc);border-color:var(--acc);color:#fff}
   .note{color:var(--sub);font-size:12.5px;margin-top:10px}
   .row{display:block;text-decoration:none;color:inherit}
   .row .r{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13.5px}
   .empty{text-align:center;color:var(--sub);padding:40px 0}
+  svg.i{display:inline-block;vertical-align:-3px;flex:none}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>디엘에스건축사사무소<small>개찰결과</small><span class="dot"></span></h1>
-  <div class="nav"><a href="./">← 입찰 목록</a><a href="result.html">개찰결과 모아보기</a></div>
+  <div class="nav"><a href="./"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg> 입찰 목록</a><a href="result.html">개찰결과 모아보기</a></div>
 </div></header>
 <main class="wrap" id="out"><div class="empty">불러오는 중…</div></main>
 <script>
+const IC={refresh:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4.5v4.2h-4.2"/></svg>`,ext:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="3" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M10 14 19.5 4.5M13.5 4.5h6v6"/></svg>`,back:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg>`,star:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor" fill-opacity=".12"/></svg>`,starOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor"/></svg>`,bell:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor" fill-opacity=".12"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,bellOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,users:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16.5 14c2.2 0 3.8 1.5 4.2 4"/></svg>`,filter:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="currentColor" fill-opacity=".18"/><circle cx="10" cy="17" r="2.2" fill="currentColor" fill-opacity=".18"/></svg>`,swap:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>`};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const won = v => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
 const toDate = s => { if (!s) return null; const d = new Date(String(s).replace(" ", "T").slice(0,16) + ":00+09:00"); return isNaN(d) ? null : d; };
@@ -85,10 +87,10 @@ function one(no, t) {
       협상에 의한 계약·설계공모·유찰 건은 나라장터 낙찰정보에 금액이 없어 이 화면에 안 나올 수 있으니 아래 나라장터 버튼으로 확인하세요.</div>`;
   }
   const btns = g2b
-    ? `<a class="go dark" href="${g2bDetail(no, t.ord)}" target="_blank" rel="noopener">나라장터에서 개찰결과 보기 ↗</a>
-       ${od && od > now ? `<a class="go" href="${g2bBid(no, t.ord)}" target="_blank" rel="noopener">투찰하기 ↗</a>` : ""}
+    ? `<a class="go dark" href="${g2bDetail(no, t.ord)}" target="_blank" rel="noopener">나라장터에서 개찰결과 보기 ${IC.ext}</a>
+       ${od && od > now ? `<a class="go" href="${g2bBid(no, t.ord)}" target="_blank" rel="noopener">투찰하기 ${IC.ext}</a>` : ""}
        <div class="note">나라장터 공고 상세 화면에서 '개찰결과' 메뉴를 누르면 전체 순위가 나옵니다.</div>`
-    : `<a class="go dark" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(src)} 시스템에서 결과 보기 ↗</a>`;
+    : `<a class="go dark" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(src)} 시스템에서 결과 보기 ${IC.ext}</a>`;
   return `<div class="card"><div class="name">${esc(t.name)}</div><div class="org">${esc(t.org)}${!g2b ? " · " + esc(src) : ""} · 공고번호 ${esc(no)}</div>${body}${btns}</div>`;
 }
 
