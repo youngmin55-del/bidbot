@@ -71,6 +71,21 @@
   footer{color:#999;font-size:11.5px;padding:0 22px 30px}
   @media (max-width:700px){td.stk3{min-width:165px;max-width:185px;font-size:12.5px}.top{padding:14px 12px 4px}.brand b{font-size:22px}.search input{font-size:16px}.wrap{max-height:none}}
   svg.i{display:inline-block;vertical-align:-3px;flex:none}
+  .jb{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:2px 9px 2px 7px;font:inherit;font-size:12.5px;color:var(--acc2);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .jb:hover,.jb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .tip{position:absolute;z-index:50;width:270px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(46,43,40,.16);padding:12px 14px 10px;font-size:13px;display:none}
+  .tip.show{display:block}
+  .tip:before{content:"";position:absolute;left:var(--ax,24px);top:-7px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+  .tip.up:before{top:auto;bottom:-7px;transform:rotate(225deg)}
+  .tip h5{margin:0 0 8px;font-size:13px;color:var(--acc2);display:flex;align-items:center;gap:6px}
+  .tip ol{margin:0;padding:0;list-style:none}
+  .tip li{display:flex;gap:8px;padding:4px 0;border-top:1px dashed var(--line)}
+  .tip li:first-child{border-top:0}
+  .tip li b{min-width:46px;font-weight:700}
+  .tip li span{color:var(--sub);font-size:12px;line-height:1.5}
+  .tip .rv{margin-top:8px;font-size:11.5px;color:var(--sub)}
+  .tip .ft{margin-top:8px;font-size:11px;color:#A39C93}
+  .tip .ft a{color:var(--acc2)}
 </style>
 </head>
 <body>
@@ -135,7 +150,7 @@ const COLS = [
   ["posted", "공고일", i => ymd(i.posted)],
   ["fee", "설계비(추정)", i => eok(i.presmpt), "num"],
   ["area", "연면적", i => i.compe && i.compe.area ? Math.round(i.compe.area).toLocaleString("ko-KR") + "m²" : NA, "num"],
-  ["judges", "심사위원", i => i.compe && i.compe.judges ? `${IC.users} ${i.compe.judges}인` : NA],
+  ["judges", "심사위원", i => i.compe && i.compe.judges ? `<button class="jb" data-j="${esc(i.no)}" title="심사위원 명단 보기">${IC.users} ${i.compe.judges}인</button>` : NA],
   ["org", "발주처", i => esc(i.demand || i.org || "")],
   ["r0", "참가등록 시작", i => { const r = i.compe?.reg || []; return r.length > 1 ? ymd(r[0]) : CHK(i); }],
   ["r1", "참가등록 마감", i => { const v = regEnd(i); return v ? ymd(v) + dbadge(v) : CHK(i); }],
@@ -243,6 +258,36 @@ fetch("../data.json?t=" + Date.now()).then(r => r.json()).then(d => {
     return pa - pb || key(a).localeCompare(key(b)); });
   panels(); drawHead(); draw();
 }).catch(e => document.getElementById("meta").textContent = "불러오지 못했습니다: " + e);
+
+// 심사위원 말풍선
+const tip = document.body.appendChild(Object.assign(document.createElement("div"), { className: "tip", id: "tip" }));
+let tipNo = null;
+function closeTip() { tip.classList.remove("show"); tipNo = null; document.querySelectorAll(".jb.on").forEach(b => b.classList.remove("on")); }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".jb");
+  if (!b) { if (!e.target.closest("#tip")) closeTip(); return; }
+  e.stopPropagation();
+  if (tipNo === b.dataset.j) { closeTip(); return; }
+  closeTip();
+  const i = D.find(x => String(x.no) === b.dataset.j); if (!i) return;
+  const c = i.compe || {}, jl = c.jlist;
+  const li = a => a.map(([n, o]) => `<li><b>${esc(n)}</b><span>${esc(o)}</span></li>`).join("");
+  tip.innerHTML = `<h5>${IC.users} 심사위원 ${c.judges}인</h5>` + (jl
+    ? `<ol>${li(jl.main)}</ol>` + (jl.rsv && jl.rsv.length ? `<div class="rv">예비: ${jl.rsv.map(([n, o]) => esc(n) + (o ? ` (${esc(o)})` : "")).join(", ")}</div>` : "")
+      + `<div class="ft">공고문 심사위원 명단 기준 · <a href="${esc(i.url)}" target="_blank" rel="noopener">원문 보기</a></div>`
+    : `<div style="color:var(--sub);line-height:1.55">공고문에 명단이 표 그림으로 들어 있거나 아직 공개 전이라 이름을 읽지 못했습니다.</div><div class="ft"><a href="${esc(i.url)}" target="_blank" rel="noopener">공고문에서 확인</a></div>`);
+  b.classList.add("on"); tipNo = b.dataset.j;
+  tip.classList.add("show");
+  const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = Math.min(Math.max(8, r.left + window.scrollX - 14), window.scrollX + document.documentElement.clientWidth - w - 8);
+  let up = r.bottom + h + 12 > window.innerHeight && r.top - h - 12 > 0;
+  tip.classList.toggle("up", up);
+  tip.style.left = x + "px";
+  tip.style.top = (up ? r.top + window.scrollY - h - 10 : r.bottom + window.scrollY + 10) + "px";
+  tip.style.setProperty("--ax", Math.max(12, r.left + window.scrollX - x + 10) + "px");
+});
+document.querySelector(".wrap")?.addEventListener("scroll", closeTip);
+window.addEventListener("resize", closeTip);
 </script>
 </body>
 </html>

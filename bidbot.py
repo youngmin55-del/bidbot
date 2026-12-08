@@ -629,7 +629,7 @@ REGION_SHORT = {"서울": "서울", "부산": "부산", "대구": "대구", "인
                 "전남": "전남", "전라남": "전남", "경상북": "경북", "경북": "경북", "경상남": "경남", "경남": "경남", "제주": "제주"}
 
 
-_J_ORG = re.compile(r"(대학교|대학|사무소|건축|센터|공사|공단|연구|엔지니어링|그룹|디자인|플랜|아키텍|파트너스|스튜디오|교육청|광역시|㈜|\(주\)|\(유\)|주식회사|^\S{5,}[청부원소처시도군구]$|기술|공간|랩|LAB|lab|[A-Za-z]{3,})")
+_J_ORG = re.compile(r"(대학교|대학|사무소|건축|센터|공사|공단|연구|엔지니어링|그룹|디자인|플랜|아키텍|파트너스|스튜디오|교육청|광역시|㈜|\(주\)|\(유\)|주식회사|^\S{4,}[청부원소처시도군구]$|기술|공간|랩|LAB|lab|[A-Za-z]{3,})")
 _J_VOC = re.compile(r"^(학계\d?|심사위원|명단|건축계획\S*|전문분야|건축사|교수|위원|비고|본위원|예비\d?|계획|구조|시공|설비|전기|조경|토목|기계|소방|건축계획|건축설계|설계|도시|실무|공무원|위원장|부교수|조교수|전공|분야|자격|공공|민간|외부|내부|기타|일반|전문가)$")
 _J_NAME = re.compile(r"^[가-힣]{2,4}$")
 
@@ -644,18 +644,21 @@ def _j_name_at(tok, i):
 
 
 def _j_org(tok):
+    """소속 글자들과, 같은 칸에 번호 없이 붙어 온 다음 사람 위치"""
     out = []
-    for w in tok:
+    for k, w in enumerate(tok):
         if _J_VOC.match(w) or w in ("·", "-", "위", "원", "예", "비") or re.fullmatch(r"\d+", w):
-            break
+            return " ".join(out).strip(), None
+        if out and _J_ORG.search(out[-1]) and _j_name_at(tok, k)[0]:
+            return " ".join(out).strip(), k
         out.append(w)
-    return " ".join(out).strip()
+    return " ".join(out).strip(), None
 
 
 def parse_judges(text):
     """공고문·지침서의 '심사위원 명단' 표에서 (본위원, 예비위원) 목록을 읽음. 못 읽으면 None"""
     t = re.sub(r"\s+", " ", text)
-    hdr = re.compile(r"(?:연\s*번\s*)?(?:(?:분\s*야|전문\s*분야|구\s*분)\s*)?(성\s*명\s*(?:분\s*야\s*)?소\s*속|소\s*속\s*(?:직\s*위\s*)?성\s*명)((?:\s*(?:직\s*위|전공\s*분야|분\s*야|자\s*격|비\s*고))*)")
+    hdr = re.compile(r"(?:연\s*번\s*)?(?:(?:분\s*야|전문\s*분야|구\s*분)\s*)?((?:성\s*명|이\s*름)\s*(?:분\s*야\s*)?소\s*속|소\s*속\s*(?:직\s*위\s*)?(?:성\s*명|이\s*름))((?:\s*(?:직\s*위|전공\s*분야|분\s*야|자\s*격|비\s*고))*)")
     for m in hdr.finditer(t):
         before = t[max(0, m.start() - 160): m.start()]
         if "심사위원" not in before:
@@ -663,28 +666,30 @@ def parse_judges(text):
         gap = before[before.rfind("심사위원"):]
         if re.search(r"서식|신청서|기피|회피|참여자|외부전문가|기술검토|제출자|확인서|동의", gap):
             continue
-        name_first = m.group(1).replace(" ", "").startswith("성명")
+        name_first = m.group(1).replace(" ", "")[:2] in ("성명", "이름")
         seg = t[m.end(): m.end() + 1200]
         cut = re.search(r"※|【|\[서식|\[별표|<표>|기술\s*검토\s*위원\s*명단|\s\d{1,2}\.\s|\s\d\.\d\s|\s[가-하]\.\s|\s\d\)\s|\s[가-하]\)\s", seg)
         if cut:
             seg = seg[:cut.start()]
         main, rsv = [], []
-        rows = re.split(r"(?:^|\s)(?=(?:\d{1,2}|예\s?비\s?\d?|-)\s+(?!심사)(?:[가-힣(㈜]))", " " + seg)
+        rows = re.split(r"(?:^|\s)(?=(?:\d{1,2}|예\s?비\s?(?:심사\s?)?(?:위원)?\s?\d?|-)\s+(?!심사)(?:[가-힣(㈜]))", " " + seg)
         rows = [r.strip() for r in rows if r.strip()]
         numbered = sum(1 for r in rows if re.match(r"\d{1,2}\s", r)) >= 3
         if numbered:
-            reserve_mode = False
+            reserve_mode, nums = False, []
             for r in rows:
                 tok = r.split()
+                num = None
                 lab = tok[0]
                 if re.match(r"예", lab):
-                    reserve_mode, tok = True, tok[1:] if not re.fullmatch(r"예", lab) else tok[2:]
-                    if tok and re.fullmatch(r"\d", tok[0]):
+                    reserve_mode = True
+                    while tok and re.fullmatch(r"예|비|예비\S*|심사|위원|심사위원|\d", tok[0]):
                         tok = tok[1:]
                 elif lab == "-":
                     reserve_mode, tok = True, tok[1:]
                 elif re.fullmatch(r"\d{1,2}", lab):
                     tok = tok[1:]
+                    num = int(lab)
                 else:
                     continue
                 if "기술검토" in r:
@@ -695,7 +700,12 @@ def parse_judges(text):
                     while k < len(tok) and _J_VOC.match(tok[k]):
                         k += 1
                     nm, j = _j_name_at(tok, k)
-                    org = _j_org(tok[j:]) if nm else ""
+                    org, nxt = _j_org(tok[j:]) if nm else ("", None)
+                    if nm and nxt is not None:          # 번호 없이 붙은 다음 사람(병합된 '예비' 칸 등)은 예비로
+                        nm2, j2 = _j_name_at(tok[j:], nxt)
+                        org2, _ = _j_org(tok[j:][j2:])
+                        if nm2:
+                            rsv.append([nm2, org2])
                 else:
                     nm, org = None, []
                     for k in range(len(tok)):
@@ -710,6 +720,10 @@ def parse_judges(text):
                     org = " ".join(org)
                 if nm:
                     (rsv if rv else main).append([nm, org])
+                    if not rv:
+                        nums.append(num)
+            if nums != list(range(1, len(nums) + 1)):     # 본위원 번호가 1부터 빠짐없이 이어져야 믿음
+                continue
         elif not name_first:                              # 번호 없는 표: 소속 다음에 오는 이름
             parts = re.split(r"□?\s*예비\s*심사\s*위원|예비\s*위원", seg, maxsplit=1)
             for pi, part in enumerate(parts):
@@ -786,14 +800,15 @@ def compe_info(it, now):
             sched = {"reg": reg, "judge": jdg, "result": res, "verified": True}
             break
         area = re.search(r"연\s*면\s*적[^0-9]{0,20}([\d,]+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)", t)
-        jn = [int(x) for x in re.findall(r"심사위원[^0-9\n]{0,25}?(\d{1,2})\s*(?:인|명)", t) if 3 <= int(x) <= 15]
+        jn = [int(x) for x in re.findall(r"(?<!예비)심사\s*위원\s*(?:명단\s*)?[:：(]?\s*(?:총\s*)?(\d{1,2})\s*(?:인|명)|(?:총\s*)?(\d{1,2})\s*(?:인|명)\s*의\s*심사\s*위원", t) for x in [x[0] or x[1]] if 3 <= int(x) <= 15]
+        jn = jn[:1]                                       # 처음 나오는 '심사위원 N인'만
         jlist = None
         for tx in texts:                                  # 심사위원 명단: 인원수와 맞을 때만 표시
             jl = parse_judges(tx)
-            if jl and (not jn or len(jl["main"]) == max(jn)):
+            if jl:
                 jlist = jl
                 break
-        if jlist and not jn:
+        if jlist:                                         # 번호가 이어진 명단 표가 있으면 인원수는 명단 기준
             jn = [len(jlist["main"])]
         info = {
             "area": float(area.group(1).replace(",", "")) if area else None,
