@@ -629,6 +629,109 @@ REGION_SHORT = {"서울": "서울", "부산": "부산", "대구": "대구", "인
                 "전남": "전남", "전라남": "전남", "경상북": "경북", "경북": "경북", "경상남": "경남", "경남": "경남", "제주": "제주"}
 
 
+_J_ORG = re.compile(r"(대학교|대학|사무소|건축|센터|공사|공단|연구|엔지니어링|그룹|디자인|플랜|아키텍|파트너스|스튜디오|교육청|광역시|㈜|\(주\)|\(유\)|주식회사|^\S{5,}[청부원소처시도군구]$|기술|공간|랩|LAB|lab|[A-Za-z]{3,})")
+_J_VOC = re.compile(r"^(학계\d?|심사위원|명단|건축계획\S*|전문분야|건축사|교수|위원|비고|본위원|예비\d?|계획|구조|시공|설비|전기|조경|토목|기계|소방|건축계획|건축설계|설계|도시|실무|공무원|위원장|부교수|조교수|전공|분야|자격|공공|민간|외부|내부|기타|일반|전문가)$")
+_J_NAME = re.compile(r"^[가-힣]{2,4}$")
+
+
+def _j_name_at(tok, i):
+    """tok[i]부터 이름이면 (이름, 다음 위치) — '김 훈'처럼 한 글자씩 끊긴 이름도 처리"""
+    if i < len(tok) and _J_NAME.match(tok[i]) and not _J_VOC.match(tok[i]) and not _J_ORG.search(tok[i]):
+        return tok[i], i + 1
+    if i + 1 < len(tok) and re.fullmatch(r"[가-힣]", tok[i]) and re.fullmatch(r"[가-힣]{1,2}", tok[i + 1]) and tok[i] + tok[i + 1] not in ("위원", "예비", "비고", "학계"):
+        return tok[i] + tok[i + 1], i + 2
+    return None, i
+
+
+def _j_org(tok):
+    out = []
+    for w in tok:
+        if _J_VOC.match(w) or w in ("·", "-", "위", "원", "예", "비") or re.fullmatch(r"\d+", w):
+            break
+        out.append(w)
+    return " ".join(out).strip()
+
+
+def parse_judges(text):
+    """공고문·지침서의 '심사위원 명단' 표에서 (본위원, 예비위원) 목록을 읽음. 못 읽으면 None"""
+    t = re.sub(r"\s+", " ", text)
+    hdr = re.compile(r"(?:연\s*번\s*)?(?:(?:분\s*야|전문\s*분야|구\s*분)\s*)?(성\s*명\s*(?:분\s*야\s*)?소\s*속|소\s*속\s*(?:직\s*위\s*)?성\s*명)((?:\s*(?:직\s*위|전공\s*분야|분\s*야|자\s*격|비\s*고))*)")
+    for m in hdr.finditer(t):
+        before = t[max(0, m.start() - 160): m.start()]
+        if "심사위원" not in before:
+            continue
+        gap = before[before.rfind("심사위원"):]
+        if re.search(r"서식|신청서|기피|회피|참여자|외부전문가|기술검토|제출자|확인서|동의", gap):
+            continue
+        name_first = m.group(1).replace(" ", "").startswith("성명")
+        seg = t[m.end(): m.end() + 1200]
+        cut = re.search(r"※|【|\[서식|\[별표|<표>|기술\s*검토\s*위원\s*명단|\s\d{1,2}\.\s|\s\d\.\d\s|\s[가-하]\.\s|\s\d\)\s|\s[가-하]\)\s", seg)
+        if cut:
+            seg = seg[:cut.start()]
+        main, rsv = [], []
+        rows = re.split(r"(?:^|\s)(?=(?:\d{1,2}|예\s?비\s?\d?|-)\s+(?!심사)(?:[가-힣(㈜]))", " " + seg)
+        rows = [r.strip() for r in rows if r.strip()]
+        numbered = sum(1 for r in rows if re.match(r"\d{1,2}\s", r)) >= 3
+        if numbered:
+            reserve_mode = False
+            for r in rows:
+                tok = r.split()
+                lab = tok[0]
+                if re.match(r"예", lab):
+                    reserve_mode, tok = True, tok[1:] if not re.fullmatch(r"예", lab) else tok[2:]
+                    if tok and re.fullmatch(r"\d", tok[0]):
+                        tok = tok[1:]
+                elif lab == "-":
+                    reserve_mode, tok = True, tok[1:]
+                elif re.fullmatch(r"\d{1,2}", lab):
+                    tok = tok[1:]
+                else:
+                    continue
+                if "기술검토" in r:
+                    continue
+                rv = reserve_mode or bool(re.search(r"예\s?비", " ".join(tok[1:])))
+                if name_first:
+                    k = 0
+                    while k < len(tok) and _J_VOC.match(tok[k]):
+                        k += 1
+                    nm, j = _j_name_at(tok, k)
+                    org = _j_org(tok[j:]) if nm else ""
+                else:
+                    nm, org = None, []
+                    for k in range(len(tok)):
+                        if _J_ORG.search(tok[k]) and not _J_VOC.match(tok[k]):
+                            org.append(tok[k])
+                            continue
+                        if org:
+                            nm, _ = _j_name_at(tok, k)
+                            break
+                        if _J_VOC.match(tok[k]):
+                            continue
+                    org = " ".join(org)
+                if nm:
+                    (rsv if rv else main).append([nm, org])
+        elif not name_first:                              # 번호 없는 표: 소속 다음에 오는 이름
+            parts = re.split(r"□?\s*예비\s*심사\s*위원|예비\s*위원", seg, maxsplit=1)
+            for pi, part in enumerate(parts):
+                part = re.sub(r"(전문\s*분야|분\s*야)?\s*소\s*속\s*성\s*명(\s*비\s*고)?", " ", part)
+                tok, org = part.split(), []
+                k = 0
+                while k < len(tok):
+                    if _J_ORG.search(tok[k]) and not _J_VOC.match(tok[k]):
+                        org.append(tok[k]); k += 1; continue
+                    if org:
+                        nm, k2 = _j_name_at(tok, k)
+                        if nm:
+                            (main if pi == 0 else rsv).append([nm, " ".join(org)])
+                            org, k = [], k2
+                            continue
+                    org = [] if not _J_VOC.match(tok[k]) else org
+                    k += 1
+        if len(main) >= 3:
+            return {"main": main, "rsv": rsv}
+    return None
+
+
 def compe_info(it, now):
     """설계공모 공고문·지침서를 열어 일정·연면적·방식 등을 뽑음 (공고 차수별 한 번, 결과 보관)"""
     no, ord_ = it.get("bidNtceNo", ""), it.get("bidNtceOrd", "000")
@@ -639,13 +742,19 @@ def compe_info(it, now):
         cache = {}
     key = f"{no}-{ord_}"
     info = cache.get(key)
-    if info is None or info.get("v") != 4:
+    if info is None or info.get("v") != 5:
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
         files = [(n, u) for n, u in files if u and re.search(r"\.(pdf|hwpx?)$", n, re.I)]
-        files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if "지침" in f[0] else 2, 0 if f[0].lower().endswith(".pdf") else 1))
+        files.sort(key=lambda f: (0 if "공고" in f[0] else 1 if ("지침" in f[0] or "심사" in f[0]) else 2, 0 if f[0].lower().endswith(".pdf") else 1))
+        seen_stem, uniq = set(), []
+        for n, u in files:                                # 같은 문서의 hwp/pdf 중복은 하나만
+            stem = re.sub(r"\.(pdf|hwpx?)$", "", n, flags=re.I)
+            if stem not in seen_stem:
+                seen_stem.add(stem); uniq.append((n, u))
+        files = uniq
         ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Referer": "https://www.g2b.go.kr/"}
         texts = []
-        for n, u in files[:3]:
+        for n, u in files[:4]:
             try:
                 with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=20) as r:
                     texts.append(re.sub(r"[ \t\r\f\v]+", " ", doc_text(n, r.read())))
@@ -678,15 +787,23 @@ def compe_info(it, now):
             break
         area = re.search(r"연\s*면\s*적[^0-9]{0,20}([\d,]+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)", t)
         jn = [int(x) for x in re.findall(r"심사위원[^0-9\n]{0,25}?(\d{1,2})\s*(?:인|명)", t) if 3 <= int(x) <= 15]
+        jlist = None
+        for tx in texts:                                  # 심사위원 명단: 인원수와 맞을 때만 표시
+            jl = parse_judges(tx)
+            if jl and (not jn or len(jl["main"]) == max(jn)):
+                jlist = jl
+                break
+        if jlist and not jn:
+            jn = [len(jlist["main"])]
         info = {
             "area": float(area.group(1).replace(",", "")) if area else None,
             "reg": sched["reg"], "judge": sched["judge"], "result": sched["result"], "verified": sched["verified"],
             "sub": [official_sub] if official_sub else [],
             "reg_how": _method_after(t, r"참가\s*(?:등록|신청)"),
             "sub_how": _method_after(t, r"(?:작품|설계\s*도서|제안서)\s*(?:접수|제출)"),
-            "judges": max(jn) if jn else None,
+            "judges": max(jn) if jn else None, "jlist": jlist,
             "form": "·".join(w for w in ("패널", "설계설명서", "제안서", "모형", "PPT", "영상") if w in t[:20000]),
-            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 4,
+            "files": len(files), "read": bool(t.strip()), "at": now.strftime("%Y-%m-%d"), "v": 5,
         }
         if info["read"]:
             cache[key] = info
