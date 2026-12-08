@@ -729,5 +729,29 @@
   "presmpt": 45454545.0,
   "rec_price": 45114812,
   "rec_rate": 100.54
+ },
+ "R26BK01882095": {
+  "name": "중곡초 수영장 전면 보수공사 감리용역(용역157)",
+  "org": "서울특별시교육청 서울특별시동부교육지원청",
+  "open": "2026-12-08 15:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882095&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 15577273.0,
+  "rec_price": 15460846,
+  "rec_rate": 100.54
+ },
+ "R26BK01887864": {
+  "name": "부산영상예술고 등 2교(장림여중) 급식실바닥보수 및 기타공사 감리용역(계속비)",
+  "org": "부산광역시교육청 부산광역시서부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887864&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 4220000.0,
+  "rec_price": 4200361,
+  "rec_rate": 100.54,
+  "bsis": 4642000.0,
+  "lower": 90.0
  }
 }
