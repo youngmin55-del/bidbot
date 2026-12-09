@@ -559,7 +559,7 @@
  "R26BK01863655": {
   "name": "대왕중 외 1교(양재고) 화장실개선공사 및 기타공사 건축감리용역",
   "org": "서울특별시교육청 서울특별시강남서초교육지원청",
-  "open": "2026-12-07 19:00:00",
+  "open": "2026-12-09 13:00:00",
   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863655&bidPbancOrd=000",
   "ord": "000",
   "source": "나라장터",
@@ -813,11 +813,29 @@
   "name": "[긴급] 건식화재 소화시험장 건립 사업 건축·전기 감리 용역",
   "org": "호서대학교 산학협력단",
   "open": "2026-12-15 11:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887238&bidPbancOrd=000",
-  "ord": "000",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887238&bidPbancOrd=001",
+  "ord": "001",
   "source": "나라장터",
   "presmpt": 54545455.0,
-  "rec_price": 54358547,
-  "rec_rate": 100.95
+  "rec_price": 54417779,
+  "rec_rate": 101.06
+ },
+ "R26BK01888061": {
+  "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
+  "org": "한국농어촌공사 충남지역본부",
+  "open": "2027-01-11 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 117590909.0
+ },
+ "R26BK01889665": {
+  "name": "맛뜰무안 먹거리 통합플랫폼 구축사업 건축 설계공모 공고",
+  "org": "전남광주통합특별시 무안군",
+  "open": "2027-01-22 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01889665&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 270502727.0
  }
 }
