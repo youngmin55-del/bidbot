@@ -820,14 +820,34 @@
   "rec_price": 54417779,
   "rec_rate": 101.06
  },
- "R26BK01888061": {
-  "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
-  "org": "한국농어촌공사 충남지역본부",
-  "open": "2027-01-11 17:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
+ "R26BK01890291": {
+  "name": "통일전망타워(4층) 휴게 및 전시공간 리모델링 기본 및 실시설계용역",
+  "org": "강원특별자치도 고성군",
+  "open": "2026-12-09 12:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01890291&bidPbancOrd=000",
   "ord": "000",
   "source": "나라장터",
-  "presmpt": 117590909.0
+  "presmpt": 44300000.0,
+  "rec_price": 43942656,
+  "rec_rate": 100.48
+ },
+ "R26BK01889152": {
+  "name": "2026년 공공건축물 리뉴얼 지원 및 관리",
+  "org": "국토교통부",
+  "open": "2026-12-22 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01889152&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 218181818.0
+ },
+ "R26BK01890839": {
+  "name": "건축기획 업무 혁신을 위한 디지털 기술 활용방안 수립",
+  "org": "서울특별시",
+  "open": "2026-12-22 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01890839&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 60000000.0
  },
  "R26BK01889665": {
   "name": "맛뜰무안 먹거리 통합플랫폼 구축사업 건축 설계공모 공고",
@@ -837,5 +857,14 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 270502727.0
+ },
+ "R26BK01888061": {
+  "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
+  "org": "한국농어촌공사 충남지역본부",
+  "open": "2027-01-11 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 117590909.0
  }
 }
