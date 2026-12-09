@@ -66,21 +66,25 @@ class Api:
         url = f"{base}/{op}?" + urllib.parse.urlencode(q)
         where = f"{base}/{op}"
         req = urllib.request.Request(url, headers={"User-Agent": "g2b-bidbot/1.0"})
-        for attempt in range(2):
+        waits = (5, 15, 30)                     # 조달청 서버가 잠깐 느려질 때: 최대 4번, 점점 길게 기다림
+        for attempt in range(len(waits) + 1):
+            last = attempt == len(waits)
             try:
-                with urllib.request.urlopen(req, timeout=20) as r:
+                with urllib.request.urlopen(req, timeout=40) as r:
                     raw = r.read().decode("utf-8", "replace")
                 self.calls += 1
                 break
             except urllib.error.HTTPError as e:  # 서버가 보낸 거절 사유를 그대로 남김
                 body = e.read().decode("utf-8", "replace").strip().replace("\n", " ")
-                if e.code < 500 or attempt == 1:
+                if e.code < 500 or last:
                     raise RuntimeError(f"HTTP {e.code} {e.reason} | {where} | {body[:200] or '(본문 없음)'}")
-                time.sleep(3)
-            except Exception as e:  # 일시 장애는 한 번 더
-                if attempt == 1:
+                print(f"[{self.label}] HTTP {e.code} → {waits[attempt]}초 뒤 다시 시도 ({attempt + 2}/{len(waits) + 1})")
+                time.sleep(waits[attempt])
+            except Exception as e:  # 일시 장애(시간 초과·연결 끊김)는 다시 시도
+                if last:
                     raise RuntimeError(f"{type(e).__name__}: {e} | {where}")
-                time.sleep(3)
+                print(f"[{self.label}] {type(e).__name__} → {waits[attempt]}초 뒤 다시 시도 ({attempt + 2}/{len(waits) + 1})")
+                time.sleep(waits[attempt])
         if raw.lstrip().startswith("<"):
             raise RuntimeError(f"API 오류 응답(XML): {raw[:300]} | {where}")
         data = json.loads(raw)
@@ -905,9 +909,17 @@ def doc_check(items, now):
 
 def collect(api, now, stats):
     days = min(int(CFG["lookback_days"]), 7)
-    raw = []
+    raw, failed = [], []
     for b, e in windows(now, days):
-        raw += fetch_range(api, OP_LIST, {"inqryDiv": 1}, b, e)
+        try:
+            raw += fetch_range(api, OP_LIST, {"inqryDiv": 1}, b, e)
+        except Exception as ex:          # 일부 기간만 실패하면 나머지는 살림(그 기간 공고는 어제 목록에서 이어받음)
+            if "조달청 오류" in str(ex) or "API 오류" in str(ex):
+                raise
+            failed.append(str(ex))
+            print(f"::warning::[입찰공고] {b}~{e} 조회 실패, 나머지 기간은 계속: {str(ex)[:160]}")
+    if failed and not raw:
+        raise RuntimeError(failed[0])
     # 같은 공고번호는 최신 차수만
     latest = {}
     for it in raw:
