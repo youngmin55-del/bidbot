@@ -727,8 +727,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 45454545.0,
-  "rec_price": 45087888,
-  "rec_rate": 100.48
+  "rec_price": 45114812,
+  "rec_rate": 100.54
  },
  "R26BK01882095": {
   "name": "중곡초 수영장 전면 보수공사 감리용역(용역157)",
@@ -749,8 +749,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 4220000.0,
-  "rec_price": 4197854,
-  "rec_rate": 100.48,
+  "rec_price": 4200361,
+  "rec_rate": 100.54,
   "bsis": 4642000.0,
   "lower": 90.0
  },
@@ -928,5 +928,122 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 206228182.0
+ },
+ "R26BK01897101": {
+  "name": "서울중마초 교사동 내진보강 기술감리용역",
+  "org": "서울특별시교육청 서울특별시성동광진교육지원청",
+  "open": "2026-12-11 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897101&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 9337273.0,
+  "rec_price": 9267485,
+  "rec_rate": 100.54
+ },
+ "R26BK01897115": {
+  "name": "마장중 체육관 전면보수 및 다목적강당동 화장실개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시성동광진교육지원청",
+  "open": "2026-12-11 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897115&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 16653636.0,
+  "rec_price": 16529165,
+  "rec_rate": 100.54
+ },
+ "R26BK01894249": {
+  "name": " 청암면 기초생활거점조성사업 건강체육관 세부설계(변경분) 용역",
+  "org": "한국농어촌공사 경남지역본부 하동남해지사",
+  "open": "2026-12-11 19:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01894249&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 11835455.0,
+  "rec_price": 11724796,
+  "rec_rate": 100.35
+ },
+ "R26BK01897301": {
+  "name": "서울광희초 외2교(서울남산초, 성동공고) 급식실 환기개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897301&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14229090.0,
+  "rec_price": 14122741,
+  "rec_rate": 100.54
+ },
+ "R26BK01897286": {
+  "name": "서울용산초 내진보강 및 기타공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897286&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14043636.0,
+  "rec_price": 13938673,
+  "rec_rate": 100.54
+ },
+ "R26BK01897276": {
+  "name": "서울매동초 외1교(서울과학고) 급식실 환기개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897276&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 9486364.0,
+  "rec_price": 9415462,
+  "rec_rate": 100.54
+ },
+ "R26BK01897298": {
+  "name": "남정초 외2교(용강중, 성동글로벌경영고) 급식실 환기개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897298&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14229090.0,
+  "rec_price": 14122741,
+  "rec_rate": 100.54
+ },
+ "R26BK01897304": {
+  "name": "서울용암초 외2교(선린중, 경복고) 급식실 환기개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897304&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 14229090.0,
+  "rec_price": 14122741,
+  "rec_rate": 100.54
+ },
+ "R26BK01897294": {
+  "name": "덕수중 외 1교(서울봉래초) 샌드위치패널해소 및 기타공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-14 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897294&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 40677272.0,
+  "rec_price": 40373245,
+  "rec_rate": 100.54
+ },
+ "R26BK01893699": {
+  "name": "(가칭)내곡4초등학교 신축공사 설계공모",
+  "org": "충청북도교육청",
+  "open": "2027-03-10 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01893699&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 1563137273.0
+ },
+ "R26BK01896084": {
+  "name": "일자리연계형 공공임대주택 건립사업 기본 및 실시설계 용역(일반설계 공모)",
+  "org": "경상북도 고령군",
+  "open": "2027-03-16 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01896084&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 290000000.0
  }
 }
