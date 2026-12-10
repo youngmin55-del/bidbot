@@ -1,13 +1,13 @@
 {
  "meta": {
-  "updated": "2026-12-10 07:47",
-  "scanned": 6754,
+  "updated": "2026-12-10 09:43",
+  "scanned": 6718,
   "count": 24,
-  "new": 5,
+  "new": 6,
   "region": "부산",
-  "calls": 481,
+  "calls": 475,
   "error": null,
-  "stats_n": 6949,
+  "stats_n": 6953,
   "stats_error": null,
   "groups": {
    "철도": 0,
@@ -82,8 +82,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 2610,
-     "wins": 438,
+     "n": 2629,
+     "wins": 440,
      "basis": "지자체·교육청 낙찰결과",
      "q1": 100.48,
      "q3": 100.48,
@@ -158,8 +158,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 2610,
-     "wins": 438,
+     "n": 2629,
+     "wins": 440,
      "basis": "지자체·교육청 낙찰결과",
      "q1": 100.48,
      "q3": 100.48,
@@ -234,8 +234,8 @@
     },
     "recommend": {
      "rate": 100.57,
-     "n": 636,
-     "wins": 112,
+     "n": 640,
+     "wins": 114,
      "basis": "국가기관 낙찰결과",
      "q1": 100.57,
      "q3": 100.57,
@@ -248,6 +248,82 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01881796&bidPbancOrd=000",
    "first_seen": "2026-12-05",
    "new": false
+  },
+  {
+   "no": "R26BK01888936",
+   "ord": "000",
+   "name": "진주시 보건소 신청사 건립사업 설계의도 구현 용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경상남도 진주시 보건소",
+   "demand": "경상남도 진주시 보건소",
+   "posted": "2026-12-10 09:43:38",
+   "close": "2026-12-10 12:00:00",
+   "open": "2026-12-10 13:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-10 09:50",
+    "bidClseDt": "2026-12-10 12:00:00",
+    "opengDt": "2026-12-10 13:00:00"
+   },
+   "reg_close": "2026-12-10 09:50",
+   "presmpt": 88600909.0,
+   "budget": 97461000.0,
+   "bsis": 97461000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 87029043
+     },
+     {
+      "rate": 100.0,
+      "price": 87466375
+     },
+     {
+      "rate": 100.5,
+      "price": 87903707
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 85717047
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 89215702
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 2629,
+     "wins": 440,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 87886214
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888936&bidPbancOrd=000",
+   "first_seen": "2026-12-10",
+   "new": true
   },
   {
    "no": "SCL0013",
@@ -495,8 +571,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 2610,
-     "wins": 438,
+     "n": 2629,
+     "wins": 440,
      "basis": "지자체·교육청 낙찰결과",
      "q1": 100.48,
      "q3": 100.48,
@@ -508,6 +584,50 @@
    "license": "건축사사무소/4817",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887864&bidPbancOrd=000",
    "first_seen": "2026-12-08",
+   "new": false
+  },
+  {
+   "no": "R26BK01893081",
+   "ord": "000",
+   "name": " 「해운대도서관 임대형 민간투자사업(BTL) 관리이행계획 수립」 중 기술적검토 및 비용추정",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "재단법인 부산연구원",
+   "demand": "재단법인 부산연구원",
+   "posted": "2026-12-09 17:43:33",
+   "close": "2026-12-17 10:00:00",
+   "open": "2026-12-17 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-16 18:00",
+    "bidClseDt": "2026-12-17 10:00:00",
+    "opengDt": "2026-12-17 11:00:00"
+   },
+   "reg_close": "2026-12-16 18:00",
+   "presmpt": 22727273.0,
+   "budget": 25000000.0,
+   "bsis": 25000000.0,
+   "bsis_est": false,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "건축사 단독 투찰 가능 ((없음)공동수급불허)"
+   },
+   "compe": null,
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "학술.연구용역/1169",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01878566&bidPbancOrd=000",
+   "first_seen": "2026-12-04",
    "new": false
   },
   {
@@ -571,8 +691,8 @@
     },
     "recommend": {
      "rate": 100.57,
-     "n": 636,
-     "wins": 112,
+     "n": 640,
+     "wins": 114,
      "basis": "국가기관 낙찰결과",
      "q1": 100.57,
      "q3": 100.57,
@@ -691,8 +811,8 @@
     },
     "recommend": {
      "rate": 100.48,
-     "n": 2610,
-     "wins": 438,
+     "n": 2629,
+     "wins": 440,
      "basis": "지자체·교육청 낙찰결과",
      "q1": 100.48,
      "q3": 100.48,
@@ -907,6 +1027,244 @@
    "new": false
   },
   {
+   "no": "R26BK01892114",
+   "ord": "000",
+   "name": "영광군 군서면 기초생활거점조성사업 실시설계용역 제안공모",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 전남지역본부 영광지사",
+   "demand": "한국농어촌공사 전남지역본부 영광지사",
+   "posted": "2026-12-09 15:18:12",
+   "close": "",
+   "open": "2027-01-13 17:00:00",
+   "dates": {
+    "dcmtgOprtnDt": "2026-12-23 10:00:00",
+    "opengDt": "2027-01-13 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 137636364.0,
+   "budget": 151400000.0,
+   "bsis": 151400000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "공동",
+    "fields": [
+     "소방"
+    ],
+    "note": "공고문에 소방 분야 공동수급 조건"
+   },
+   "compe": {
+    "area": 600.0,
+    "reg": [],
+    "judge": null,
+    "result": null,
+    "verified": false,
+    "sub": [
+     "2027-01-13"
+    ],
+    "reg_how": "",
+    "sub_how": "방문",
+    "judges": 7,
+    "jlist": null,
+    "form": "제안서",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-10",
+    "v": 6,
+    "type": "제안",
+    "scope": "",
+    "cats": [],
+    "area_code": ""
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01892114&bidPbancOrd=000",
+   "first_seen": "2026-12-10",
+   "new": true
+  },
+  {
+   "no": "R26BK01891665",
+   "ord": "000",
+   "name": "두루 교육지원센터 조성사업 설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "부산광역시 사상구",
+   "demand": "부산광역시 사상구",
+   "posted": "2026-12-09 14:02:10",
+   "close": "",
+   "open": "2027-03-11 18:00:00",
+   "dates": {
+    "opengDt": "2027-03-11 18:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 206228182.0,
+   "budget": 226851000.0,
+   "bsis": 226851000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 921.0,
+    "reg": [
+     "2026-12-15"
+    ],
+    "judge": "2027-03-12",
+    "result": "2027-04-06",
+    "verified": true,
+    "sub": [
+     "2027-03-11"
+    ],
+    "reg_how": "",
+    "sub_how": "",
+    "judges": null,
+    "jlist": null,
+    "form": "설계설명서·모형·영상",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-10",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [
+     "교육/연구"
+    ],
+    "area_code": "부산"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891665&bidPbancOrd=000",
+   "first_seen": "2026-12-10",
+   "new": true
+  },
+  {
+   "no": "R26BK01876039",
+   "ord": "000",
+   "name": "(가칭)에코1고등학교 교사신축 건축설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "부산광역시교육청",
+   "demand": "부산광역시교육청",
+   "posted": "2026-12-03 10:42:55",
+   "close": "",
+   "open": "2027-02-10 16:00:00",
+   "dates": {
+    "opengDt": "2027-02-10 16:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 1153903873.0,
+   "budget": 1269294260.0,
+   "bsis": 1269294260.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 17192.0,
+    "reg": [],
+    "judge": null,
+    "result": null,
+    "verified": false,
+    "sub": [
+     "2027-02-10"
+    ],
+    "reg_how": "",
+    "sub_how": "나라장터",
+    "judges": 5,
+    "jlist": {
+     "main": [
+      [
+       "김훈",
+       "경북대학교"
+      ],
+      [
+       "김유진",
+       "순천대학교"
+      ],
+      [
+       "정웅식",
+       "㈜온건축사사무소"
+      ],
+      [
+       "조호제",
+       "라라호호건축사사무소"
+      ],
+      [
+       "김효영",
+       "김효영건축사사무소"
+      ]
+     ],
+     "rsv": [
+      [
+       "이태영",
+       "인천대학교"
+      ],
+      [
+       "박문학",
+       "파크이즈공간 건축사사무소"
+      ],
+      [
+       "설계공모",
+       "건축"
+      ]
+     ]
+    },
+    "form": "설계설명서·제안서",
+    "files": 2,
+    "read": true,
+    "at": "2026-12-09",
+    "v": 6,
+    "type": "일반",
+    "scope": "신축",
+    "cats": [
+     "교육/연구"
+    ],
+    "area_code": "부산"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 81.995,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876039&bidPbancOrd=000",
+   "first_seen": "2026-12-04",
+   "new": false
+  },
+  {
    "no": "R26BK01882839",
    "ord": "000",
    "name": "어룡동 복합청사 건립 사업 건축 설계(공모)(2단계)",
@@ -1022,290 +1380,6 @@
    "new": false
   },
   {
-   "no": "R26BK01882636",
-   "ord": "000",
-   "name": "화성소방서 마도119안전센터 신축 설계공모",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "경기도 소방재난본부",
-   "demand": "경기도 소방재난본부",
-   "posted": "2026-12-07 09:05:10",
-   "close": "",
-   "open": "2027-02-11 17:00:00",
-   "dates": {
-    "opengDt": "2027-02-11 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 340576364.0,
-   "budget": 374634000.0,
-   "bsis": 374634000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "전기",
-     "통신",
-     "소방"
-    ],
-    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 1496.0,
-    "reg": [
-     "2026-12-14",
-     "2026-12-15"
-    ],
-    "judge": "2027-02-23",
-    "result": "2027-02-26",
-    "verified": true,
-    "sub": [
-     "2027-02-11"
-    ],
-    "reg_how": "나라장터",
-    "sub_how": "",
-    "judges": 7,
-    "jlist": {
-     "main": [
-      [
-       "권경남",
-       "수원대학교"
-      ],
-      [
-       "나승현",
-       "소오플랜 건축사사무소(주)"
-      ],
-      [
-       "박민수",
-       "경기도 공공건설지원센터"
-      ],
-      [
-       "한민",
-       "한민 건축사사무소"
-      ],
-      [
-       "이경희",
-       "리삭 건축사사무소"
-      ],
-      [
-       "한지형",
-       "아주대학교"
-      ],
-      [
-       "홍경구",
-       "단국대학교"
-      ]
-     ],
-     "rsv": [
-      [
-       "이길주",
-       "유민건축사사무소"
-      ]
-     ]
-    },
-    "form": "",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "신축",
-    "cats": [
-     "행정/업무"
-    ],
-    "area_code": "경기"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882636&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
-   "new": false
-  },
-  {
-   "no": "R26BK01880425",
-   "ord": "001",
-   "name": "국가식품클러스터 근로자 기숙사 건립 설계공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "전북특별자치도 익산시",
-   "demand": "전북특별자치도 익산시",
-   "posted": "2026-12-04 14:46:40",
-   "close": "",
-   "open": "2027-01-20 17:00:00",
-   "dates": {
-    "opengDt": "2027-01-20 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 745320000.0,
-   "budget": 819852000.0,
-   "bsis": 819852000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "통신",
-     "기계설비",
-     "전기"
-    ],
-    "note": "공고문에 통신·기계설비·전기 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 3343.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-20"
-    ],
-    "reg_how": "웹사이트",
-    "sub_how": "",
-    "judges": 7,
-    "jlist": {
-     "main": [
-      [
-       "안종훈",
-       "한경국립대학교"
-      ],
-      [
-       "이승우",
-       "경북대학교"
-      ],
-      [
-       "정금호",
-       "전남대학교"
-      ],
-      [
-       "최준호",
-       "국립부경대학교"
-      ],
-      [
-       "이현건",
-       "서원종합건축사사무소"
-      ],
-      [
-       "이현석",
-       "(주)공간종합건축사사무소"
-      ],
-      [
-       "정현수",
-       "(주)신화엔지니어링종합건축사사무소"
-      ]
-     ],
-     "rsv": [
-      [
-       "최재규",
-       "동서울대학교"
-      ]
-     ]
-    },
-    "form": "설계설명서·제안서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "신축",
-    "cats": [
-     "주거"
-    ],
-    "area_code": "전북"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01880425&bidPbancOrd=001",
-   "first_seen": "2026-12-05",
-   "new": false
-  },
-  {
-   "no": "R26BK01892114",
-   "ord": "000",
-   "name": "영광군 군서면 기초생활거점조성사업 실시설계용역 제안공모",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "한국농어촌공사 전남지역본부 영광지사",
-   "demand": "한국농어촌공사 전남지역본부 영광지사",
-   "posted": "2026-12-09 15:18:12",
-   "close": "",
-   "open": "2027-01-13 17:00:00",
-   "dates": {
-    "dcmtgOprtnDt": "2026-12-23 10:00:00",
-    "opengDt": "2027-01-13 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 137636364.0,
-   "budget": 151400000.0,
-   "bsis": 151400000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "소방"
-    ],
-    "note": "공고문에 소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 600.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-13"
-    ],
-    "reg_how": "",
-    "sub_how": "방문",
-    "judges": 7,
-    "jlist": null,
-    "form": "제안서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-10",
-    "v": 6,
-    "type": "제안",
-    "scope": "",
-    "cats": [],
-    "area_code": ""
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01892114&bidPbancOrd=000",
-   "first_seen": "2026-12-10",
-   "new": true
-  },
-  {
    "no": "R26BK01889665",
    "ord": "000",
    "name": "맛뜰무안 먹거리 통합플랫폼 구축사업 건축 설계공모 공고",
@@ -1419,243 +1493,6 @@
    "new": false
   },
   {
-   "no": "R26BK01891665",
-   "ord": "000",
-   "name": "두루 교육지원센터 조성사업 설계공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "부산광역시 사상구",
-   "demand": "부산광역시 사상구",
-   "posted": "2026-12-09 14:02:10",
-   "close": "",
-   "open": "2027-03-11 18:00:00",
-   "dates": {
-    "opengDt": "2027-03-11 18:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 206228182.0,
-   "budget": 226851000.0,
-   "bsis": 226851000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 921.0,
-    "reg": [
-     "2026-12-15"
-    ],
-    "judge": "2027-03-12",
-    "result": "2027-04-06",
-    "verified": true,
-    "sub": [
-     "2027-03-11"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": null,
-    "jlist": null,
-    "form": "설계설명서·모형·영상",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-10",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [
-     "교육/연구"
-    ],
-    "area_code": "부산"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": true,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891665&bidPbancOrd=000",
-   "first_seen": "2026-12-10",
-   "new": true
-  },
-  {
-   "no": "R26BK01888061",
-   "ord": "000",
-   "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "한국농어촌공사 충남지역본부",
-   "demand": "한국농어촌공사 충남지역본부",
-   "posted": "2026-12-08 15:29:11",
-   "close": "",
-   "open": "2027-01-11 17:00:00",
-   "dates": {
-    "dcmtgOprtnDt": "2026-12-16 15:00:00",
-    "opengDt": "2027-01-11 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 117590909.0,
-   "budget": 129350000.0,
-   "bsis": 129350000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "전기",
-     "통신",
-     "소방"
-    ],
-    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": null,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-11"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": 9,
-    "jlist": null,
-    "form": "패널·설계설명서·제안서",
-    "files": 4,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [],
-    "area_code": ""
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
-   "first_seen": "2026-12-09",
-   "new": false
-  },
-  {
-   "no": "R26BK01871870",
-   "ord": "000",
-   "name": "세류3동 행정복지센터 건립 설계공모 공고",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 수원시 권선구",
-   "demand": "경기도 수원시 권선구",
-   "posted": "2026-12-03 09:00:41",
-   "close": "",
-   "open": "2027-01-22 15:00:00",
-   "dates": {
-    "opengDt": "2027-01-22 15:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 619227273.0,
-   "budget": 681150000.0,
-   "bsis": 681150000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 2910.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-22"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "강경하",
-       "한국폴리텍대학교"
-      ],
-      [
-       "강영주",
-       "건축사사무소 마온"
-      ],
-      [
-       "박성식",
-       "㈜다온건축사사무소"
-      ],
-      [
-       "이석",
-       "경희대학교"
-      ],
-      [
-       "이정록",
-       "㈜자명엔지니어링건축사사무소"
-      ]
-     ],
-     "rsv": [
-      [
-       "권세훈",
-       "대림대학교"
-      ],
-      [
-       "김민영",
-       "건축사사무소아림"
-      ]
-     ]
-    },
-    "form": "설계설명서·영상",
-    "files": 2,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "신축",
-    "cats": [
-     "행정/업무",
-     "의료/복지"
-    ],
-    "area_code": "경기"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 87.495,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01871870&bidPbancOrd=000",
-   "first_seen": "2026-12-04",
-   "new": false
-  },
-  {
    "no": "R26BK01883980",
    "ord": "000",
    "name": "태백산국립공원 탐방안내소 신축 설계 용역 공모",
@@ -1759,106 +1596,289 @@
    "new": false
   },
   {
-   "no": "R26BK01876039",
-   "ord": "000",
-   "name": "(가칭)에코1고등학교 교사신축 건축설계공모",
+   "no": "R26BK01880425",
+   "ord": "001",
+   "name": "국가식품클러스터 근로자 기숙사 건립 설계공모",
    "cat": "설계",
    "group": "지자체·교육청",
    "source": "나라장터",
-   "org": "부산광역시교육청",
-   "demand": "부산광역시교육청",
-   "posted": "2026-12-03 10:42:55",
+   "org": "전북특별자치도 익산시",
+   "demand": "전북특별자치도 익산시",
+   "posted": "2026-12-04 14:46:40",
    "close": "",
-   "open": "2027-02-10 16:00:00",
+   "open": "2027-01-20 17:00:00",
    "dates": {
-    "opengDt": "2027-02-10 16:00:00"
+    "opengDt": "2027-01-20 17:00:00"
    },
    "reg_close": "",
-   "presmpt": 1153903873.0,
-   "budget": 1269294260.0,
-   "bsis": 1269294260.0,
+   "presmpt": 745320000.0,
+   "budget": 819852000.0,
+   "bsis": 819852000.0,
    "bsis_est": true,
    "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+    "type": "공동",
+    "fields": [
+     "통신",
+     "기계설비",
+     "전기"
+    ],
+    "note": "공고문에 통신·기계설비·전기 분야 공동수급 조건"
    },
    "compe": {
-    "area": 17192.0,
+    "area": 3343.0,
     "reg": [],
     "judge": null,
     "result": null,
     "verified": false,
     "sub": [
-     "2027-02-10"
+     "2027-01-20"
     ],
-    "reg_how": "",
-    "sub_how": "나라장터",
-    "judges": 5,
+    "reg_how": "웹사이트",
+    "sub_how": "",
+    "judges": 7,
     "jlist": {
      "main": [
       [
-       "김훈",
+       "안종훈",
+       "한경국립대학교"
+      ],
+      [
+       "이승우",
        "경북대학교"
       ],
       [
-       "김유진",
-       "순천대학교"
+       "정금호",
+       "전남대학교"
       ],
       [
-       "정웅식",
-       "㈜온건축사사무소"
+       "최준호",
+       "국립부경대학교"
       ],
       [
-       "조호제",
-       "라라호호건축사사무소"
+       "이현건",
+       "서원종합건축사사무소"
       ],
       [
-       "김효영",
-       "김효영건축사사무소"
+       "이현석",
+       "(주)공간종합건축사사무소"
+      ],
+      [
+       "정현수",
+       "(주)신화엔지니어링종합건축사사무소"
       ]
      ],
      "rsv": [
       [
-       "이태영",
-       "인천대학교"
-      ],
-      [
-       "박문학",
-       "파크이즈공간 건축사사무소"
-      ],
-      [
-       "설계공모",
-       "건축"
+       "최재규",
+       "동서울대학교"
       ]
      ]
     },
     "form": "설계설명서·제안서",
-    "files": 2,
+    "files": 3,
     "read": true,
     "at": "2026-12-09",
     "v": 6,
     "type": "일반",
     "scope": "신축",
     "cats": [
-     "교육/연구"
+     "주거"
     ],
-    "area_code": "부산"
+    "area_code": "전북"
    },
    "range": [
     -2.0,
     2.0
    ],
-   "lower": 81.995,
+   "lower": 87.495,
    "lower_src": "기준표",
    "method": "설계공모",
    "price_based": false,
    "prices": null,
    "region": "전국",
-   "local": true,
+   "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876039&bidPbancOrd=000",
-   "first_seen": "2026-12-04",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01880425&bidPbancOrd=001",
+   "first_seen": "2026-12-05",
+   "new": false
+  },
+  {
+   "no": "R26BK01882636",
+   "ord": "000",
+   "name": "화성소방서 마도119안전센터 신축 설계공모",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "경기도 소방재난본부",
+   "demand": "경기도 소방재난본부",
+   "posted": "2026-12-07 09:05:10",
+   "close": "",
+   "open": "2027-02-11 17:00:00",
+   "dates": {
+    "opengDt": "2027-02-11 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 340576364.0,
+   "budget": 374634000.0,
+   "bsis": 374634000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "공동",
+    "fields": [
+     "전기",
+     "통신",
+     "소방"
+    ],
+    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
+   },
+   "compe": {
+    "area": 1496.0,
+    "reg": [
+     "2026-12-14",
+     "2026-12-15"
+    ],
+    "judge": "2027-02-23",
+    "result": "2027-02-26",
+    "verified": true,
+    "sub": [
+     "2027-02-11"
+    ],
+    "reg_how": "나라장터",
+    "sub_how": "",
+    "judges": 7,
+    "jlist": {
+     "main": [
+      [
+       "권경남",
+       "수원대학교"
+      ],
+      [
+       "나승현",
+       "소오플랜 건축사사무소(주)"
+      ],
+      [
+       "박민수",
+       "경기도 공공건설지원센터"
+      ],
+      [
+       "한민",
+       "한민 건축사사무소"
+      ],
+      [
+       "이경희",
+       "리삭 건축사사무소"
+      ],
+      [
+       "한지형",
+       "아주대학교"
+      ],
+      [
+       "홍경구",
+       "단국대학교"
+      ]
+     ],
+     "rsv": [
+      [
+       "이길주",
+       "유민건축사사무소"
+      ]
+     ]
+    },
+    "form": "",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-09",
+    "v": 6,
+    "type": "일반",
+    "scope": "신축",
+    "cats": [
+     "행정/업무"
+    ],
+    "area_code": "경기"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882636&bidPbancOrd=000",
+   "first_seen": "2026-12-08",
+   "new": false
+  },
+  {
+   "no": "R26BK01888061",
+   "ord": "000",
+   "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 충남지역본부",
+   "demand": "한국농어촌공사 충남지역본부",
+   "posted": "2026-12-08 15:29:11",
+   "close": "",
+   "open": "2027-01-11 17:00:00",
+   "dates": {
+    "dcmtgOprtnDt": "2026-12-16 15:00:00",
+    "opengDt": "2027-01-11 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 117590909.0,
+   "budget": 129350000.0,
+   "bsis": 129350000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "공동",
+    "fields": [
+     "전기",
+     "통신",
+     "소방"
+    ],
+    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
+   },
+   "compe": {
+    "area": null,
+    "reg": [],
+    "judge": null,
+    "result": null,
+    "verified": false,
+    "sub": [
+     "2027-01-11"
+    ],
+    "reg_how": "",
+    "sub_how": "",
+    "judges": 9,
+    "jlist": null,
+    "form": "패널·설계설명서·제안서",
+    "files": 4,
+    "read": true,
+    "at": "2026-12-09",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [],
+    "area_code": ""
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
+   "first_seen": "2026-12-09",
    "new": false
   }
  ],
@@ -2058,6 +2078,7 @@
   "R26BK01889665": "2026-12-09",
   "R26BK01888061": "2026-12-09",
   "R26BK01892116": "2026-12-10",
+  "R26BK01888936": "2026-12-10",
   "R26BK01893081": "2026-12-10",
   "R26BK01892465": "2026-12-10",
   "R26BK01892114": "2026-12-10",
