@@ -853,8 +853,8 @@
   "name": "맛뜰무안 먹거리 통합플랫폼 구축사업 건축 설계공모 공고",
   "org": "전남광주통합특별시 무안군",
   "open": "2027-01-22 18:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01889665&bidPbancOrd=000",
-  "ord": "000",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01889665&bidPbancOrd=001",
+  "ord": "001",
   "source": "나라장터",
   "presmpt": 270502727.0
  },
@@ -1045,5 +1045,95 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 290000000.0
+ },
+ "R26BK01898490": {
+  "name": "(장기계속비)대전버드내초 교사동 내진보강 및 기타공사 구조감리용역",
+  "org": "대전광역시교육청 대전광역시동부교육지원청",
+  "open": "2026-12-14 12:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898490&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 13953637.0,
+  "rec_price": 13849345,
+  "rec_rate": 100.54
+ },
+ "R26BK01899831": {
+  "name": "광장중학교 급식실 전면개선공사 호나기설비 감리용역",
+  "org": "서울특별시교육청 서울특별시성동광진교육지원청",
+  "open": "2026-12-14 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01899831&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 6323636.0,
+  "rec_price": 6276373,
+  "rec_rate": 100.54
+ },
+ "R26BK01898123": {
+  "name": "2027년 건축·설비설계실 구조해석 프로그램(MIDAS GEN) 연간사용",
+  "org": "한국지역난방기술주식회사",
+  "open": "2026-12-15 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898123&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 11200000.0,
+  "rec_price": 11161622,
+  "rec_rate": 100.95
+ },
+ "R26BK01898388": {
+  "name": "화명중학교 장애인승강기실 증축공사 감리용역",
+  "org": "부산광역시교육청 부산광역시북부교육지원청",
+  "open": "2026-12-17 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898388&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 2490000.0,
+  "rec_price": 2478412,
+  "rec_rate": 100.54,
+  "bsis": 2739000.0,
+  "lower": 90.0
+ },
+ "R26BK01898262": {
+  "name": "청사이전 대상시설 실시설계용역",
+  "org": "해양수산부 목포지방해양수산청 진도항행정보시설사무소",
+  "open": "2026-12-17 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898262&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 31818182.0,
+  "rec_price": 31611779,
+  "rec_rate": 100.64,
+  "bsis": 35000000.0,
+  "lower": 89.745
+ },
+ "R26BK01898795": {
+  "name": "「해운대도서관 임대형 민간투자사업(BTL) 관리이행계획 수립」 중 기술적검토 및 비용추정",
+  "org": "재단법인 부산연구원",
+  "open": "2026-12-21 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898795&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 22727273.0,
+  "rec_price": 22140800,
+  "rec_rate": 100.64,
+  "bsis": 25000000.0,
+  "lower": 88.0
+ },
+ "R26BK01897947": {
+  "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
+  "org": "경기도 수원시",
+  "open": "2026-12-22 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897947&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 90909091.0
+ },
+ "R26BK01897569": {
+  "name": "애월항 여객터미널 조성사업 건축 설계공모",
+  "org": "제주특별자치도",
+  "open": "2027-02-11 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897569&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 409090909.0
  }
 }
