@@ -1136,17 +1136,6 @@
   "source": "나라장터",
   "presmpt": 409090909.0
  },
- "R26BK01902596": {
-  "name": "서울삼광초 급식실 전면개선공사 기계감리용역",
-  "org": "서울특별시교육청 서울특별시중부교육지원청",
-  "open": "2026-12-15 17:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902596&bidPbancOrd=000",
-  "ord": "000",
-  "source": "나라장터",
-  "presmpt": 4742727.0,
-  "rec_price": 4704471,
-  "rec_rate": 100.48
- },
  "R26BK01902362": {
   "name": "덕수중 야구부숙소 해체(철거)공사 감리용역 ",
   "org": "서울특별시교육청 서울특별시중부교육지원청",
@@ -1156,6 +1145,17 @@
   "source": "나라장터",
   "presmpt": 7124545.0,
   "rec_price": 7067076,
+  "rec_rate": 100.48
+ },
+ "R26BK01902596": {
+  "name": "서울삼광초 급식실 전면개선공사 기계감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902596&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 4742727.0,
+  "rec_price": 4704471,
   "rec_rate": 100.48
  },
  "R26BK01902532": {
@@ -1212,5 +1212,14 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 44545455.0
+ },
+ "R26BK01903660": {
+  "name": "충남형 공동생활홈 조성사업 기본 및 실시설계용역(설계공모)         ",
+  "org": "충청남도 보령시",
+  "open": "2027-01-29 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01903660&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 158164545.0
  }
 }
