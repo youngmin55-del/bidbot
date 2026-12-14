@@ -1,22 +1,22 @@
 {
  "meta": {
-  "updated": "2026-12-14 19:17",
-  "scanned": 6688,
+  "updated": "2026-12-15 07:53",
+  "scanned": 0,
   "count": 25,
-  "new": 8,
+  "new": 0,
   "region": "부산",
-  "calls": 469,
-  "error": null,
+  "calls": 0,
+  "error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc",
   "stats_n": 8701,
-  "stats_error": null,
+  "stats_error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02",
   "groups": {
    "철도": 0,
    "경찰": 0,
    "국방": 0,
    "전력·원자력": 0,
-   "지자체·교육청": 15,
+   "지자체·교육청": 16,
    "공기업": 2,
-   "국가기관": 5,
+   "국가기관": 4,
    "기타": 3
   }
  },
@@ -171,7 +171,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902362&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01902596",
@@ -247,7 +247,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902596&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01902532",
@@ -323,7 +323,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902532&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01902821",
@@ -399,7 +399,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902821&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01902791",
@@ -475,7 +475,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902791&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01898388",
@@ -987,7 +987,7 @@
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01900123&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01890839",
@@ -1119,7 +1119,7 @@
    "license": "학술.연구용역/1169",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01901020&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01893699",
@@ -1275,7 +1275,7 @@
    "license": "건축사사무소/4817",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01903660&bidPbancOrd=000",
    "first_seen": "2026-12-14",
-   "new": true
+   "new": false
   },
   {
    "no": "R26BK01891665",
