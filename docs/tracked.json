@@ -727,8 +727,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 45454545.0,
-  "rec_price": 45114812,
-  "rec_rate": 100.54
+  "rec_price": 45087888,
+  "rec_rate": 100.48
  },
  "R26BK01882095": {
   "name": "중곡초 수영장 전면 보수공사 감리용역(용역157)",
@@ -1087,8 +1087,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 2490000.0,
-  "rec_price": 2478412,
-  "rec_rate": 100.54,
+  "rec_price": 2476933,
+  "rec_rate": 100.48,
   "bsis": 2739000.0,
   "lower": 90.0
  },
@@ -1135,5 +1135,82 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 409090909.0
+ },
+ "R26BK01902596": {
+  "name": "서울삼광초 급식실 전면개선공사 기계감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902596&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 4742727.0,
+  "rec_price": 4704471,
+  "rec_rate": 100.48
+ },
+ "R26BK01902362": {
+  "name": "덕수중 야구부숙소 해체(철거)공사 감리용역 ",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902362&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 7124545.0,
+  "rec_price": 7067076,
+  "rec_rate": 100.48
+ },
+ "R26BK01902532": {
+  "name": "서울용산초 수영장 전면개선공사 감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902532&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 30114545.0,
+  "rec_price": 29871628,
+  "rec_rate": 100.48
+ },
+ "R26BK01902821": {
+  "name": "서울충무초 급식실 전면개선공사 기계감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902821&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 4742727.0,
+  "rec_price": 4704471,
+  "rec_rate": 100.48
+ },
+ "R26BK01902791": {
+  "name": "서울원효초 급식실 전면개선공사 기계감리용역",
+  "org": "서울특별시교육청 서울특별시중부교육지원청",
+  "open": "2026-12-15 17:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902791&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 4742727.0,
+  "rec_price": 4704471,
+  "rec_rate": 100.48
+ },
+ "R26BK01900123": {
+  "name": "왕숙2지구 대형문화예술회관 건립 타당성검토 및 기본계획수립 용역",
+  "org": "경기도 남양주시",
+  "open": "2026-12-22 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01900123&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 190270000.0,
+  "rec_price": 184529162,
+  "rec_rate": 100.48,
+  "bsis": 209297000.0,
+  "lower": 87.745
+ },
+ "R26BK01901020": {
+  "name": "공공건설임대주택 표준건축비 개선방안 연구",
+  "org": "국토교통부",
+  "open": "2026-12-28 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01901020&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 44545455.0
  }
 }

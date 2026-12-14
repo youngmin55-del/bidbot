@@ -1,754 +1,26 @@
 {
  "meta": {
-  "updated": "2026-12-13 00:08",
-  "scanned": 6724,
-  "count": 30,
-  "new": 0,
+  "updated": "2026-12-14 17:58",
+  "scanned": 6709,
+  "count": 24,
+  "new": 7,
   "region": "부산",
-  "calls": 480,
+  "calls": 469,
   "error": null,
-  "stats_n": 8169,
+  "stats_n": 8693,
   "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 0,
    "국방": 0,
    "전력·원자력": 0,
-   "지자체·교육청": 19,
-   "공기업": 3,
-   "국가기관": 5,
+   "지자체·교육청": 15,
+   "공기업": 2,
+   "국가기관": 4,
    "기타": 3
   }
  },
  "items": [
-  {
-   "no": "R26BK01887864",
-   "ord": "000",
-   "name": "부산영상예술고 등 2교(장림여중) 급식실바닥보수 및 기타공사 감리용역(계속비)",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "부산광역시교육청 부산광역시서부교육지원청",
-   "demand": "부산광역시교육청 부산광역시서부교육지원청",
-   "posted": "2026-12-08 13:23:11",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 4220000.0,
-   "budget": 4642000.0,
-   "bsis": 4642000.0,
-   "bsis_est": false,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "건축사 단독 투찰 가능 ((없음)공동수급불허)"
-   },
-   "compe": null,
-   "range": [
-    -3.0,
-    3.0
-   ],
-   "lower": 90.0,
-   "lower_src": "공고",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 4156911
-     },
-     {
-      "rate": 100.0,
-      "price": 4177800
-     },
-     {
-      "rate": 100.5,
-      "price": 4198689
-     }
-    ],
-    "range_low": {
-     "rate": 97.0,
-     "price": 4052466
-    },
-    "range_high": {
-     "rate": 103.0,
-     "price": 4303134
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 4200361
-    }
-   },
-   "region": "부산광역시",
-   "local": true,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887864&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
-   "new": false
-  },
-  {
-   "no": "R26BK01897304",
-   "ord": "000",
-   "name": "서울용암초 외2교(선린중, 경복고) 급식실 환기개선공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 23:07:55",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 14229090.0,
-   "budget": 15652000.0,
-   "bsis": 15652000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 13976653
-     },
-     {
-      "rate": 100.0,
-      "price": 14046888
-     },
-     {
-      "rate": 100.5,
-      "price": 14117122
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 13765950
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 14327826
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 14122741
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897304&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01897301",
-   "ord": "000",
-   "name": "서울광희초 외2교(서울남산초, 성동공고) 급식실 환기개선공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 23:05:20",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 14229090.0,
-   "budget": 15652000.0,
-   "bsis": 15652000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 13976653
-     },
-     {
-      "rate": 100.0,
-      "price": 14046888
-     },
-     {
-      "rate": 100.5,
-      "price": 14117122
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 13765950
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 14327826
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 14122741
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897301&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01897298",
-   "ord": "000",
-   "name": "남정초 외2교(용강중, 성동글로벌경영고) 급식실 환기개선공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 23:02:36",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 14229090.0,
-   "budget": 15652000.0,
-   "bsis": 15652000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 13976653
-     },
-     {
-      "rate": 100.0,
-      "price": 14046888
-     },
-     {
-      "rate": 100.5,
-      "price": 14117122
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 13765950
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 14327826
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 14122741
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897298&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01897276",
-   "ord": "000",
-   "name": "서울매동초 외1교(서울과학고) 급식실 환기개선공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 22:31:25",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 9486364.0,
-   "budget": 10435000.0,
-   "bsis": 10435000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 9318067
-     },
-     {
-      "rate": 100.0,
-      "price": 9364891
-     },
-     {
-      "rate": 100.5,
-      "price": 9411716
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 9177593
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 9552189
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 9415462
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897276&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01897294",
-   "ord": "000",
-   "name": "덕수중 외 1교(서울봉래초) 샌드위치패널해소 및 기타공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 22:59:31",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 40677272.0,
-   "budget": 44745000.0,
-   "bsis": 44745000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 39955619
-     },
-     {
-      "rate": 100.0,
-      "price": 40156401
-     },
-     {
-      "rate": 100.5,
-      "price": 40357183
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 39353273
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 40959529
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 40373245
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897294&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01897286",
-   "ord": "000",
-   "name": "서울용산초 내진보강 및 기타공사 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시중부교육지원청",
-   "demand": "서울특별시교육청 서울특별시중부교육지원청",
-   "posted": "2026-12-10 22:50:31",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 14043636.0,
-   "budget": 15448000.0,
-   "bsis": 15448000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 13794489
-     },
-     {
-      "rate": 100.0,
-      "price": 13863808
-     },
-     {
-      "rate": 100.5,
-      "price": 13933127
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 13586532
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 14141084
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 13938673
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897286&bidPbancOrd=000",
-   "first_seen": "2026-12-11",
-   "new": false
-  },
-  {
-   "no": "R26BK01878566",
-   "ord": "000",
-   "name": "양식장 태양광발전시설 구축 타당성 및 추진방안",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "해양수산부",
-   "demand": "해양수산부",
-   "posted": "2026-12-03 19:36:15",
-   "close": "2026-12-14 10:00:00",
-   "open": "2026-12-14 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-13 18:00",
-    "bidClseDt": "2026-12-14 10:00:00",
-    "opengDt": "2026-12-14 11:00:00"
-   },
-   "reg_close": "2026-12-13 18:00",
-   "presmpt": 63636364.0,
-   "budget": 70000000.0,
-   "bsis": 70000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "학술.연구용역/1169",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01878566&bidPbancOrd=000",
-   "first_seen": "2026-12-04",
-   "new": false
-  },
-  {
-   "no": "R26BK01898490",
-   "ord": "000",
-   "name": "(장기계속비)대전버드내초 교사동 내진보강 및 기타공사 구조감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "대전광역시교육청 대전광역시동부교육지원청",
-   "demand": "대전광역시교육청 대전광역시동부교육지원청",
-   "posted": "2026-12-11 14:13:01",
-   "close": "2026-12-14 11:00:00",
-   "open": "2026-12-14 12:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-14 09:30",
-    "bidClseDt": "2026-12-14 11:00:00",
-    "opengDt": "2026-12-14 12:00:00"
-   },
-   "reg_close": "2026-12-14 09:30",
-   "presmpt": 13953637.0,
-   "budget": 15349000.0,
-   "bsis": 15349000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 13706086
-     },
-     {
-      "rate": 100.0,
-      "price": 13774961
-     },
-     {
-      "rate": 100.5,
-      "price": 13843835
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 13499461
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 14050460
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 13849345
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898490&bidPbancOrd=000",
-   "first_seen": "2026-12-12",
-   "new": false
-  },
-  {
-   "no": "R26BK01899831",
-   "ord": "000",
-   "name": "광장중학교 급식실 전면개선공사 호나기설비 감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시성동광진교육지원청",
-   "demand": "서울특별시교육청 서울특별시성동광진교육지원청",
-   "posted": "2026-12-11 19:43:55",
-   "close": "2026-12-14 17:00:00",
-   "open": "2026-12-14 18:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-14 12:00",
-    "bidClseDt": "2026-12-14 17:00:00",
-    "opengDt": "2026-12-14 18:00:00"
-   },
-   "reg_close": "2026-12-14 12:00",
-   "presmpt": 6323636.0,
-   "budget": 6956000.0,
-   "bsis": 6956000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 6211449
-     },
-     {
-      "rate": 100.0,
-      "price": 6242663
-     },
-     {
-      "rate": 100.5,
-      "price": 6273876
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 6117809
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 6367516
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 6276373
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01899831&bidPbancOrd=000",
-   "first_seen": "2026-12-12",
-   "new": false
-  },
   {
    "no": "R26BK01898123",
    "ord": "000",
@@ -810,8 +82,8 @@
     },
     "recommend": {
      "rate": 100.95,
-     "n": 433,
-     "wins": 109,
+     "n": 473,
+     "wins": 119,
      "basis": "기타 낙찰결과",
      "q1": 100.95,
      "q3": 100.95,
@@ -824,6 +96,386 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898123&bidPbancOrd=000",
    "first_seen": "2026-12-12",
    "new": false
+  },
+  {
+   "no": "R26BK01902596",
+   "ord": "000",
+   "name": "서울삼광초 급식실 전면개선공사 기계감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시교육청 서울특별시중부교육지원청",
+   "demand": "서울특별시교육청 서울특별시중부교육지원청",
+   "posted": "2026-12-14 15:35:52",
+   "close": "2026-12-15 16:00:00",
+   "open": "2026-12-15 17:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-14 18:00",
+    "bidClseDt": "2026-12-15 16:00:00",
+    "opengDt": "2026-12-15 17:00:00"
+   },
+   "reg_close": "2026-12-14 18:00",
+   "presmpt": 4742727.0,
+   "budget": 5217000.0,
+   "bsis": 5217000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 4658587
+     },
+     {
+      "rate": 100.0,
+      "price": 4681997
+     },
+     {
+      "rate": 100.5,
+      "price": 4705407
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 4588357
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 4775637
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 4704471
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902596&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
+  },
+  {
+   "no": "R26BK01902362",
+   "ord": "000",
+   "name": "덕수중 야구부숙소 해체(철거)공사 감리용역 ",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시교육청 서울특별시중부교육지원청",
+   "demand": "서울특별시교육청 서울특별시중부교육지원청",
+   "posted": "2026-12-14 14:57:11",
+   "close": "2026-12-15 16:00:00",
+   "open": "2026-12-15 17:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-14 18:00",
+    "bidClseDt": "2026-12-15 16:00:00",
+    "opengDt": "2026-12-15 17:00:00"
+   },
+   "reg_close": "2026-12-14 18:00",
+   "presmpt": 7124545.0,
+   "budget": 7837000.0,
+   "bsis": 7837000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 6998150
+     },
+     {
+      "rate": 100.0,
+      "price": 7033316
+     },
+     {
+      "rate": 100.5,
+      "price": 7068483
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 6892650
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 7173982
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 7067076
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902362&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
+  },
+  {
+   "no": "R26BK01902532",
+   "ord": "000",
+   "name": "서울용산초 수영장 전면개선공사 감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시교육청 서울특별시중부교육지원청",
+   "demand": "서울특별시교육청 서울특별시중부교육지원청",
+   "posted": "2026-12-14 15:25:04",
+   "close": "2026-12-15 16:00:00",
+   "open": "2026-12-15 17:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-14 18:00",
+    "bidClseDt": "2026-12-15 16:00:00",
+    "opengDt": "2026-12-15 17:00:00"
+   },
+   "reg_close": "2026-12-14 18:00",
+   "presmpt": 30114545.0,
+   "budget": 33126000.0,
+   "bsis": 33126000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 29580285
+     },
+     {
+      "rate": 100.0,
+      "price": 29728929
+     },
+     {
+      "rate": 100.5,
+      "price": 29877574
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 29134351
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 30323508
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 29871628
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902532&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
+  },
+  {
+   "no": "R26BK01902821",
+   "ord": "000",
+   "name": "서울충무초 급식실 전면개선공사 기계감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시교육청 서울특별시중부교육지원청",
+   "demand": "서울특별시교육청 서울특별시중부교육지원청",
+   "posted": "2026-12-14 16:06:13",
+   "close": "2026-12-15 16:30:00",
+   "open": "2026-12-15 17:30:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-14 18:00",
+    "bidClseDt": "2026-12-15 16:30:00",
+    "opengDt": "2026-12-15 17:30:00"
+   },
+   "reg_close": "2026-12-14 18:00",
+   "presmpt": 4742727.0,
+   "budget": 5217000.0,
+   "bsis": 5217000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 4658587
+     },
+     {
+      "rate": 100.0,
+      "price": 4681997
+     },
+     {
+      "rate": 100.5,
+      "price": 4705407
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 4588357
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 4775637
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 4704471
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902821&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
+  },
+  {
+   "no": "R26BK01902791",
+   "ord": "000",
+   "name": "서울원효초 급식실 전면개선공사 기계감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "서울특별시교육청 서울특별시중부교육지원청",
+   "demand": "서울특별시교육청 서울특별시중부교육지원청",
+   "posted": "2026-12-14 16:03:23",
+   "close": "2026-12-15 16:30:00",
+   "open": "2026-12-15 17:30:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-14 18:00",
+    "bidClseDt": "2026-12-15 16:30:00",
+    "opengDt": "2026-12-15 17:30:00"
+   },
+   "reg_close": "2026-12-14 18:00",
+   "presmpt": 4742727.0,
+   "budget": 5217000.0,
+   "bsis": 5217000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 4658587
+     },
+     {
+      "rate": 100.0,
+      "price": 4681997
+     },
+     {
+      "rate": 100.5,
+      "price": 4705407
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 4588357
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 4775637
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 4704471
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01902791&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
   },
   {
    "no": "R26BK01898388",
@@ -885,13 +537,13 @@
      "price": 2539053
     },
     "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
      "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 2478412
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 2476933
     }
    },
    "region": "부산광역시",
@@ -962,8 +614,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 726,
-     "wins": 129,
+     "n": 808,
+     "wins": 140,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -1018,82 +670,6 @@
    "local": false,
    "license": "학술.연구용역/1169",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01876800&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
-   "new": false
-  },
-  {
-   "no": "R26BK01886915",
-   "ord": "000",
-   "name": "필수의료 특성화센터 증축 관련 마스터플랜 수립 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "전남광주통합특별시 순천의료원",
-   "demand": "전남광주통합특별시 순천의료원",
-   "posted": "2026-12-08 10:02:55",
-   "close": "2026-12-21 10:00:00",
-   "open": "2026-12-21 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-20 18:00",
-    "bidClseDt": "2026-12-21 10:00:00",
-    "opengDt": "2026-12-21 11:00:00"
-   },
-   "reg_close": "2026-12-20 18:00",
-   "presmpt": 45454545.0,
-   "budget": 50000000.0,
-   "bsis": 50000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 44648138
-     },
-     {
-      "rate": 100.0,
-      "price": 44872500
-     },
-     {
-      "rate": 100.5,
-      "price": 45096863
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 43975050
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 45769950
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 3104,
-     "wins": 511,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 45114812
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "학술.연구용역/1169",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01886915&bidPbancOrd=000",
    "first_seen": "2026-12-08",
    "new": false
   },
@@ -1158,8 +734,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 726,
-     "wins": 129,
+     "n": 808,
+     "wins": 140,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -1171,6 +747,82 @@
    "license": "건축사사무소/4817 / 건설엔지니어링업(종합)/4966",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898795&bidPbancOrd=000",
    "first_seen": "2026-12-12",
+   "new": false
+  },
+  {
+   "no": "R26BK01886915",
+   "ord": "000",
+   "name": "필수의료 특성화센터 증축 관련 마스터플랜 수립 용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "전남광주통합특별시 순천의료원",
+   "demand": "전남광주통합특별시 순천의료원",
+   "posted": "2026-12-08 10:02:55",
+   "close": "2026-12-21 10:00:00",
+   "open": "2026-12-21 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-20 18:00",
+    "bidClseDt": "2026-12-21 10:00:00",
+    "opengDt": "2026-12-21 11:00:00"
+   },
+   "reg_close": "2026-12-20 18:00",
+   "presmpt": 45454545.0,
+   "budget": 50000000.0,
+   "bsis": 50000000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "적격심사",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 44648138
+     },
+     {
+      "rate": 100.0,
+      "price": 44872500
+     },
+     {
+      "rate": 100.5,
+      "price": 45096863
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 43975050
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 45769950
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 45087888
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "학술.연구용역/1169",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01886915&bidPbancOrd=000",
+   "first_seen": "2026-12-08",
    "new": false
   },
   {
@@ -1262,27 +914,27 @@
    "new": false
   },
   {
-   "no": "R26BK01897947",
+   "no": "R26BK01900123",
    "ord": "000",
-   "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
-   "cat": "설계",
+   "name": "왕숙2지구 대형문화예술회관 건립 타당성검토 및 기본계획수립 용역",
+   "cat": "연구",
    "group": "지자체·교육청",
    "source": "나라장터",
-   "org": "경기도 수원시",
-   "demand": "경기도 수원시",
-   "posted": "2026-12-11 11:10:32",
-   "close": "2026-12-22 16:00:00",
-   "open": "2026-12-22 17:00:00",
+   "org": "경기도 남양주시",
+   "demand": "경기도 남양주시",
+   "posted": "2026-12-14 15:32:10",
+   "close": "2026-12-22 10:00:00",
+   "open": "2026-12-22 11:00:00",
    "dates": {
     "bidQlfctRgstDt": "2026-12-21 18:00",
-    "bidClseDt": "2026-12-22 16:00:00",
-    "opengDt": "2026-12-22 17:00:00"
+    "bidClseDt": "2026-12-22 10:00:00",
+    "opengDt": "2026-12-22 11:00:00"
    },
    "reg_close": "2026-12-21 18:00",
-   "presmpt": 90909091.0,
-   "budget": 100000000.0,
-   "bsis": 100000000.0,
-   "bsis_est": true,
+   "presmpt": 190270000.0,
+   "budget": 209297000.0,
+   "bsis": 209297000.0,
+   "bsis_est": false,
    "team": {
     "type": "단독",
     "fields": [],
@@ -1290,20 +942,52 @@
    },
    "compe": null,
    "range": [
-    -2.0,
-    2.0
+    -3.0,
+    3.0
    ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
+   "lower": 87.745,
+   "lower_src": "공고",
+   "method": "적격심사",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 182729415
+     },
+     {
+      "rate": 100.0,
+      "price": 183647653
+     },
+     {
+      "rate": 100.5,
+      "price": 184565891
+     }
+    ],
+    "range_low": {
+     "rate": 97.0,
+     "price": 178138224
+    },
+    "range_high": {
+     "rate": 103.0,
+     "price": 189157083
+    },
+    "recommend": {
+     "rate": 100.48,
+     "n": 3447,
+     "wins": 568,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.48,
+     "q3": 100.48,
+     "price": 184529162
+    }
+   },
    "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897947&bidPbancOrd=000",
-   "first_seen": "2026-12-12",
-   "new": false
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01900123&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
   },
   {
    "no": "R26BK01890839",
@@ -1348,6 +1032,94 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01890839&bidPbancOrd=000",
    "first_seen": "2026-12-09",
    "new": false
+  },
+  {
+   "no": "R26BK01897947",
+   "ord": "000",
+   "name": "「수원시 공중화장실 및 민간시설 화장실 리모델링 가이드라인」개발 용역",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경기도 수원시",
+   "demand": "경기도 수원시",
+   "posted": "2026-12-11 11:10:32",
+   "close": "2026-12-22 16:00:00",
+   "open": "2026-12-22 17:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-21 18:00",
+    "bidClseDt": "2026-12-22 16:00:00",
+    "opengDt": "2026-12-22 17:00:00"
+   },
+   "reg_close": "2026-12-21 18:00",
+   "presmpt": 90909091.0,
+   "budget": 100000000.0,
+   "bsis": 100000000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897947&bidPbancOrd=000",
+   "first_seen": "2026-12-12",
+   "new": false
+  },
+  {
+   "no": "R26BK01901020",
+   "ord": "000",
+   "name": "공공건설임대주택 표준건축비 개선방안 연구",
+   "cat": "연구",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "국토교통부",
+   "demand": "국토교통부",
+   "posted": "2026-12-14 14:04:28",
+   "close": "2026-12-28 10:00:00",
+   "open": "2026-12-28 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-27 18:00",
+    "bidClseDt": "2026-12-28 10:00:00",
+    "opengDt": "2026-12-28 11:00:00"
+   },
+   "reg_close": "2026-12-27 18:00",
+   "presmpt": 44545455.0,
+   "budget": 49000000.0,
+   "bsis": 49000000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
+   "compe": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "협상에 의한 계약",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "학술.연구용역/1169",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01901020&bidPbancOrd=000",
+   "first_seen": "2026-12-14",
+   "new": true
   },
   {
    "no": "R26BK01893699",
@@ -1416,24 +1188,24 @@
    "new": false
   },
   {
-   "no": "R26BK01882636",
+   "no": "R26BK01897569",
    "ord": "000",
-   "name": "화성소방서 마도119안전센터 신축 설계공모",
+   "name": "애월항 여객터미널 조성사업 건축 설계공모",
    "cat": "설계",
-   "group": "국가기관",
+   "group": "지자체·교육청",
    "source": "나라장터",
-   "org": "경기도 소방재난본부",
-   "demand": "경기도 소방재난본부",
-   "posted": "2026-12-07 09:05:10",
+   "org": "제주특별자치도",
+   "demand": "제주특별자치도",
+   "posted": "2026-12-11 10:05:40",
    "close": "",
-   "open": "2027-02-11 17:00:00",
+   "open": "2027-02-11 18:00:00",
    "dates": {
-    "opengDt": "2027-02-11 17:00:00"
+    "opengDt": "2027-02-11 18:00:00"
    },
    "reg_close": "",
-   "presmpt": 340576364.0,
-   "budget": 374634000.0,
-   "bsis": 374634000.0,
+   "presmpt": 409090909.0,
+   "budget": 450000000.0,
+   "bsis": 450000000.0,
    "bsis_est": true,
    "team": {
     "type": "공동",
@@ -1445,69 +1217,53 @@
     "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
    },
    "compe": {
-    "area": 1496.0,
-    "reg": [
-     "2026-12-14",
-     "2026-12-15"
-    ],
-    "judge": "2027-02-23",
-    "result": "2027-02-26",
-    "verified": true,
+    "area": 2000.0,
+    "reg": [],
+    "judge": null,
+    "result": null,
+    "verified": false,
     "sub": [
      "2027-02-11"
     ],
-    "reg_how": "나라장터",
+    "reg_how": "",
     "sub_how": "",
-    "judges": 7,
+    "judges": 5,
     "jlist": {
      "main": [
       [
-       "권경남",
-       "수원대학교"
+       "최중",
+       "식 강원대학교"
       ],
       [
-       "나승현",
-       "소오플랜 건축사사무소(주)"
+       "김태",
+       "명 ㈜디본건축사사무소"
       ],
       [
-       "박민수",
-       "경기도 공공건설지원센터"
+       "정아",
+       "영 제주한라대학교"
       ],
       [
-       "한민",
-       "한민 건축사사무소"
+       "양창",
+       "용 ㈜건축사사무소오름그룹"
       ],
       [
-       "이경희",
-       "리삭 건축사사무소"
-      ],
-      [
-       "한지형",
-       "아주대학교"
-      ],
-      [
-       "홍경구",
-       "단국대학교"
+       "조성",
+       "빈 ㈜티렙건축사사무소"
       ]
      ],
-     "rsv": [
-      [
-       "이길주",
-       "유민건축사사무소"
-      ]
-     ]
+     "rsv": []
     },
     "form": "",
-    "files": 3,
+    "files": 4,
     "read": true,
-    "at": "2026-12-09",
+    "at": "2026-12-12",
     "v": 6,
     "type": "일반",
-    "scope": "신축",
+    "scope": "",
     "cats": [
-     "행정/업무"
+     "도시/교통"
     ],
-    "area_code": "경기"
+    "area_code": "제주"
    },
    "range": [
     -2.0,
@@ -1521,8 +1277,145 @@
    "region": "전국",
    "local": false,
    "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882636&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897569&bidPbancOrd=000",
+   "first_seen": "2026-12-12",
+   "new": false
+  },
+  {
+   "no": "R26BK01891665",
+   "ord": "000",
+   "name": "두루 교육지원센터 조성사업 설계공모",
+   "cat": "설계",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "부산광역시 사상구",
+   "demand": "부산광역시 사상구",
+   "posted": "2026-12-09 14:02:10",
+   "close": "",
+   "open": "2027-03-11 18:00:00",
+   "dates": {
+    "opengDt": "2027-03-11 18:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 206228182.0,
+   "budget": 226851000.0,
+   "bsis": 226851000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 921.0,
+    "reg": [
+     "2026-12-15"
+    ],
+    "judge": "2027-03-12",
+    "result": "2027-04-06",
+    "verified": true,
+    "sub": [
+     "2027-03-11"
+    ],
+    "reg_how": "",
+    "sub_how": "",
+    "judges": null,
+    "jlist": null,
+    "form": "설계설명서·모형·영상",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-10",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [
+     "교육/연구"
+    ],
+    "area_code": "부산"
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 88.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": true,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891665&bidPbancOrd=000",
+   "first_seen": "2026-12-10",
+   "new": false
+  },
+  {
+   "no": "R26BK01888061",
+   "ord": "000",
+   "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
+   "cat": "설계",
+   "group": "공기업",
+   "source": "나라장터",
+   "org": "한국농어촌공사 충남지역본부",
+   "demand": "한국농어촌공사 충남지역본부",
+   "posted": "2026-12-08 15:29:11",
+   "close": "",
+   "open": "2027-01-11 17:00:00",
+   "dates": {
+    "dcmtgOprtnDt": "2026-12-16 15:00:00",
+    "opengDt": "2027-01-11 17:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 117590909.0,
+   "budget": 129350000.0,
+   "bsis": 129350000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "공동",
+    "fields": [
+     "전기",
+     "통신",
+     "소방"
+    ],
+    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
+   },
+   "compe": {
+    "area": null,
+    "reg": [],
+    "judge": null,
+    "result": null,
+    "verified": false,
+    "sub": [
+     "2027-01-11"
+    ],
+    "reg_how": "",
+    "sub_how": "",
+    "judges": 9,
+    "jlist": null,
+    "form": "패널·설계설명서·제안서",
+    "files": 4,
+    "read": true,
+    "at": "2026-12-09",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [],
+    "area_code": ""
+   },
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
+   "first_seen": "2026-12-09",
    "new": false
   },
   {
@@ -1807,455 +1700,6 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01892114&bidPbancOrd=000",
    "first_seen": "2026-12-10",
    "new": false
-  },
-  {
-   "no": "R26BK01883980",
-   "ord": "000",
-   "name": "태백산국립공원 탐방안내소 신축 설계 용역 공모",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "조달청",
-   "demand": "국립공원공단 태백산국립공원사무소",
-   "posted": "2026-12-07 17:33:53",
-   "close": "",
-   "open": "2027-01-26 18:00:00",
-   "dates": {
-    "opengDt": "2027-01-26 18:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 130254545.0,
-   "budget": 143280000.0,
-   "bsis": 143280000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "전기",
-     "통신",
-     "소방"
-    ],
-    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 600.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-26"
-    ],
-    "reg_how": "",
-    "sub_how": "나라장터",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "안웅희",
-       "한국해양대학교"
-      ],
-      [
-       "박재형",
-       "대구광역시"
-      ],
-      [
-       "류상형",
-       "대구광역시"
-      ],
-      [
-       "양승",
-       "국토교통부 원주지방국토관리청"
-      ],
-      [
-       "이승현",
-       "(유)예가건축사사무소"
-      ]
-     ],
-     "rsv": [
-      [
-       "김성훈",
-       "청주대학교"
-      ],
-      [
-       "변나향",
-       "충북대학교"
-      ]
-     ]
-    },
-    "form": "제안서",
-    "files": 4,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "신축",
-    "cats": [
-     "관광/여가"
-    ],
-    "area_code": ""
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01883980&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
-   "new": false
-  },
-  {
-   "no": "R26BK01891665",
-   "ord": "000",
-   "name": "두루 교육지원센터 조성사업 설계공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "부산광역시 사상구",
-   "demand": "부산광역시 사상구",
-   "posted": "2026-12-09 14:02:10",
-   "close": "",
-   "open": "2027-03-11 18:00:00",
-   "dates": {
-    "opengDt": "2027-03-11 18:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 206228182.0,
-   "budget": 226851000.0,
-   "bsis": 226851000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 921.0,
-    "reg": [
-     "2026-12-15"
-    ],
-    "judge": "2027-03-12",
-    "result": "2027-04-06",
-    "verified": true,
-    "sub": [
-     "2027-03-11"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": null,
-    "jlist": null,
-    "form": "설계설명서·모형·영상",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-10",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [
-     "교육/연구"
-    ],
-    "area_code": "부산"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": true,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891665&bidPbancOrd=000",
-   "first_seen": "2026-12-10",
-   "new": false
-  },
-  {
-   "no": "R26BK01897569",
-   "ord": "000",
-   "name": "애월항 여객터미널 조성사업 건축 설계공모",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "제주특별자치도",
-   "demand": "제주특별자치도",
-   "posted": "2026-12-11 10:05:40",
-   "close": "",
-   "open": "2027-02-11 18:00:00",
-   "dates": {
-    "opengDt": "2027-02-11 18:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 409090909.0,
-   "budget": 450000000.0,
-   "bsis": 450000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "전기",
-     "통신",
-     "소방"
-    ],
-    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 2000.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-02-11"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "최중",
-       "식 강원대학교"
-      ],
-      [
-       "김태",
-       "명 ㈜디본건축사사무소"
-      ],
-      [
-       "정아",
-       "영 제주한라대학교"
-      ],
-      [
-       "양창",
-       "용 ㈜건축사사무소오름그룹"
-      ],
-      [
-       "조성",
-       "빈 ㈜티렙건축사사무소"
-      ]
-     ],
-     "rsv": []
-    },
-    "form": "",
-    "files": 4,
-    "read": true,
-    "at": "2026-12-12",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [
-     "도시/교통"
-    ],
-    "area_code": "제주"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01897569&bidPbancOrd=000",
-   "first_seen": "2026-12-12",
-   "new": false
-  },
-  {
-   "no": "R26BK01888061",
-   "ord": "000",
-   "name": "광덕면 기초생활거점조성사업 건축설계용역(간이공모)",
-   "cat": "설계",
-   "group": "공기업",
-   "source": "나라장터",
-   "org": "한국농어촌공사 충남지역본부",
-   "demand": "한국농어촌공사 충남지역본부",
-   "posted": "2026-12-08 15:29:11",
-   "close": "",
-   "open": "2027-01-11 17:00:00",
-   "dates": {
-    "dcmtgOprtnDt": "2026-12-16 15:00:00",
-    "opengDt": "2027-01-11 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 117590909.0,
-   "budget": 129350000.0,
-   "bsis": 129350000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "전기",
-     "통신",
-     "소방"
-    ],
-    "note": "공고문에 전기·통신·소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": null,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-11"
-    ],
-    "reg_how": "",
-    "sub_how": "",
-    "judges": 9,
-    "jlist": null,
-    "form": "패널·설계설명서·제안서",
-    "files": 4,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [],
-    "area_code": ""
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01888061&bidPbancOrd=000",
-   "first_seen": "2026-12-09",
-   "new": false
-  },
-  {
-   "no": "R26BK01882839",
-   "ord": "000",
-   "name": "어룡동 복합청사 건립 사업 건축 설계(공모)(2단계)",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "전남광주통합특별시 광산구",
-   "demand": "전남광주통합특별시 광산구",
-   "posted": "2026-12-07 15:31:33",
-   "close": "",
-   "open": "2027-04-07 17:00:00",
-   "dates": {
-    "opengDt": "2027-04-07 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 448110000.0,
-   "budget": 492921000.0,
-   "bsis": 492921000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 4263.8,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": true,
-    "sub": [
-     "2027-04-07"
-    ],
-    "reg_how": "방문",
-    "sub_how": "방문",
-    "judges": 7,
-    "jlist": {
-     "main": [
-      [
-       "구협",
-       "전남과학대학교"
-      ],
-      [
-       "김상문",
-       "건축사사무소도윤"
-      ],
-      [
-       "황승형",
-       "건축사사무소희람"
-      ],
-      [
-       "오상목",
-       "동신대학교"
-      ],
-      [
-       "강형주",
-       "조선대학교"
-      ],
-      [
-       "강성원",
-       "검구조기술사사무소"
-      ],
-      [
-       "오기석",
-       "㈜지아이"
-      ]
-     ],
-     "rsv": [
-      [
-       "김기일",
-       "다진건축사사무소"
-      ],
-      [
-       "고영목",
-       "㈜라온건축사사무소"
-      ],
-      [
-       "송준선",
-       "㈜선경건축사"
-      ],
-      [
-       "문상준",
-       "㈜신성건설"
-      ]
-     ]
-    },
-    "form": "패널·설계설명서·제안서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-09",
-    "v": 6,
-    "type": "2단계",
-    "scope": "신축",
-    "cats": [
-     "행정/업무"
-    ],
-    "area_code": "광주"
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 88.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882839&bidPbancOrd=000",
-   "first_seen": "2026-12-08",
-   "new": false
   }
  ],
  "seen": {
@@ -2477,9 +1921,60 @@
   "R26BK01898262": "2026-12-12",
   "R26BK01898795": "2026-12-12",
   "R26BK01897947": "2026-12-12",
-  "R26BK01897569": "2026-12-12"
+  "R26BK01897569": "2026-12-12",
+  "R26BK01902596": "2026-12-14",
+  "R26BK01902362": "2026-12-14",
+  "R26BK01902532": "2026-12-14",
+  "R26BK01902821": "2026-12-14",
+  "R26BK01902791": "2026-12-14",
+  "R26BK01900123": "2026-12-14",
+  "R26BK01901020": "2026-12-14"
  },
  "outcomes": [
+  {
+   "name": "부산영상예술고 등 2교(장림여중) 급식실바닥보수 및 기타공사 감리용역(계속비)",
+   "org": "부산광역시교육청 부산광역시서부교육지원청",
+   "open": "2026-12-14 11:00:00",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01887864&bidPbancOrd=000",
+   "ord": "000",
+   "source": "나라장터",
+   "presmpt": 4220000.0,
+   "rec_price": 4200361,
+   "rec_rate": 100.54,
+   "bsis": 4642000.0,
+   "lower": 90.0,
+   "no": "R26BK01887864",
+   "rate": 101.007,
+   "win_rate": 90.022,
+   "winner": "삼주건축 건축사사무소",
+   "cnt": 332,
+   "date": "2026-12-14",
+   "amt": 4220948,
+   "verdict": "하한 미달",
+   "plan": 4688750
+  },
+  {
+   "name": "대저중앙초등학교 교사재배치공사 감리용역",
+   "org": "부산광역시교육청 부산광역시북부교육지원청",
+   "open": "2026-12-10 11:00:00",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01879527&bidPbancOrd=000",
+   "ord": "000",
+   "source": "나라장터",
+   "presmpt": 8110000.0,
+   "rec_price": 8067439,
+   "rec_rate": 100.48,
+   "bsis": 8921000.0,
+   "lower": 90.0,
+   "no": "R26BK01879527",
+   "rate": 100.176,
+   "win_rate": 90.0,
+   "winner": "에이치건축사사무소",
+   "cnt": 397,
+   "date": "2026-12-10",
+   "amt": 8043140,
+   "verdict": "낙찰가보다 높음",
+   "plan": 8936728
+  },
   {
    "name": "지성정(국궁장) 이전사업 기본 및 실시설계용역(건축)",
    "org": "충청남도 서산시",
