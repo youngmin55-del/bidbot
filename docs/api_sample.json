@@ -273,6 +273,58 @@
    "pblancYear": "2026"
   }
  ],
+ "국방전자조달(D2B) 용역": [
+  {
+   "bidNm": "'27년 000부대 계란 등 135품목",
+   "bidPartcptRegistClosDt": "202612151000",
+   "bidStle": "전자입찰",
+   "biddocPresentnClosDt": "202612161000",
+   "bsicExpt": "108363720",
+   "bsisPrdprcApplcAt": "적용",
+   "bsisPrdprcOthbcAt": "공개",
+   "busiDivs": "물품",
+   "cntrctMth": "제한경쟁",
+   "dcsNo": "49333",
+   "demandYear": "2026",
+   "excutTy": "구매",
+   "excutTyCode": "M",
+   "g2bPblancNo": "2026MDR006849333",
+   "g2bPblancOdr": "02",
+   "opengDt": "202612161030",
+   "ornt": "제9965부대",
+   "orntCode": "MDR",
+   "pblancDate": "20261215",
+   "pblancNo": "MDR0068",
+   "pblancOdr": "3",
+   "pblancSe": "취소공고",
+   "pblancSeCode": "J"
+  },
+  {
+   "bidNm": "'27-아파트 2개소 시설관리용역",
+   "bidPartcptRegistClosDt": "202612151600",
+   "bidStle": "전자입찰",
+   "biddocPresentnClosDt": "202612161000",
+   "bsicExpt": "1359198600",
+   "bsisPrdprcApplcAt": "적용",
+   "bsisPrdprcOthbcAt": "공개",
+   "busiDivs": "용역",
+   "cntrctMth": "지명경쟁",
+   "dcsNo": "53871",
+   "demandYear": "2026",
+   "excutTy": "용역",
+   "excutTyCode": "A",
+   "g2bPblancNo": "2026HDE001153871",
+   "g2bPblancOdr": "01",
+   "opengDt": "202612161030",
+   "ornt": "공군항공우주안전단",
+   "orntCode": "HDE",
+   "pblancDate": "20261210",
+   "pblancNo": "HDE0011",
+   "pblancOdr": "1",
+   "pblancSe": "긴급공고",
+   "pblancSeCode": "B"
+  }
+ ],
  "LH 전자조달": [
   {
    "bidNum": "2604504",
@@ -662,7 +714,7 @@
    "registEndDate": "20260506",
    "registEndTime": "14:00",
    "renotifyCnt": "0",
-   "sendDate": "2026-12-16T02:32:05+09:00",
+   "sendDate": "2026-12-16T03:14:06+09:00",
    "status": "98",
    "workType": "03"
   },
@@ -683,7 +735,7 @@
    "registEndDate": "20260630",
    "registEndTime": "10:00",
    "renotifyCnt": "0",
-   "sendDate": "2026-12-16T02:32:05+09:00",
+   "sendDate": "2026-12-16T03:14:06+09:00",
    "status": "99",
    "workType": "03"
   }
