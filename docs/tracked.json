@@ -1087,8 +1087,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 2490000.0,
-  "rec_price": 2476933,
-  "rec_rate": 100.48,
+  "rec_price": 2478412,
+  "rec_rate": 100.54,
   "bsis": 2739000.0,
   "lower": 90.0
  },
@@ -1100,8 +1100,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 31818182.0,
-  "rec_price": 31611779,
-  "rec_rate": 100.64,
+  "rec_price": 31589792,
+  "rec_rate": 100.57,
   "bsis": 35000000.0,
   "lower": 89.745
  },
@@ -1113,8 +1113,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 22727273.0,
-  "rec_price": 22140800,
-  "rec_rate": 100.64,
+  "rec_price": 22125400,
+  "rec_rate": 100.57,
   "bsis": 25000000.0,
   "lower": 88.0
  },
@@ -1199,8 +1199,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 190270000.0,
-  "rec_price": 184529162,
-  "rec_rate": 100.48,
+  "rec_price": 184639350,
+  "rec_rate": 100.54,
   "bsis": 209297000.0,
   "lower": 87.745
  },
@@ -1239,5 +1239,45 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 529827273.0
+ },
+ "R26BK01906270": {
+  "name": "전기자동차 충전 기반조성 및 부대공사 실시설계 용역",
+  "org": "전북대학교",
+  "open": "2026-12-22 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01906270&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 46702727.0,
+  "rec_price": 45637719,
+  "rec_rate": 100.95,
+  "bsis": 51373000.0,
+  "lower": 88.0
+ },
+ "R26BK01904628": {
+  "name": "중소규모 공도주택 스마트 주차시설 도입을 위한 제도개선 연구",
+  "org": "국토교통부",
+  "open": "2026-12-29 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904628&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 40000000.0
+ },
+ "R26BK01904857": {
+  "name": "(집행대행) 한국반도체마이스터고등학교 생활관 리모델링 설계공모",
+  "org": "경상북도교육청",
+  "open": "2027-01-27 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904857&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 309576364.0
+ },
+ "R26BK01905750": {
+  "name": "성안 라키비움 조성사업 건축설계공모",
+  "org": "충청북도 청주시",
+  "open": "2027-01-15 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01905750&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 260863636.0
  }
 }
