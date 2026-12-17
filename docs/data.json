@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated": "2026-12-17 17:56",
-  "scanned": 6367,
-  "count": 26,
+  "updated": "2026-12-17 18:58",
+  "scanned": 0,
+  "count": 27,
   "new": 5,
   "region": "부산",
-  "calls": 440,
-  "error": null,
-  "stats_n": 10676,
-  "stats_error": " [원문] HTTP 429 Too Many Requests | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR\",       \"returnAuthMsg\": \"일일 서비스 요청제한 횟수 초과 에러\",       \"returnReasonCode\": \"22\"",
+  "calls": 380,
+  "error": "조달청 서버가 요청 조건을 거절했습니다. 캡처해서 알려주세요. [원문] 조달청 오류 99: 기타 에러 | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServcBsisAmount02",
+  "stats_n": 10546,
+  "stats_error": " [원문] HTTP 429 Too Many Requests | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail | {   \"OpenAPI_ServiceResponse\": {     \"cmmMsgHeader\": {       \"errMsg\": \"LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR\",       \"returnAuthMsg\": \"일일 서비스 요청제한 횟수 초과 에러\",       \"returnReasonCode\": \"22\" // HTTP 400 Bad Request | https://apis.data.go.kr/1230000/as/ScsbidInfoSe",
   "groups": {
    "철도": 0,
    "경찰": 0,
