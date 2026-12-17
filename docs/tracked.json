@@ -1100,8 +1100,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 31818182.0,
-  "rec_price": 31589792,
-  "rec_rate": 100.57,
+  "rec_price": 31611779,
+  "rec_rate": 100.64,
   "bsis": 35000000.0,
   "lower": 89.745
  },
@@ -1113,8 +1113,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 22727273.0,
-  "rec_price": 22125400,
-  "rec_rate": 100.57,
+  "rec_price": 22140800,
+  "rec_rate": 100.64,
   "bsis": 25000000.0,
   "lower": 88.0
  },
@@ -1279,5 +1279,71 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 260863636.0
+ },
+ "R26BK01908087": {
+  "name": "한려해상생태탐방원 숲결혼식장 조성공사 기본 및 실시설계 용역",
+  "org": "국립공원공단 동부지역본부",
+  "open": "2026-12-17 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01908087&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 38272727.0,
+  "rec_price": 37899772,
+  "rec_rate": 100.31
+ },
+ "R26BK01907966": {
+  "name": "지리산생태탐방원 숲결혼식장 조성공사 기본 및 실시설계 용역",
+  "org": "국립공원공단 동부지역본부",
+  "open": "2026-12-17 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907966&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 38227273.0,
+  "rec_price": 37854760,
+  "rec_rate": 100.31
+ },
+ "R26BK01909861": {
+  "name": "명진중학교 바닥보수공사 감리용역",
+  "org": "부산광역시교육청 부산광역시북부교육지원청",
+  "open": "2026-12-22 11:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909861&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 6260000.0,
+  "rec_price": 6230866,
+  "rec_rate": 100.54,
+  "bsis": 6886000.0,
+  "lower": 90.0
+ },
+ "R26BK01909955": {
+  "name": "본관동 8층 사무공간 리모델링 설계용역",
+  "org": "한국가스공사",
+  "open": "2026-12-22 12:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909955&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 13400000.0,
+  "rec_price": 13011411,
+  "rec_rate": 100.31,
+  "bsis": 14740000.0,
+  "lower": 88.0
+ },
+ "R26BK01907211": {
+  "name": "산곡2동 행정복지센터 건립공사 설계공모",
+  "org": "인천광역시 부평구",
+  "open": "2027-03-03 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907211&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 527590909.0
+ },
+ "R26BK01903955": {
+  "name": "아산시 농산물 가공체험 연구관 건립공사 건축설계공모",
+  "org": "충청남도 아산시 농업기술센터",
+  "open": "2027-02-15 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01903955&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 136683636.0
  }
 }
