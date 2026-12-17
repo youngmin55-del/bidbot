@@ -900,6 +900,17 @@ def qualification(text):
     return {"full": full, "key": [_QUAL_ITEM.sub("", x).strip()[:300] for x in key[:4]]}
 
 
+def clean_cond(cond):
+    """뽑아 둔 참가자격에서 서식(붙임)을 잘못 읽은 것과 모든 공고에 있는 안내 문구를 뺌"""
+    if not cond:
+        return None
+    head = cond["full"][:600]
+    if re.search(r"서약|확약|\(인\)", head) or not re.search(r"업체|자로서|한 자|소지|등록|면허", head):
+        return None
+    skip = r"신원\s*확인|지문|인증서|예외에\s*해당"
+    return {"full": cond["full"], "key": [k for k in cond.get("key", []) if not re.search(skip, k)]}
+
+
 def doc_check(items, now):
     """공고문·과업지시서를 열어 '건축사' 참가자격과 지역을 확인 (공고별 한 번만, 결과는 저장해 재사용)"""
     try:
@@ -1120,7 +1131,7 @@ def collect(api, now, stats):
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
             "team": team_of(lcn.get(no, []) if lcn is not None else rows_lic, it, it.get("_doc")),
             "compe": compe_info(it, now) if method == "설계공모" else None,
-            "cond": (it.get("_doc") or {}).get("cond"),
+            "cond": clean_cond((it.get("_doc") or {}).get("cond")),
             "range": rng, "lower": lower, "lower_src": lower_src,
             "method": method, "price_based": price_based,
             "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,
