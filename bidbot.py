@@ -905,7 +905,7 @@ def clean_cond(cond):
     if not cond:
         return None
     head = cond["full"][:600]
-    if re.search(r"서약|확약|\(인\)", head) or not re.search(r"업체|자로서|한 자|소지|등록|면허", head):
+    if re.search(r"확약하|확약합|서약합니다|\(인\)|년\s*월\s*일\s*주\s*소", head) or not re.search(r"업체|자로서|한 자|소지|등록|면허", head):
         return None
     skip = r"신원\s*확인|지문|인증서|예외에\s*해당"
     return {"full": cond["full"], "key": [k for k in cond.get("key", []) if not re.search(skip, k)]}
