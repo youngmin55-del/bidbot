@@ -118,7 +118,7 @@
 </div>
 <div class="wrap"><table><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div>
 <div class="pager" id="pg"></div>
-<footer>작품접수 마감은 나라장터 공식 일정입니다. 참가등록·심사·발표일은 공고문 원문의 일정표를 읽되, 그 공고문의 작품제출일이 나라장터 공식 날짜와 정확히 같을 때만 표시하고, 다르거나 못 읽은 경우에는 날짜를 추측하지 않고 '공고문 확인'으로 둡니다. 빈 칸(–)은 공고문에서 찾지 못한 항목입니다.</footer>
+<footer>'세움터' 표시 공모의 일정·설계비·심사위원은 세움터 등록 내용입니다. 참가자격과 지역 제한은 반드시 공고문을 확인하세요. 작품접수 마감은 나라장터 공식 일정입니다. 참가등록·심사·발표일은 공고문 원문의 일정표를 읽되, 그 공고문의 작품제출일이 나라장터 공식 날짜와 정확히 같을 때만 표시하고, 다르거나 못 읽은 경우에는 날짜를 추측하지 않고 '공고문 확인'으로 둡니다. 빈 칸(–)은 공고문에서 찾지 못한 항목입니다.</footer>
 <script>
 const IC={refresh:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4.5v4.2h-4.2"/></svg>`,ext:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="3" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M10 14 19.5 4.5M13.5 4.5h6v6"/></svg>`,back:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg>`,star:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor" fill-opacity=".12"/></svg>`,starOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" fill="currentColor"/></svg>`,bell:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor" fill-opacity=".12"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,bellOn:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>`,users:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16.5 14c2.2 0 3.8 1.5 4.2 4"/></svg>`,filter:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="currentColor" fill-opacity=".18"/><circle cx="10" cy="17" r="2.2" fill="currentColor" fill-opacity=".18"/></svg>`,past:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5h14v13H5z" fill="currentColor" fill-opacity=".12"/><path d="M5 10h14M9 4v4M15 4v4M8.5 14h3"/></svg>`,swap:`<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>`};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -184,7 +184,7 @@ const subEnd = i => { const s = i.compe?.sub || []; return s[1] || s[0] || ""; }
 const COLS = [
   ["star", "", i => `<button class="ic ${stars[i.no] ? "on" : ""}" data-star="${esc(i.no)}" title="관심">${stars[i.no] ? IC.starOn : IC.star}</button>`, "stk"],
   ["bell", "", i => `<button class="ic bell ${bells[i.no] ? "on" : ""}" data-bell="${esc(i.no)}" title="알림 표시">${bells[i.no] ? IC.bellOn : IC.bell}</button>`, "stk2"],
-  ["name", "공모명", i => `<a class="nm" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${(dleft(i.posted) ?? -9) >= -3 ? '<span class="tag new">new</span>' : ""}${(i.presmpt || 0) >= 1e9 ? '<span class="tag">hot</span>' : ""}<a class="ext" href="${esc(i.url)}" target="_blank" rel="noopener">${IC.ext}</a>`, "stk3"],
+  ["name", "공모명", i => `<a class="nm" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${(dleft(i.posted) ?? -9) >= -3 ? '<span class="tag new">new</span>' : ""}${(i.presmpt || 0) >= 1e9 ? '<span class="tag">hot</span>' : ""}${i.source === "세움터" ? '<span class="tag">세움터</span>' : ""}<a class="ext" href="${esc(i.url)}" target="_blank" rel="noopener">${IC.ext}</a>`, "stk3"],
   ["st", "진행상태", i => { const [t, c] = status(i); return `<span class="st ${c}">${t}</span>`; }],
   ["posted", "공고일", i => ymd(i.posted)],
   ["fee", "설계비(추정)", i => eok(i.presmpt), "num"],
@@ -246,7 +246,7 @@ function draw() {
     document.getElementById("bd").innerHTML += `<tr><td colspan="${vis.length}" class="more">${n === null ? "지난 공모에서도 찾는 중…" : n ? `<button class="chip arch" data-t="${AR}">${IC.past} 지난 공모에서 '${esc(q)}' ${n.toLocaleString("ko-KR")}건 보기</button>` : `지난 공모에는 '${esc(q)}'와 맞는 공모가 없습니다`}</td></tr>`;
   }
   document.getElementById("pg").innerHTML = pages > 1 ? Array.from({length: pages}, (_, n) => `<button class="${n + 1 === page ? "on" : ""}" data-pg="${n + 1}">${n + 1}</button>`).join("") : "";
-  document.getElementById("meta").textContent = `${window._upd || ""} 기준 · 진행 중 설계공모 ${D.length}건 · 표시 ${rows.length}건`;
+  document.getElementById("meta").textContent = `${window._upd || ""} 기준 · 진행 중 설계공모 ${D.length}건 [${window._src || ""}] · 표시 ${rows.length}건`;
 }
 function drawArchive() {
   if (!A) { loadArchive(); document.getElementById("hd").innerHTML = ""; document.getElementById("bd").innerHTML = `<tr><td class="empty">세움터 지난 공모를 불러오는 중…</td></tr>`; document.getElementById("pg").innerHTML = ""; return; }
@@ -317,12 +317,33 @@ function exportCsv() {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
   a.download = `설계공모_${new Date().toISOString().slice(0,10)}.csv`; a.click();
 }
-fetch("../data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+// 세움터에서 참가등록·작품접수 중인 공모를 진행 중 목록에 합침(나라장터와 겹치면 하나만)
+const norm = s => String(s || "").replace(/\(.*?\)|\[.*?\]|[^가-힣0-9A-Za-z]|건축|설계|제안|일반|공모|공고|용역|기본|실시|및/g, "");
+function seumterRows(list, g2b) {
+  const open = i => /참가등록중|작품접수중/.test(i.state) && [i.sub, (i.reg || [])[1]].some(v => (dleft(v) ?? -1) >= 0);
+  const dup = i => g2b.some(g => { const a = norm(g.name), b = norm(i.name);
+    return (a && b && (a === b || (Math.min(a.length, b.length) >= 6 && (a.includes(b) || b.includes(a)))))
+      || (i.fee && g.budget === i.fee && subEnd(g) === i.sub); });
+  return list.filter(i => open(i) && !dup(i)).map(i => {
+    const main = jMain(i).map(j => [j[0], j[1]]), rsv = jRsv(i).map(j => [j[0], j[1]]);
+    const reg = (i.reg || []).filter(Boolean);
+    return { no: "se-" + i.id, name: i.name, org: i.org, demand: i.org, source: "세움터", url: seum(i), posted: i.posted,
+      presmpt: i.fee, local: i.sido === "부산",
+      compe: { area_code: i.sido, reg, sub: i.sub ? [i.sub] : [], judge: i.judge, result: i.result,
+        judges: main.length || null, jlist: main.length ? { main, rsv } : null, cats: [],
+        type: /2단계/.test(i.method) ? "2단계" : /제안/.test(i.method) ? "제안" : /제한|지명/.test(i.method) ? "제한" : "일반" } };
+  });
+}
+const getJson = u => fetch(u + "?t=" + Date.now()).then(r => r.json());
+Promise.all([getJson("../data.json"), getJson("archive.json").catch(() => null)]).then(([d, ar]) => {
   window._upd = d.meta.updated;
+  if (ar) { A = ar.items || []; window._aupd = ar.updated; }
   const key = i => regEnd(i) || subEnd(i) || "9999";
-  D = d.items.filter(i => i.method === "설계공모").sort((a, b) => {
+  const g2b = d.items.filter(i => i.method === "설계공모");
+  D = g2b.concat(ar ? seumterRows(A, g2b) : []).sort((a, b) => {
     const pa = (dleft(key(a)) ?? 999) < 0, pb = (dleft(key(b)) ?? 999) < 0;
     return pa - pb || key(a).localeCompare(key(b)); });
+  window._src = `나라장터 ${g2b.length} · 세움터 ${D.length - g2b.length}` + (ar ? ` (세움터 ${ar.updated} 수집)` : " (세움터 자료를 불러오지 못함)");
   panels(); drawHead(); draw();
 }).catch(e => document.getElementById("meta").textContent = "불러오지 못했습니다: " + e);
 
@@ -352,7 +373,7 @@ document.addEventListener("click", e => {
   const c = i.compe || {}, jl = c.jlist;
   tip.innerHTML = `<h5>${IC.users} 심사위원 ${c.judges}인</h5>` + (jl
     ? `<ol>${li(jl.main)}</ol>` + (jl.rsv && jl.rsv.length ? `<div class="rv">예비: ${jl.rsv.map(([n, o]) => esc(n) + (o ? ` (${esc(o)})` : "")).join(", ")}</div>` : "")
-      + `<div class="ft">공고문 심사위원 명단 기준 · <a href="${esc(i.url)}" target="_blank" rel="noopener">원문 보기</a></div>`
+      + `<div class="ft">${i.source === "세움터" ? "세움터 등록" : "공고문"} 심사위원 명단 기준 · <a href="${esc(i.url)}" target="_blank" rel="noopener">원문 보기</a></div>`
     : `<div style="color:var(--sub);line-height:1.55">공고문에 명단이 표 그림으로 들어 있거나 아직 공개 전이라 이름을 읽지 못했습니다.</div><div class="ft"><a href="${esc(i.url)}" target="_blank" rel="noopener">공고문에서 확인</a></div>`);
   showTip(b, key);
 });
