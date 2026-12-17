@@ -859,6 +859,47 @@ def compe_info(it, now):
     return out
 
 
+# 공고문의 '입찰참가자격' 항목을 그대로 뽑아 앱에서 말풍선으로 보여줌
+_QUAL_HEAD = re.compile(r"^\s*(?:(\d{1,2})\s*[.)]|[Ⅰ-Ⅹ]+\s*[.)]?|[□■○◎●▣◆❍]\s*)?\s*(?:(?:전자)?(?:입\s*찰|견\s*적(?:\s*서)?(?:\s*제\s*출)?|제\s*안|용\s*역)\s*)?"
+                        r"(?:에?\s*)?참\s*가\s*(?:할\s*수\s*있는\s*)?자\s*격|^\s*(?:(\d{1,2})\s*[.)])?\s*(?:견적\s*(?:서\s*)?제출|입찰)\s*자\s*격")
+_QUAL_ITEM = re.compile(r"^\s*(?:\d{1,2}\s*[.)]|[가-하]\s*[.)]|\(\s*[\d가-하]{1,2}\s*\)|[①-⑳㉮-㉻]|[-–·•ㆍ○◎●□■▣◆❍※*▪‣∘])")
+_QUAL_KEYS = ("실적", "신용평가", "기술자", "기술인", "상근", "보유", "지정된", "직접생산", "소기업", "소상공인", "중소기업", "여성기업", "장애인기업")
+
+
+def qualification(text):
+    """공고문 글에서 참가자격 항목(full)과 꼭 확인할 조건(key)을 뽑음. 못 찾으면 None"""
+    lines = [re.sub(r"[ \t\u3000]+", " ", x).strip() for x in (text or "").splitlines()]
+    best = []
+    for i, line in enumerate(lines):
+        m = _QUAL_HEAD.search(line)
+        if not m or len(line) > 45:          # 긴 문장 속의 '참가자격'은 제목이 아님
+            continue
+        head = m.group(1) or m.group(2)
+        out = []
+        for x in lines[i + 1:i + 80]:
+            if not x or re.fullmatch(r"-?\s*\d{1,3}\s*-?", x):       # 빈 줄·쪽번호
+                continue
+            n = re.match(r"(\d{1,2})\s*\.\s*(?!\d)", x)
+            if n and head and int(n.group(1)) == int(head) + 1:      # 다음 번호 제목
+                break
+            if not head and re.match(r"[□■▣◆❍]|[Ⅰ-Ⅹ]+\s*\.", x) and out:
+                break
+            if out and not _QUAL_ITEM.match(x):
+                out[-1] += " " + x                                  # 줄바꿈으로 끊긴 문장 잇기
+            else:
+                out.append(x)
+        if len("".join(out)) > len("".join(best)):
+            best = out
+    if not best:
+        return None
+    full = "\n".join(best)
+    if len(full) > 3000:
+        full = full[:3000] + " … (이하 공고문 확인)"
+    key = [x for x in best if any(k in x for k in _QUAL_KEYS) and not re.search(r"부정당|조세포탈|청렴", x)]
+    key.sort(key=lambda x: 0 if "실적" in x else 1)
+    return {"full": full, "key": [_QUAL_ITEM.sub("", x).strip()[:300] for x in key[:4]]}
+
+
 def doc_check(items, now):
     """공고문·과업지시서를 열어 '건축사' 참가자격과 지역을 확인 (공고별 한 번만, 결과는 저장해 재사용)"""
     try:
@@ -871,9 +912,12 @@ def doc_check(items, now):
     for it in items:
         no = it["bidNtceNo"]
         key = f"{no}-{it.get('bidNtceOrd', '000')}"
-        if key in cache and cache[key].get("v") == 2:
-            out[no] = cache[key]
+        old = cache.get(key)
+        if old and old.get("v") == 3:
+            out[no] = old
             continue
+        if old and old.get("v") == 2:
+            out[no] = old                                # 다시 못 읽어도 이전 판단은 유지
         if done >= limit or time.time() > deadline:
             continue
         files = [(it.get(f"ntceSpecFileNm{i}") or "", it.get(f"ntceSpecDocUrl{i}") or "") for i in range(1, 11)]
@@ -897,7 +941,7 @@ def doc_check(items, now):
             for k, pat in FIELD_PAT.items():
                 if re.search(pat, win) and k not in fields:
                     fields.append(k)
-        res = {"v": 2, "fields": fields, "arch": bool(re.search(r"건축사(사무소|업무신고|법|자격|면허|등록)", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
+        res = {"v": 3, "cond": qualification(text), "fields": fields, "arch": bool(re.search(r"건축사(사무소|업무신고|법|자격|면허|등록)", t)) and not re.search(r"건축사.{0,6}(제외|불가)", t),
                "busan": "부산광역시" in t or "부산" in t,
                "files": opened, "at": now.strftime("%Y-%m-%d")}
         cache[key] = out[no] = res
@@ -1076,6 +1120,7 @@ def collect(api, now, stats):
             "presmpt": presmpt, "budget": budget, "bsis": bsis, "bsis_est": est,
             "team": team_of(lcn.get(no, []) if lcn is not None else rows_lic, it, it.get("_doc")),
             "compe": compe_info(it, now) if method == "설계공모" else None,
+            "cond": (it.get("_doc") or {}).get("cond"),
             "range": rng, "lower": lower, "lower_src": lower_src,
             "method": method, "price_based": price_based,
             "prices": bid_prices(bsis, lower, rng, rec) if price_based else None,

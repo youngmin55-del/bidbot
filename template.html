@@ -49,6 +49,15 @@
   .why{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.45}
   .bid tr.rec td{font-weight:700;color:var(--new)}
   .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .cond{margin-top:8px}
+  .cond summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--new);font-weight:700}
+  .cond summary::-webkit-details-marker{display:none}
+  .cond summary span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .cond summary em{font-style:normal;font-weight:400;color:var(--sub);white-space:nowrap}
+  .bubble{position:relative;margin-top:10px;padding:11px 12px;border:1px solid var(--new);border-radius:12px;background:var(--soft);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-height:320px;overflow-y:auto}
+  .bubble b{display:block;margin-bottom:4px}
+  .cond[open] summary{position:relative}
+  .cond[open] summary::after{content:"";position:absolute;left:18px;bottom:-15px;width:8px;height:8px;background:var(--soft);border:solid var(--new);border-width:1px 0 0 1px;transform:rotate(45deg);z-index:1}
   .warn{color:var(--new)}
   a.go.bid{background:var(--acc);color:#fff;border-color:var(--acc)}
   a.go{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
@@ -109,6 +118,15 @@ function dday(s){
   return diff <= 0 ? "오늘" : "D-" + diff;
 }
 
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function condNote(it){
+  const c = it.cond;
+  if (!c || !c.full) return "";
+  const key = c.key || [];
+  return `<details class="cond"><summary><span>${key.length ? "참가조건: " + esc(key[0]) : "참가자격 보기"}</span><em>눌러서 보기</em></summary>` +
+    `<div class="bubble">${key.length ? `<b>꼭 확인할 조건</b>${key.map(k => "· " + esc(k)).join("\n")}\n\n` : ""}<b>공고문의 참가자격 (자동 추출)</b>${esc(c.full)}</div></details>`;
+}
+
 function card(it){
   const regDd = it.reg_close ? dday(it.reg_close) : "";
   const dd = dday(it.close);
@@ -142,6 +160,7 @@ function card(it){
       <span class="b dd ${urgent?'urgent':''}">${badge}</span></div>
     <div class="name">${it.name}</div>
     <div class="org">${it.demand || it.org}${it.demand && it.org && it.demand!==it.org ? " · 공고 "+it.org : ""}</div>
+    ${condNote(it)}
     <dl>
       <dt>기초금액</dt><dd>${it.bsis ? won(it.bsis) + (it.bsis_est?" (추정)":"") : "-"}</dd>
       <dt>추정가격</dt><dd>${eok(it.presmpt)}</dd>
