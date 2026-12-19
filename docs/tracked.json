@@ -1199,8 +1199,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 190270000.0,
-  "rec_price": 184198596,
-  "rec_rate": 100.3,
+  "rec_price": 182637591,
+  "rec_rate": 99.45,
   "bsis": 209297000.0,
   "lower": 87.745
  },
@@ -1369,5 +1369,43 @@
   "rec_rate": 100.64,
   "bsis": 76000000.0,
   "lower": 89.745
+ },
+ "R26BK01915459": {
+  "name": "서울경일초 창조관 내진보강 구조 재설계용역",
+  "org": "서울특별시교육청 서울특별시성동광진교육지원청",
+  "open": "2026-12-21 13:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915459&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 13963636.0,
+  "rec_price": 13859271,
+  "rec_rate": 100.54
+ },
+ "R26BK01914789": {
+  "name": "공공주택 수열에너지 기본계획 수립 및 타당성 검토 용역",
+  "org": "경기주택도시공사",
+  "open": "2027-01-14 14:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914789&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 99560000.0
+ },
+ "R26BK01914864": {
+  "name": "건설종합체험관 건립 기본구상 연구 용역",
+  "org": "(재)건설기술교육원",
+  "open": "2027-01-05 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914864&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 63636364.0
+ },
+ "R26BK01914773": {
+  "name": "부산항 북항 크루즈터미널 증축 설계용역",
+  "org": "부산항만공사",
+  "open": "2027-01-12 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914773&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 152200000.0
  }
 }
