@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated": "2026-12-20 07:52",
-  "scanned": 6188,
+  "updated": "2026-12-20 09:27",
+  "scanned": 0,
   "count": 24,
   "new": 0,
   "region": "부산",
-  "calls": 437,
-  "error": null,
-  "stats_n": 11382,
-  "stats_error": null,
+  "calls": 0,
+  "error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc",
+  "stats_n": 11377,
+  "stats_error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02",
   "groups": {
    "철도": 0,
    "경찰": 0,
@@ -1109,10 +1109,10 @@
    "price_based": false,
    "prices": null,
    "region": "전국",
-   "local": false,
-   "license": "건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904857&bidPbancOrd=000",
-   "first_seen": "2026-12-16",
+   "local": true,
+   "license": "건축사사무소/4817 / 외국건축사/4824",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914773&bidPbancOrd=000",
+   "first_seen": "2026-12-19",
    "new": false
   },
   {
