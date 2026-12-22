@@ -1321,8 +1321,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 6260000.0,
-  "rec_price": 6227768,
-  "rec_rate": 100.49,
+  "rec_price": 6227148,
+  "rec_rate": 100.48,
   "bsis": 6886000.0,
   "lower": 90.0
  },
@@ -1365,8 +1365,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 69090909.0,
-  "rec_price": 68642720,
-  "rec_rate": 100.64,
+  "rec_price": 68710926,
+  "rec_rate": 100.74,
   "bsis": 76000000.0,
   "lower": 89.745
  },
@@ -1429,5 +1429,40 @@
   "presmpt": 16653636.0,
   "rec_price": 16520945,
   "rec_rate": 100.49
+ },
+ "R26BK01917883": {
+  "name": "연천군 두루미류 월동현황 및 농업경관 기반 서식지 보전방안 제안을 위한 기초 연구 용역",
+  "org": "경기도 연천군",
+  "open": "2026-12-23 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917883&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 17556288.0,
+  "rec_price": 15831519,
+  "rec_rate": 100.48
+ },
+ "LKG0144": {
+  "name": "석계 동원훈련장 야외화장실 신축 시설공사",
+  "org": "육군제53보병사단",
+  "open": "2026-12-29 10:30",
+  "url": "https://www.d2b.go.kr",
+  "ord": "000",
+  "source": "국방전자조달(D2B) 시설",
+  "rec_price": 802262917,
+  "rec_rate": 100.65,
+  "bsis": 888163000.0,
+  "lower": 89.745
+ },
+ "LKG0151": {
+  "name": "17해감대대 정비고 신축 시설공사",
+  "org": "육군제53보병사단",
+  "open": "2026-12-29 10:30",
+  "url": "https://www.d2b.go.kr",
+  "ord": "000",
+  "source": "국방전자조달(D2B) 시설",
+  "rec_price": 485054167,
+  "rec_rate": 100.65,
+  "bsis": 536990000.0,
+  "lower": 89.745
  }
 }
