@@ -1448,8 +1448,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 802262917,
-  "rec_rate": 100.65,
+  "rec_price": 802342625,
+  "rec_rate": 100.66,
   "bsis": 888163000.0,
   "lower": 89.745
  },
@@ -1460,8 +1460,8 @@
   "url": "https://www.d2b.go.kr",
   "ord": "000",
   "source": "국방전자조달(D2B) 시설",
-  "rec_price": 485054167,
-  "rec_rate": 100.65,
+  "rec_price": 485102359,
+  "rec_rate": 100.66,
   "bsis": 536990000.0,
   "lower": 89.745
  },
@@ -1482,5 +1482,102 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 1155196364.0
+ },
+ "R26BK01921994": {
+  "name": "고덕면 행정복지센터 및 고덕보건지소 건립공사 건축구조 BIM 전환설계 용역",
+  "org": "경기도 평택시",
+  "open": "2026-12-24 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921994&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 22201818.0,
+  "rec_price": 22020537,
+  "rec_rate": 100.47
+ },
+ "R26BK01922021": {
+  "name": "고덕면 행정복지센터 및 고덕보건지소 건립공사 인테리어 설계용역",
+  "org": "경기도 평택시",
+  "open": "2026-12-24 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922021&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 49010909.0,
+  "rec_price": 48610727,
+  "rec_rate": 100.47
+ },
+ "R26BK01920885": {
+  "name": "국립호남권청소년디딤센터 건립사업 설계의도 구현 용역",
+  "org": "성평등가족부",
+  "open": "2026-12-24 12:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920885&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 62910000.0,
+  "rec_price": 62501906,
+  "rec_rate": 100.64
+ },
+ "R26BK01921787": {
+  "name": "가창면민복지회관 건립공사 설계의도 구현 용역",
+  "org": "대구광역시 달성군",
+  "open": "2026-12-24 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921787&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 35739091.0,
+  "rec_price": 35126214,
+  "rec_rate": 99.56
+ },
+ "R26BK01922785": {
+  "name": "연천 실내테니스장 건축감리용역",
+  "org": "경기도 연천군",
+  "open": "2026-12-24 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922785&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 19945455.0,
+  "rec_price": 19796380,
+  "rec_rate": 100.54
+ },
+ "R26BK01918234": {
+  "name": "부산동부경찰서 자성대파출소 신축 건축공사 감리용역",
+  "org": "경찰청 부산광역시경찰청",
+  "open": "2026-12-30 13:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918234&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 10138182.0,
+  "rec_price": 9829463,
+  "rec_rate": 100.16,
+  "bsis": 11152000.0,
+  "lower": 88.0
+ },
+ "R26BK01923145": {
+  "name": "「해운대도서관 임대형 민간투자사업(BTL) 관리이행계획 수립」 중 기술적검토 및 비용추정",
+  "org": "재단법인 부산연구원",
+  "open": "2027-01-05 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923145&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 22727273.0,
+  "rec_price": 22140800,
+  "rec_rate": 100.64
+ },
+ "R26BK01921775": {
+  "name": "우암키움센터 조성사업 건축설계공모",
+  "org": "충청북도 청주시",
+  "open": "2027-01-29 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 175081818.0
+ },
+ "R26BK01921721": {
+  "name": "우암이음센터 조성사업 건축설계공모",
+  "org": "충청북도 청주시",
+  "open": "2027-01-28 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921721&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 140190909.0
  }
 }
