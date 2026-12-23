@@ -1365,8 +1365,8 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 69090909.0,
-  "rec_price": 68710926,
-  "rec_rate": 100.74,
+  "rec_price": 68642720,
+  "rec_rate": 100.64,
   "bsis": 76000000.0,
   "lower": 89.745
  },
@@ -1464,5 +1464,14 @@
   "rec_rate": 100.65,
   "bsis": 536990000.0,
   "lower": 89.745
+ },
+ "R26BK01919896": {
+  "name": "전북대학교 의대5호관 신축 설계 제안공모",
+  "org": "전북대학교",
+  "open": "2027-01-27 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919896&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 1155196364.0
  }
 }
