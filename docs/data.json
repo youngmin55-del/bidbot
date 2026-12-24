@@ -1,13 +1,13 @@
 {
  "meta": {
-  "updated": "2026-12-24 07:53",
-  "scanned": 5196,
+  "updated": "2026-12-24 09:35",
+  "scanned": 5169,
   "count": 20,
   "new": 1,
   "region": "부산",
-  "calls": 364,
+  "calls": 363,
   "error": null,
-  "stats_n": 13396,
+  "stats_n": 13405,
   "stats_error": null,
   "groups": {
    "철도": 0,
@@ -176,83 +176,6 @@
    "new": false
   },
   {
-   "no": "R26BK01920885",
-   "ord": "000",
-   "name": "국립호남권청소년디딤센터 건립사업 설계의도 구현 용역",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "성평등가족부",
-   "demand": "성평등가족부",
-   "posted": "2026-12-23 15:53:36",
-   "close": "2026-12-24 11:00:00",
-   "open": "2026-12-24 12:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 11:00:00",
-    "opengDt": "2026-12-24 12:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 62910000.0,
-   "budget": 69201000.0,
-   "bsis": 69201000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 61793916
-     },
-     {
-      "rate": 100.0,
-      "price": 62104438
-     },
-     {
-      "rate": 100.5,
-      "price": 62414960
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 60862349
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 63346527
-    },
-    "recommend": {
-     "rate": 100.64,
-     "n": 1464,
-     "wins": 248,
-     "basis": "국가기관 낙찰결과",
-     "q1": 100.64,
-     "q3": 100.64,
-     "price": 62501906
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920885&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
    "no": "R26BK01923227",
    "ord": "000",
    "name": "이수중 외 1교(율현초) 외벽보수 및 기타공사 설계용역",
@@ -314,8 +237,8 @@
     },
     "recommend": {
      "rate": 100.54,
-     "n": 6477,
-     "wins": 1107,
+     "n": 6512,
+     "wins": 1117,
      "basis": "지자체·교육청 낙찰결과",
      "q1": 100.54,
      "q3": 100.54,
@@ -328,6 +251,160 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923227&bidPbancOrd=000",
    "first_seen": "2026-12-24",
    "new": true
+  },
+  {
+   "no": "R26BK01920885",
+   "ord": "000",
+   "name": "국립호남권청소년디딤센터 건립사업 설계의도 구현 용역",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "성평등가족부",
+   "demand": "성평등가족부",
+   "posted": "2026-12-23 15:53:36",
+   "close": "2026-12-24 11:00:00",
+   "open": "2026-12-24 12:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-23 18:00",
+    "bidClseDt": "2026-12-24 11:00:00",
+    "opengDt": "2026-12-24 12:00:00"
+   },
+   "reg_close": "2026-12-23 18:00",
+   "presmpt": 62910000.0,
+   "budget": 69201000.0,
+   "bsis": 69201000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 61793916
+     },
+     {
+      "rate": 100.0,
+      "price": 62104438
+     },
+     {
+      "rate": 100.5,
+      "price": 62414960
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 60862349
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 63346527
+    },
+    "recommend": {
+     "rate": 100.64,
+     "n": 1471,
+     "wins": 249,
+     "basis": "국가기관 낙찰결과",
+     "q1": 100.64,
+     "q3": 100.64,
+     "price": 62501906
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920885&bidPbancOrd=000",
+   "first_seen": "2026-12-23",
+   "new": false
+  },
+  {
+   "no": "R26BK01922785",
+   "ord": "000",
+   "name": "연천 실내테니스장 건축감리용역",
+   "cat": "감리",
+   "group": "지자체·교육청",
+   "source": "나라장터",
+   "org": "경기도 연천군",
+   "demand": "경기도 연천군",
+   "posted": "2026-12-23 17:17:44",
+   "close": "2026-12-24 14:00:00",
+   "open": "2026-12-24 15:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2026-12-23 18:00",
+    "bidClseDt": "2026-12-24 14:00:00",
+    "opengDt": "2026-12-24 15:00:00"
+   },
+   "reg_close": "2026-12-23 18:00",
+   "presmpt": 19945455.0,
+   "budget": 21940000.0,
+   "bsis": 21940000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "확인",
+    "fields": [],
+    "note": "단독·공동 여부 공고문 확인 필요"
+   },
+   "compe": null,
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "수의(견적)",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 19591603
+     },
+     {
+      "rate": 100.0,
+      "price": 19690053
+     },
+     {
+      "rate": 100.5,
+      "price": 19788504
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 19296252
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 20083855
+    },
+    "recommend": {
+     "rate": 100.54,
+     "n": 6512,
+     "wins": 1117,
+     "basis": "지자체·교육청 낙찰결과",
+     "q1": 100.54,
+     "q3": 100.54,
+     "price": 19796380
+    }
+   },
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922785&bidPbancOrd=000",
+   "first_seen": "2026-12-23",
+   "new": false
   },
   {
    "no": "R26BK01922785",
@@ -733,8 +810,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 1464,
-     "wins": 248,
+     "n": 1471,
+     "wins": 249,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -865,7 +942,7 @@
     },
     "recommend": {
      "rate": 100.16,
-     "n": 65,
+     "n": 66,
      "wins": 22,
      "basis": "경찰 낙찰결과",
      "q1": 100.16,
@@ -992,8 +1069,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 1464,
-     "wins": 248,
+     "n": 1471,
+     "wins": 249,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -1275,6 +1352,102 @@
    "new": false
   },
   {
+   "no": "R26BK01921775",
+   "ord": "000",
+   "name": "우암키움센터 조성사업 건축설계공모",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "충청북도 청주시",
+   "demand": "충청북도 청주시",
+   "posted": "2026-12-23 13:38:40",
+   "close": "",
+   "open": "2027-01-29 15:00:00",
+   "dates": {
+    "opengDt": "2027-01-29 15:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 175081818.0,
+   "budget": 192590000.0,
+   "bsis": 192590000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 748.98,
+    "reg": [
+     "2026-12-31"
+    ],
+    "judge": "2027-02-18",
+    "result": null,
+    "verified": true,
+    "sub": [
+     "2027-01-29"
+    ],
+    "reg_how": "이메일",
+    "sub_how": "",
+    "judges": 5,
+    "jlist": {
+     "main": [
+      [
+       "고영목",
+       "㈜라온건축사사무소"
+      ],
+      [
+       "김태선",
+       "㈜팀텐 건축사사무소"
+      ],
+      [
+       "박기우",
+       "원광대학교"
+      ],
+      [
+       "김철환",
+       "대림대학교"
+      ],
+      [
+       "강미란",
+       "㈜건축사사무소 무드에이"
+      ]
+     ],
+     "rsv": [
+      [
+       "추후",
+       "공지 예비심사위원"
+      ]
+     ]
+    },
+    "form": "설계설명서",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-23",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [],
+    "area_code": "충북"
+   },
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
+   "first_seen": "2026-12-23",
+   "new": false
+  },
+  {
    "no": "R26BK01921721",
    "ord": "000",
    "name": "우암이음센터 조성사업 건축설계공모",
@@ -1375,102 +1548,6 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921721&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01921775",
-   "ord": "000",
-   "name": "우암키움센터 조성사업 건축설계공모",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "충청북도 청주시",
-   "demand": "충청북도 청주시",
-   "posted": "2026-12-23 13:38:40",
-   "close": "",
-   "open": "2027-01-29 15:00:00",
-   "dates": {
-    "opengDt": "2027-01-29 15:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 175081818.0,
-   "budget": 192590000.0,
-   "bsis": 192590000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 748.98,
-    "reg": [
-     "2026-12-31"
-    ],
-    "judge": "2027-02-18",
-    "result": null,
-    "verified": true,
-    "sub": [
-     "2027-01-29"
-    ],
-    "reg_how": "이메일",
-    "sub_how": "",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "고영목",
-       "㈜라온건축사사무소"
-      ],
-      [
-       "김태선",
-       "㈜팀텐 건축사사무소"
-      ],
-      [
-       "박기우",
-       "원광대학교"
-      ],
-      [
-       "김철환",
-       "대림대학교"
-      ],
-      [
-       "강미란",
-       "㈜건축사사무소 무드에이"
-      ]
-     ],
-     "rsv": [
-      [
-       "추후",
-       "공지 예비심사위원"
-      ]
-     ]
-    },
-    "form": "설계설명서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-23",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [],
-    "area_code": "충북"
-   },
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
    "first_seen": "2026-12-23",
    "new": false
   }
