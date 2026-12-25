@@ -1590,5 +1590,16 @@
   "presmpt": 19997273.0,
   "rec_price": 19847811,
   "rec_rate": 100.54
+ },
+ "R26BK01903293": {
+  "name": "여수공항 종단안전구역 확보 실시설계용역",
+  "org": "국토교통부 부산지방항공청",
+  "open": "2027-01-06 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01903293&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 108909091.0,
+  "rec_price": 108202603,
+  "rec_rate": 100.64
  }
 }

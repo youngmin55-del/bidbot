@@ -1,565 +1,26 @@
 {
  "meta": {
-  "updated": "2026-12-24 09:35",
-  "scanned": 5169,
-  "count": 20,
+  "updated": "2026-12-25 07:52",
+  "scanned": 4745,
+  "count": 15,
   "new": 1,
   "region": "부산",
-  "calls": 363,
+  "calls": 323,
   "error": null,
-  "stats_n": 13405,
+  "stats_n": 13930,
   "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 1,
    "국방": 2,
    "전력·원자력": 0,
-   "지자체·교육청": 5,
+   "지자체·교육청": 0,
    "공기업": 2,
    "국가기관": 8,
    "기타": 2
   }
  },
  "items": [
-  {
-   "no": "R26BK01922021",
-   "ord": "000",
-   "name": "고덕면 행정복지센터 및 고덕보건지소 건립공사 인테리어 설계용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 평택시",
-   "demand": "경기도 평택시",
-   "posted": "2026-12-23 14:33:41",
-   "close": "2026-12-24 10:00:00",
-   "open": "2026-12-24 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 10:00:00",
-    "opengDt": "2026-12-24 11:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 49010909.0,
-   "budget": 53912000.0,
-   "bsis": 53912000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 48141408
-     },
-     {
-      "rate": 100.0,
-      "price": 48383325
-     },
-     {
-      "rate": 100.5,
-      "price": 48625242
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 47415658
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 49350991
-    },
-    "recommend": {
-     "rate": 100.47,
-     "n": 19,
-     "wins": 7,
-     "basis": "경기도 평택시 낙찰결과",
-     "q1": 100.47,
-     "q3": 100.47,
-     "price": 48610727
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922021&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01921994",
-   "ord": "000",
-   "name": "고덕면 행정복지센터 및 고덕보건지소 건립공사 건축구조 BIM 전환설계 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 평택시",
-   "demand": "경기도 평택시",
-   "posted": "2026-12-23 14:29:14",
-   "close": "2026-12-24 10:00:00",
-   "open": "2026-12-24 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 10:00:00",
-    "opengDt": "2026-12-24 11:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 22201818.0,
-   "budget": 24422000.0,
-   "bsis": 24422000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 21807937
-     },
-     {
-      "rate": 100.0,
-      "price": 21917524
-     },
-     {
-      "rate": 100.5,
-      "price": 22027112
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 21479174
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 22355875
-    },
-    "recommend": {
-     "rate": 100.47,
-     "n": 19,
-     "wins": 7,
-     "basis": "경기도 평택시 낙찰결과",
-     "q1": 100.47,
-     "q3": 100.47,
-     "price": 22020537
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921994&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01923227",
-   "ord": "000",
-   "name": "이수중 외 1교(율현초) 외벽보수 및 기타공사 설계용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "서울특별시교육청 서울특별시강남서초교육지원청",
-   "demand": "서울특별시교육청 서울특별시강남서초교육지원청",
-   "posted": "2026-12-24 06:50:07",
-   "close": "2026-12-24 11:00:00",
-   "open": "2026-12-24 12:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-24 10:00",
-    "bidClseDt": "2026-12-24 11:00:00",
-    "opengDt": "2026-12-24 12:00:00"
-   },
-   "reg_close": "2026-12-24 10:00",
-   "presmpt": 19997273.0,
-   "budget": 21997000.0,
-   "bsis": 21997000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 19642502
-     },
-     {
-      "rate": 100.0,
-      "price": 19741208
-     },
-     {
-      "rate": 100.5,
-      "price": 19839914
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 19346384
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 20136032
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 6512,
-     "wins": 1117,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 19847811
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923227&bidPbancOrd=000",
-   "first_seen": "2026-12-24",
-   "new": true
-  },
-  {
-   "no": "R26BK01920885",
-   "ord": "000",
-   "name": "국립호남권청소년디딤센터 건립사업 설계의도 구현 용역",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "성평등가족부",
-   "demand": "성평등가족부",
-   "posted": "2026-12-23 15:53:36",
-   "close": "2026-12-24 11:00:00",
-   "open": "2026-12-24 12:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 11:00:00",
-    "opengDt": "2026-12-24 12:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 62910000.0,
-   "budget": 69201000.0,
-   "bsis": 69201000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 61793916
-     },
-     {
-      "rate": 100.0,
-      "price": 62104438
-     },
-     {
-      "rate": 100.5,
-      "price": 62414960
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 60862349
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 63346527
-    },
-    "recommend": {
-     "rate": 100.64,
-     "n": 1471,
-     "wins": 249,
-     "basis": "국가기관 낙찰결과",
-     "q1": 100.64,
-     "q3": 100.64,
-     "price": 62501906
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920885&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01922785",
-   "ord": "000",
-   "name": "연천 실내테니스장 건축감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 연천군",
-   "demand": "경기도 연천군",
-   "posted": "2026-12-23 17:17:44",
-   "close": "2026-12-24 14:00:00",
-   "open": "2026-12-24 15:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 14:00:00",
-    "opengDt": "2026-12-24 15:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 19945455.0,
-   "budget": 21940000.0,
-   "bsis": 21940000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 19591603
-     },
-     {
-      "rate": 100.0,
-      "price": 19690053
-     },
-     {
-      "rate": 100.5,
-      "price": 19788504
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 19296252
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 20083855
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 6512,
-     "wins": 1117,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 19796380
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922785&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01922785",
-   "ord": "000",
-   "name": "연천 실내테니스장 건축감리용역",
-   "cat": "감리",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "경기도 연천군",
-   "demand": "경기도 연천군",
-   "posted": "2026-12-23 17:17:44",
-   "close": "2026-12-24 14:00:00",
-   "open": "2026-12-24 15:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 14:00:00",
-    "opengDt": "2026-12-24 15:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 19945455.0,
-   "budget": 21940000.0,
-   "bsis": 21940000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "확인",
-    "fields": [],
-    "note": "단독·공동 여부 공고문 확인 필요"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 19591603
-     },
-     {
-      "rate": 100.0,
-      "price": 19690053
-     },
-     {
-      "rate": 100.5,
-      "price": 19788504
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 19296252
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 20083855
-    },
-    "recommend": {
-     "rate": 100.54,
-     "n": 6477,
-     "wins": 1107,
-     "basis": "지자체·교육청 낙찰결과",
-     "q1": 100.54,
-     "q3": 100.54,
-     "price": 19796380
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922785&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01921787",
-   "ord": "000",
-   "name": "가창면민복지회관 건립공사 설계의도 구현 용역",
-   "cat": "설계",
-   "group": "지자체·교육청",
-   "source": "나라장터",
-   "org": "대구광역시 달성군",
-   "demand": "대구광역시 달성군",
-   "posted": "2026-12-23 14:01:13",
-   "close": "2026-12-24 14:00:00",
-   "open": "2026-12-24 15:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-23 18:00",
-    "bidClseDt": "2026-12-24 14:00:00",
-    "opengDt": "2026-12-24 15:00:00"
-   },
-   "reg_close": "2026-12-23 18:00",
-   "presmpt": 35739091.0,
-   "budget": 39313000.0,
-   "bsis": 39313000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": null,
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "수의(견적)",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 35105045
-     },
-     {
-      "rate": 100.0,
-      "price": 35281452
-     },
-     {
-      "rate": 100.5,
-      "price": 35457860
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 34575823
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 35987081
-    },
-    "recommend": {
-     "rate": 99.56,
-     "n": 20,
-     "wins": 3,
-     "basis": "대구광역시 달성군 낙찰결과",
-     "q1": 99.56,
-     "q3": 99.56,
-     "price": 35126214
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921787&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
   {
    "no": "R26BK01901020",
    "ord": "000",
@@ -613,71 +74,6 @@
    "new": false
   },
   {
-   "no": "LKG0144",
-   "ord": "",
-   "name": "석계 동원훈련장 야외화장실 신축 시설공사",
-   "cat": "설계",
-   "group": "국방",
-   "source": "국방전자조달(D2B) 시설",
-   "org": "육군제53보병사단",
-   "demand": "",
-   "posted": "20261221",
-   "close": "2026-12-29 10:00",
-   "open": "2026-12-29 10:30",
-   "reg_close": "2026-12-28 16:00",
-   "presmpt": null,
-   "budget": null,
-   "bsis": 888163000.0,
-   "bsis_est": false,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "제한경쟁",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 793096475
-     },
-     {
-      "rate": 100.0,
-      "price": 797081885
-     },
-     {
-      "rate": 100.5,
-      "price": 801067294
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 781140247
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 813023523
-    },
-    "recommend": {
-     "rate": 100.66,
-     "n": 75,
-     "wins": 21,
-     "basis": "국방 낙찰결과",
-     "q1": 100.66,
-     "q3": 100.66,
-     "price": 802342625
-    }
-   },
-   "region": "공고문 확인(영남권 발주)",
-   "license": "공고문 확인",
-   "local": false,
-   "url": "https://www.d2b.go.kr",
-   "first_seen": "2026-12-22",
-   "new": false
-  },
-  {
    "no": "LKG0151",
    "ord": "",
    "name": "17해감대대 정비고 신축 시설공사",
@@ -727,12 +123,77 @@
     },
     "recommend": {
      "rate": 100.66,
-     "n": 75,
-     "wins": 21,
+     "n": 82,
+     "wins": 23,
      "basis": "국방 낙찰결과",
      "q1": 100.66,
      "q3": 100.66,
      "price": 485102359
+    }
+   },
+   "region": "공고문 확인(영남권 발주)",
+   "license": "공고문 확인",
+   "local": false,
+   "url": "https://www.d2b.go.kr",
+   "first_seen": "2026-12-22",
+   "new": false
+  },
+  {
+   "no": "LKG0144",
+   "ord": "",
+   "name": "석계 동원훈련장 야외화장실 신축 시설공사",
+   "cat": "설계",
+   "group": "국방",
+   "source": "국방전자조달(D2B) 시설",
+   "org": "육군제53보병사단",
+   "demand": "",
+   "posted": "20261221",
+   "close": "2026-12-29 10:00",
+   "open": "2026-12-29 10:30",
+   "reg_close": "2026-12-28 16:00",
+   "presmpt": null,
+   "budget": null,
+   "bsis": 888163000.0,
+   "bsis_est": false,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "제한경쟁",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 793096475
+     },
+     {
+      "rate": 100.0,
+      "price": 797081885
+     },
+     {
+      "rate": 100.5,
+      "price": 801067294
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 781140247
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 813023523
+    },
+    "recommend": {
+     "rate": 100.66,
+     "n": 82,
+     "wins": 23,
+     "basis": "국방 낙찰결과",
+     "q1": 100.66,
+     "q3": 100.66,
+     "price": 802342625
     }
    },
    "region": "공고문 확인(영남권 발주)",
@@ -942,7 +403,7 @@
     },
     "recommend": {
      "rate": 100.16,
-     "n": 66,
+     "n": 72,
      "wins": 22,
      "basis": "경찰 낙찰결과",
      "q1": 100.16,
@@ -1069,8 +530,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 1471,
-     "wins": 249,
+     "n": 1543,
+     "wins": 256,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -1134,6 +595,83 @@
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914864&bidPbancOrd=000",
    "first_seen": "2026-12-19",
    "new": false
+  },
+  {
+   "no": "R26BK01903293",
+   "ord": "000",
+   "name": "여수공항 종단안전구역 확보 실시설계용역",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "조달청 부산지방조달청",
+   "demand": "국토교통부 부산지방항공청",
+   "posted": "2026-12-24 14:03:17",
+   "close": "2027-01-06 10:00:00",
+   "open": "2027-01-06 11:00:00",
+   "dates": {
+    "bidQlfctRgstDt": "2027-01-05 18:00",
+    "bidClseDt": "2027-01-06 10:00:00",
+    "opengDt": "2027-01-06 11:00:00"
+   },
+   "reg_close": "2027-01-05 18:00",
+   "presmpt": 108909091.0,
+   "budget": 119800000.0,
+   "bsis": 119800000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": null,
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "공고",
+   "method": "적격심사",
+   "price_based": true,
+   "prices": {
+    "targets": [
+     {
+      "rate": 99.5,
+      "price": 106976938
+     },
+     {
+      "rate": 100.0,
+      "price": 107514510
+     },
+     {
+      "rate": 100.5,
+      "price": 108052083
+     }
+    ],
+    "range_low": {
+     "rate": 98.0,
+     "price": 105364220
+    },
+    "range_high": {
+     "rate": 102.0,
+     "price": 109664801
+    },
+    "recommend": {
+     "rate": 100.64,
+     "n": 1543,
+     "wins": 256,
+     "basis": "국가기관 낙찰결과",
+     "q1": 100.64,
+     "q3": 100.64,
+     "price": 108202603
+    }
+   },
+   "region": "부산광역시",
+   "local": true,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01903293&bidPbancOrd=000",
+   "first_seen": "2026-12-25",
+   "new": true
   },
   {
    "no": "R26BK01920690",
@@ -1814,7 +1352,8 @@
   "R26BK01923145": "2026-12-23",
   "R26BK01921775": "2026-12-23",
   "R26BK01921721": "2026-12-23",
-  "R26BK01923227": "2026-12-24"
+  "R26BK01923227": "2026-12-24",
+  "R26BK01903293": "2026-12-25"
  },
  "outcomes": [
   {
@@ -1840,26 +1379,26 @@
    "plan": 14832729
   },
   {
-   "name": "화명중학교 장애인승강기실 증축공사 감리용역",
-   "org": "부산광역시교육청 부산광역시북부교육지원청",
-   "open": "2026-12-17 11:00:00",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898388&bidPbancOrd=000",
+   "name": "전기자동차 충전 기반조성 및 부대공사 실시설계 용역",
+   "org": "전북대학교",
+   "open": "2026-12-22 11:00:00",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01906270&bidPbancOrd=000",
    "ord": "000",
    "source": "나라장터",
-   "presmpt": 2490000.0,
-   "rec_price": 2476933,
-   "rec_rate": 100.48,
-   "bsis": 2739000.0,
-   "lower": 90.0,
-   "no": "R26BK01898388",
-   "rate": 100.706,
-   "win_rate": 90.009,
-   "winner": "바오건축사사무소",
-   "cnt": 239,
-   "date": "2026-12-17",
-   "amt": 2482750,
-   "verdict": "하한 미달",
-   "plan": 2758324
+   "presmpt": 46702727.0,
+   "rec_price": 45637719,
+   "rec_rate": 100.95,
+   "bsis": 51373000.0,
+   "lower": 88.0,
+   "no": "R26BK01906270",
+   "rate": 99.65,
+   "win_rate": 88.108,
+   "winner": "(주)한국전력전문기술",
+   "cnt": 27,
+   "date": "2026-12-22",
+   "amt": 45105400,
+   "verdict": "낙찰가보다 높음",
+   "plan": 51192989
   }
  ]
 }
