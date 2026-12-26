@@ -1,11 +1,11 @@
 {
  "meta": {
-  "updated": "2026-12-26 07:52",
-  "scanned": 3834,
+  "updated": "2026-12-26 09:01",
+  "scanned": 3833,
   "count": 13,
   "new": 0,
   "region": "부산",
-  "calls": 248,
+  "calls": 249,
   "error": null,
   "stats_n": 13931,
   "stats_error": null,
@@ -775,102 +775,6 @@
    "new": false
   },
   {
-   "no": "R26BK01921775",
-   "ord": "000",
-   "name": "우암키움센터 조성사업 건축설계공모",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "충청북도 청주시",
-   "demand": "충청북도 청주시",
-   "posted": "2026-12-23 13:38:40",
-   "close": "",
-   "open": "2027-01-29 15:00:00",
-   "dates": {
-    "opengDt": "2027-01-29 15:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 175081818.0,
-   "budget": 192590000.0,
-   "bsis": 192590000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 748.98,
-    "reg": [
-     "2026-12-31"
-    ],
-    "judge": "2027-02-18",
-    "result": null,
-    "verified": true,
-    "sub": [
-     "2027-01-29"
-    ],
-    "reg_how": "이메일",
-    "sub_how": "",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "고영목",
-       "㈜라온건축사사무소"
-      ],
-      [
-       "김태선",
-       "㈜팀텐 건축사사무소"
-      ],
-      [
-       "박기우",
-       "원광대학교"
-      ],
-      [
-       "김철환",
-       "대림대학교"
-      ],
-      [
-       "강미란",
-       "㈜건축사사무소 무드에이"
-      ]
-     ],
-     "rsv": [
-      [
-       "추후",
-       "공지 예비심사위원"
-      ]
-     ]
-    },
-    "form": "설계설명서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-23",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [],
-    "area_code": "충북"
-   },
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
    "no": "R26BK01921721",
    "ord": "000",
    "name": "우암이음센터 조성사업 건축설계공모",
@@ -971,6 +875,102 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921721&bidPbancOrd=000",
+   "first_seen": "2026-12-23",
+   "new": false
+  },
+  {
+   "no": "R26BK01921775",
+   "ord": "000",
+   "name": "우암키움센터 조성사업 건축설계공모",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "충청북도 청주시",
+   "demand": "충청북도 청주시",
+   "posted": "2026-12-23 13:38:40",
+   "close": "",
+   "open": "2027-01-29 15:00:00",
+   "dates": {
+    "opengDt": "2027-01-29 15:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 175081818.0,
+   "budget": 192590000.0,
+   "bsis": 192590000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 748.98,
+    "reg": [
+     "2026-12-31"
+    ],
+    "judge": "2027-02-18",
+    "result": null,
+    "verified": true,
+    "sub": [
+     "2027-01-29"
+    ],
+    "reg_how": "이메일",
+    "sub_how": "",
+    "judges": 5,
+    "jlist": {
+     "main": [
+      [
+       "고영목",
+       "㈜라온건축사사무소"
+      ],
+      [
+       "김태선",
+       "㈜팀텐 건축사사무소"
+      ],
+      [
+       "박기우",
+       "원광대학교"
+      ],
+      [
+       "김철환",
+       "대림대학교"
+      ],
+      [
+       "강미란",
+       "㈜건축사사무소 무드에이"
+      ]
+     ],
+     "rsv": [
+      [
+       "추후",
+       "공지 예비심사위원"
+      ]
+     ]
+    },
+    "form": "설계설명서",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-23",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [],
+    "area_code": "충북"
+   },
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
    "first_seen": "2026-12-23",
    "new": false
   }
