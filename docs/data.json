@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated": "2026-12-26 09:01",
-  "scanned": 3833,
+  "updated": "2026-12-27 07:53",
+  "scanned": 0,
   "count": 13,
   "new": 0,
   "region": "부산",
-  "calls": 249,
-  "error": null,
+  "calls": 0,
+  "error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc",
   "stats_n": 13931,
-  "stats_error": null,
+  "stats_error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02",
   "groups": {
    "철도": 0,
    "경찰": 1,
