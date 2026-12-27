@@ -1,13 +1,13 @@
 {
  "meta": {
-  "updated": "2026-12-27 08:42",
-  "scanned": 3832,
+  "updated": "2026-12-28 07:52",
+  "scanned": 3823,
   "count": 13,
   "new": 0,
   "region": "부산",
-  "calls": 246,
+  "calls": 245,
   "error": null,
-  "stats_n": 13933,
+  "stats_n": 13937,
   "stats_error": null,
   "groups": {
    "철도": 0,
@@ -485,8 +485,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 1569,
-     "wins": 262,
+     "n": 1600,
+     "wins": 269,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
@@ -613,8 +613,8 @@
     },
     "recommend": {
      "rate": 100.64,
-     "n": 1569,
-     "wins": 262,
+     "n": 1600,
+     "wins": 269,
      "basis": "국가기관 낙찰결과",
      "q1": 100.64,
      "q3": 100.64,
