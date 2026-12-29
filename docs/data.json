@@ -1,291 +1,26 @@
 {
  "meta": {
-  "updated": "2026-12-29 09:04",
-  "scanned": 0,
-  "count": 12,
+  "updated": "2026-12-30 07:52",
+  "scanned": 1731,
+  "count": 7,
   "new": 0,
   "region": "부산",
-  "calls": 0,
-  "error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc02 // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServc",
-  "stats_n": 13937,
-  "stats_error": " [원문] URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail // URLError: <urlopen error timed out> | https://apis.data.go.kr/1230000/as/ScsbidInfoService/getOpengResultListInfoServcPreparPcDetail02",
+  "calls": 164,
+  "error": null,
+  "stats_n": 14858,
+  "stats_error": null,
   "groups": {
    "철도": 0,
    "경찰": 1,
-   "국방": 2,
+   "국방": 0,
    "전력·원자력": 0,
    "지자체·교육청": 0,
    "공기업": 0,
-   "국가기관": 7,
-   "기타": 2
+   "국가기관": 5,
+   "기타": 1
   }
  },
  "items": [
-  {
-   "no": "LKG0151",
-   "ord": "",
-   "name": "17해감대대 정비고 신축 시설공사",
-   "cat": "설계",
-   "group": "국방",
-   "source": "국방전자조달(D2B) 시설",
-   "org": "육군제53보병사단",
-   "demand": "",
-   "posted": "20261221",
-   "close": "2026-12-29 10:00",
-   "open": "2026-12-29 10:30",
-   "reg_close": "2026-12-28 16:00",
-   "presmpt": null,
-   "budget": null,
-   "bsis": 536990000.0,
-   "bsis_est": false,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "제한경쟁",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 479512068
-     },
-     {
-      "rate": 100.0,
-      "price": 481921676
-     },
-     {
-      "rate": 100.5,
-      "price": 484331284
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 472283242
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 491560110
-    },
-    "recommend": {
-     "rate": 100.66,
-     "n": 82,
-     "wins": 23,
-     "basis": "국방 낙찰결과",
-     "q1": 100.66,
-     "q3": 100.66,
-     "price": 485102359
-    }
-   },
-   "region": "공고문 확인(영남권 발주)",
-   "license": "공고문 확인",
-   "local": false,
-   "url": "https://www.d2b.go.kr",
-   "first_seen": "2026-12-22",
-   "new": false
-  },
-  {
-   "no": "LKG0144",
-   "ord": "",
-   "name": "석계 동원훈련장 야외화장실 신축 시설공사",
-   "cat": "설계",
-   "group": "국방",
-   "source": "국방전자조달(D2B) 시설",
-   "org": "육군제53보병사단",
-   "demand": "",
-   "posted": "20261221",
-   "close": "2026-12-29 10:00",
-   "open": "2026-12-29 10:30",
-   "reg_close": "2026-12-28 16:00",
-   "presmpt": null,
-   "budget": null,
-   "bsis": 888163000.0,
-   "bsis_est": false,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "제한경쟁",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 793096475
-     },
-     {
-      "rate": 100.0,
-      "price": 797081885
-     },
-     {
-      "rate": 100.5,
-      "price": 801067294
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 781140247
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 813023523
-    },
-    "recommend": {
-     "rate": 100.66,
-     "n": 82,
-     "wins": 23,
-     "basis": "국방 낙찰결과",
-     "q1": 100.66,
-     "q3": 100.66,
-     "price": 802342625
-    }
-   },
-   "region": "공고문 확인(영남권 발주)",
-   "license": "공고문 확인",
-   "local": false,
-   "url": "https://www.d2b.go.kr",
-   "first_seen": "2026-12-22",
-   "new": false
-  },
-  {
-   "no": "R26BK01910827",
-   "ord": "000",
-   "name": "한국전통문화대학교 전통조경학과 온실 개축공사 설계 용역",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "국가유산청 한국전통문화대학교",
-   "demand": "국가유산청 한국전통문화대학교",
-   "posted": "2026-12-17 10:23:04",
-   "close": "2026-12-29 10:00:00",
-   "open": "2026-12-29 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-28 18:00",
-    "bidClseDt": "2026-12-29 10:00:00",
-    "opengDt": "2026-12-29 11:00:00"
-   },
-   "reg_close": "2026-12-28 18:00",
-   "presmpt": 69090909.0,
-   "budget": 76000000.0,
-   "bsis": 76000000.0,
-   "bsis_est": false,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "설계업(종합설계",
-     "설계업(전문설계"
-    ],
-    "note": "면허 조건상 설계업(종합설계·설계업(전문설계 분야와 함께(공동수급)"
-   },
-   "compe": null,
-   "cond": {
-    "full": "가. 이 입찰은 전자입찰이며, 반드시 나라장터 입찰서비스를 이용하여 입찰서를 제출하여야 합니다.\n나. 전자입찰 입찰자 미등록업체는 조달청 입찰참가자격 규정에 따라 입찰서 제출 전일까지(평일에 한함) 조달청 국가종합전자조달시스템(https://www.g2b.go.kr)에 전자입찰 입찰자 등록을 하여야 합니다. 등록절차와 나라장터(G2B) 이용안내는 정부조달콜센터(☎ 지역번호 없이 1588-0800)로 문의하시기 바랍니다.\n다. 유의사항\n1) 이 입찰은 「국가종합전자조달시스템 전자입찰특별유의서」 제7조에 따른 신원확인 입찰이 적용 되며, 국가종합전자조달시스템 입찰참가자격등록규정 제2조제1항16호에 따른 개인인증수단을 이용(공동인증서 제외)하여 신원을 확인받은 후 입찰에 참가하여야 합니다.\n2) 「국가를 당사자로 하는 계약에 관한 법률」제27조의5 및 같은 법 시행령 제12조제 3항에 따라 ‘조세포탈 등을 한 자’로서 유죄판결이 확정된 날부터 2년이 지나지 아니한 자는 입찰에 참여 할 수 없습니다.\n3) 입찰자는 같은 법 시행령 제12조 제3항 각 호에 해당하지 아니한다는 서약서를 입찰시 제출 하여야 합니다. 만일 서약내용이 허위로 판명될 경우 계약의 해제․해지를 당할 수 있고, 부정당업자 입찰참가자격제한처분을 받을 수 있습니다.",
-    "key": []
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "공고",
-   "method": "적격심사",
-   "price_based": true,
-   "prices": {
-    "targets": [
-     {
-      "rate": 99.5,
-      "price": 67865169
-     },
-     {
-      "rate": 100.0,
-      "price": 68206200
-     },
-     {
-      "rate": 100.5,
-      "price": 68547231
-     }
-    ],
-    "range_low": {
-     "rate": 98.0,
-     "price": 66842076
-    },
-    "range_high": {
-     "rate": 102.0,
-     "price": 69570324
-    },
-    "recommend": {
-     "rate": 100.64,
-     "n": 1471,
-     "wins": 249,
-     "basis": "국가기관 낙찰결과",
-     "q1": 100.64,
-     "q3": 100.64,
-     "price": 68642720
-    }
-   },
-   "region": "전국",
-   "local": false,
-   "license": "건축사사무소/4817 / 설계업(종합설계)/1105 / 설계업(전문설계1종)/1106",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910827&bidPbancOrd=000",
-   "first_seen": "2026-12-17",
-   "new": false
-  },
-  {
-   "no": "R26BK01904628",
-   "ord": "000",
-   "name": "중소규모 공도주택 스마트 주차시설 도입을 위한 제도개선 연구",
-   "cat": "연구",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "국토교통부",
-   "demand": "국토교통부",
-   "posted": "2026-12-15 10:24:22",
-   "close": "2026-12-29 10:00:00",
-   "open": "2026-12-29 11:00:00",
-   "dates": {
-    "bidQlfctRgstDt": "2026-12-28 18:00",
-    "bidClseDt": "2026-12-29 10:00:00",
-    "opengDt": "2026-12-29 11:00:00"
-   },
-   "reg_close": "2026-12-28 18:00",
-   "presmpt": 40000000.0,
-   "budget": 44000000.0,
-   "bsis": 44000000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "건축사 단독 가능 · 공동수급도 허용((전자)분담이행)"
-   },
-   "compe": null,
-   "cond": {
-    "full": "( ) 가 ｢국가를 당사자로 하는 계약에 관한 법률 제 조 부정당업자의 입찰참가 자격제 . 27 ( 한 에 해당되지 아니한 자 ) 나 ｢국가를 당사자로 하는 계약에 관한 법률 제 조의 조세포탈 등을 한 자의 입 . 27 5( 찰 참가자격 제한 에 해당되지 아니한 자 ) 다 ｢국가를 당사자로 하는 계약에 관한 법률 시행령｣ 제 조 경쟁 입찰의 참가자격 . 12 ( ) 및 같은 법 시행규칙 제 조 입찰참가자격요건의 증명 에 따른 일반경쟁 입찰 참가 14 ( ) 자격을 구비한 자 라 국가종합전자조달시스템 나라장터 에 학술연구용역(업종코드 : 1169)과 건축사사무소 . ( ) (업종코드 : 4817)로 입찰참가자격 등록한 자\n마. 「중소기업기본법」 제2조제2항에 따른 소기업 또는 「소상공인 보호 및 지원에 관한 법률」제2조에 따른 소상공인인 자로서 「중소기업 범위 및 확인에 관한 규정」에 따라 발급된 소기업․소상공인 확인서(입찰서 제출 마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함)를 소지한 자 단, 연구부문(업종코드 : 1169)은 중소기업제품 구매촉진 및 판로지원에 관한 법률 시행령 제2조의3에 의한 예외사항에 해당되므로 비영리법인인 경우 이를 확인 할 수 있는 법인설립허가서 등 증빙서류 제출\n※ <소기업ㆍ소상공인 확인서>는 중소기업 공공구매 종합정보망에서 확인 가능하며, 확인되지 않을 경우 입찰참가 자격이 없음(입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 하며, 입찰참가시 확인서 제출요)\n※ 공동수급(분담이행방식)을 허용하며, 공동수급업체 구성원은 「국가를 당사자로 하는 계약에 관한 법률」 시행령 제12조 및 같은 법 시행규칙 제14조,「중소기업 제품 구매촉진 및 판로지원에 관한 법률」 시행령 제2조의2(단, 연구부문 비영리법인의 경우 해당 없음)의 규정에 저촉되지 않아야 함",
-    "key": [
-     "「중소기업기본법」 제2조제2항에 따른 소기업 또는 「소상공인 보호 및 지원에 관한 법률」제2조에 따른 소상공인인 자로서 「중소기업 범위 및 확인에 관한 규정」에 따라 발급된 소기업․소상공인 확인서(입찰서 제출 마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함)를 소지한 자 단, 연구부문(업종코드 : 1169)은 중소기업제품 구매촉진 및 판로지원에 관한 법률 시행령 제2조의3에 의한 예외사항에 해당되므로 비영리법인인 경우 이를 확인 할 수 있는 법인설립허가서 등 증빙서류 제출",
-     "<소기업ㆍ소상공인 확인서>는 중소기업 공공구매 종합정보망에서 확인 가능하며, 확인되지 않을 경우 입찰참가 자격이 없음(입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 하며, 입찰참가시 확인서 제출요)",
-     "공동수급(분담이행방식)을 허용하며, 공동수급업체 구성원은 「국가를 당사자로 하는 계약에 관한 법률」 시행령 제12조 및 같은 법 시행규칙 제14조,「중소기업 제품 구매촉진 및 판로지원에 관한 법률」 시행령 제2조의2(단, 연구부문 비영리법인의 경우 해당 없음)의 규정에 저촉되지 않아야 함"
-    ]
-   },
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "협상에 의한 계약",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "학술.연구용역/1169 / 건축사사무소/4817",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904628&bidPbancOrd=000",
-   "first_seen": "2026-12-16",
-   "new": false
-  },
   {
    "no": "R26BK01918234",
    "ord": "000",
@@ -351,8 +86,8 @@
     },
     "recommend": {
      "rate": 100.16,
-     "n": 72,
-     "wins": 22,
+     "n": 82,
+     "wins": 24,
      "basis": "경찰 낙찰결과",
      "q1": 100.16,
      "q3": 100.16,
@@ -432,13 +167,13 @@
      "price": 22440000
     },
     "recommend": {
-     "rate": 100.64,
-     "n": 1600,
-     "wins": 269,
+     "rate": 100.63,
+     "n": 1804,
+     "wins": 304,
      "basis": "국가기관 낙찰결과",
-     "q1": 100.64,
-     "q3": 100.64,
-     "price": 22140800
+     "q1": 100.63,
+     "q3": 100.63,
+     "price": 22138600
     }
    },
    "region": "부산광역시",
@@ -519,8 +254,8 @@
    "reg_close": "2027-01-05 18:00",
    "presmpt": 108909091.0,
    "budget": 119800000.0,
-   "bsis": 119800000.0,
-   "bsis_est": true,
+   "bsis": 117906000.0,
+   "bsis_est": false,
    "team": {
     "type": "단독",
     "fields": [],
@@ -540,33 +275,33 @@
     "targets": [
      {
       "rate": 99.5,
-      "price": 106976938
+      "price": 105285667
      },
      {
       "rate": 100.0,
-      "price": 107514510
+      "price": 105814740
      },
      {
       "rate": 100.5,
-      "price": 108052083
+      "price": 106343814
      }
     ],
     "range_low": {
      "rate": 98.0,
-     "price": 105364220
+     "price": 103698445
     },
     "range_high": {
      "rate": 102.0,
-     "price": 109664801
+     "price": 107931035
     },
     "recommend": {
-     "rate": 100.64,
-     "n": 1600,
-     "wins": 269,
+     "rate": 100.63,
+     "n": 1804,
+     "wins": 304,
      "basis": "국가기관 낙찰결과",
-     "q1": 100.64,
-     "q3": 100.64,
-     "price": 108202603
+     "q1": 100.63,
+     "q3": 100.63,
+     "price": 106481373
     }
    },
    "region": "부산광역시",
@@ -618,203 +353,6 @@
    "local": false,
    "license": "학술.연구용역/1169",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920690&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01919896",
-   "ord": "000",
-   "name": "전북대학교 의대5호관 신축 설계 제안공모",
-   "cat": "설계",
-   "group": "기타",
-   "source": "나라장터",
-   "org": "전북대학교",
-   "demand": "전북대학교",
-   "posted": "2026-12-22 15:45:58",
-   "close": "",
-   "open": "2027-01-27 17:00:00",
-   "dates": {
-    "opengDt": "2027-01-27 17:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 1155196364.0,
-   "budget": 1270716000.0,
-   "bsis": 1270716000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "공동",
-    "fields": [
-     "소방"
-    ],
-    "note": "공고문에 소방 분야 공동수급 조건"
-   },
-   "compe": {
-    "area": 8908.0,
-    "reg": [],
-    "judge": null,
-    "result": null,
-    "verified": false,
-    "sub": [
-     "2027-01-27"
-    ],
-    "reg_how": "웹사이트",
-    "sub_how": "",
-    "judges": 7,
-    "jlist": {
-     "main": [
-      [
-       "박성신",
-       "국립군산대학교"
-      ],
-      [
-       "손찬욱",
-       "제주대학교"
-      ],
-      [
-       "송재철",
-       "전북개발공사"
-      ],
-      [
-       "안홍준",
-       "(유)샘건축사사무소"
-      ],
-      [
-       "이상훈",
-       "국립한국교통대학교"
-      ],
-      [
-       "이주성",
-       "강원대학교"
-      ],
-      [
-       "정금희",
-       "전북특별자치도청"
-      ]
-     ],
-     "rsv": []
-    },
-    "form": "제안서·PPT",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-23",
-    "v": 6,
-    "type": "제안",
-    "scope": "신축",
-    "cats": [
-     "교육/연구"
-    ],
-    "area_code": "전북"
-   },
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 81.995,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "건축사사무소/4817 / 외국건축사/4824",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919896&bidPbancOrd=000",
-   "first_seen": "2026-12-23",
-   "new": false
-  },
-  {
-   "no": "R26BK01921775",
-   "ord": "000",
-   "name": "우암키움센터 조성사업 건축설계공모",
-   "cat": "설계",
-   "group": "국가기관",
-   "source": "나라장터",
-   "org": "충청북도 청주시",
-   "demand": "충청북도 청주시",
-   "posted": "2026-12-23 13:38:40",
-   "close": "",
-   "open": "2027-01-29 15:00:00",
-   "dates": {
-    "opengDt": "2027-01-29 15:00:00"
-   },
-   "reg_close": "",
-   "presmpt": 175081818.0,
-   "budget": 192590000.0,
-   "bsis": 192590000.0,
-   "bsis_est": true,
-   "team": {
-    "type": "단독",
-    "fields": [],
-    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
-   },
-   "compe": {
-    "area": 748.98,
-    "reg": [
-     "2026-12-31"
-    ],
-    "judge": "2027-02-18",
-    "result": null,
-    "verified": true,
-    "sub": [
-     "2027-01-29"
-    ],
-    "reg_how": "이메일",
-    "sub_how": "",
-    "judges": 5,
-    "jlist": {
-     "main": [
-      [
-       "고영목",
-       "㈜라온건축사사무소"
-      ],
-      [
-       "김태선",
-       "㈜팀텐 건축사사무소"
-      ],
-      [
-       "박기우",
-       "원광대학교"
-      ],
-      [
-       "김철환",
-       "대림대학교"
-      ],
-      [
-       "강미란",
-       "㈜건축사사무소 무드에이"
-      ]
-     ],
-     "rsv": [
-      [
-       "추후",
-       "공지 예비심사위원"
-      ]
-     ]
-    },
-    "form": "설계설명서",
-    "files": 3,
-    "read": true,
-    "at": "2026-12-23",
-    "v": 6,
-    "type": "일반",
-    "scope": "",
-    "cats": [],
-    "area_code": "충북"
-   },
-   "cond": null,
-   "range": [
-    -2.0,
-    2.0
-   ],
-   "lower": 89.745,
-   "lower_src": "기준표",
-   "method": "설계공모",
-   "price_based": false,
-   "prices": null,
-   "region": "전국",
-   "local": false,
-   "license": "제한없음(공고문 확인)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
    "first_seen": "2026-12-23",
    "new": false
   },
@@ -919,6 +457,102 @@
    "local": false,
    "license": "제한없음(공고문 확인)",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921721&bidPbancOrd=000",
+   "first_seen": "2026-12-23",
+   "new": false
+  },
+  {
+   "no": "R26BK01921775",
+   "ord": "000",
+   "name": "우암키움센터 조성사업 건축설계공모",
+   "cat": "설계",
+   "group": "국가기관",
+   "source": "나라장터",
+   "org": "충청북도 청주시",
+   "demand": "충청북도 청주시",
+   "posted": "2026-12-23 13:38:40",
+   "close": "",
+   "open": "2027-01-29 15:00:00",
+   "dates": {
+    "opengDt": "2027-01-29 15:00:00"
+   },
+   "reg_close": "",
+   "presmpt": 175081818.0,
+   "budget": 192590000.0,
+   "bsis": 192590000.0,
+   "bsis_est": true,
+   "team": {
+    "type": "단독",
+    "fields": [],
+    "note": "공고문 기준 건축사 단독 (다른 분야 공동수급 조건 없음)"
+   },
+   "compe": {
+    "area": 748.98,
+    "reg": [
+     "2026-12-31"
+    ],
+    "judge": "2027-02-18",
+    "result": null,
+    "verified": true,
+    "sub": [
+     "2027-01-29"
+    ],
+    "reg_how": "이메일",
+    "sub_how": "",
+    "judges": 5,
+    "jlist": {
+     "main": [
+      [
+       "고영목",
+       "㈜라온건축사사무소"
+      ],
+      [
+       "김태선",
+       "㈜팀텐 건축사사무소"
+      ],
+      [
+       "박기우",
+       "원광대학교"
+      ],
+      [
+       "김철환",
+       "대림대학교"
+      ],
+      [
+       "강미란",
+       "㈜건축사사무소 무드에이"
+      ]
+     ],
+     "rsv": [
+      [
+       "추후",
+       "공지 예비심사위원"
+      ]
+     ]
+    },
+    "form": "설계설명서",
+    "files": 3,
+    "read": true,
+    "at": "2026-12-23",
+    "v": 6,
+    "type": "일반",
+    "scope": "",
+    "cats": [],
+    "area_code": "충북"
+   },
+   "cond": null,
+   "range": [
+    -2.0,
+    2.0
+   ],
+   "lower": 89.745,
+   "lower_src": "기준표",
+   "method": "설계공모",
+   "price_based": false,
+   "prices": null,
+   "region": "전국",
+   "local": false,
+   "license": "제한없음(공고문 확인)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01921775&bidPbancOrd=000",
    "first_seen": "2026-12-23",
    "new": false
   }
@@ -1188,50 +822,5 @@
   "R26BK01923227": "2026-12-24",
   "R26BK01903293": "2026-12-25"
  },
- "outcomes": [
-  {
-   "name": "본관동 8층 사무공간 리모델링 설계용역",
-   "org": "한국가스공사",
-   "open": "2026-12-22 12:00:00",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909955&bidPbancOrd=000",
-   "ord": "000",
-   "source": "나라장터",
-   "presmpt": 13400000.0,
-   "rec_price": 13011411,
-   "rec_rate": 100.31,
-   "bsis": 14740000.0,
-   "lower": 88.0,
-   "no": "R26BK01909955",
-   "rate": 100.629,
-   "win_rate": 88.002,
-   "winner": "이진건축사사무소",
-   "cnt": 512,
-   "date": "2026-12-22",
-   "amt": 13053200,
-   "verdict": "하한 미달",
-   "plan": 14832729
-  },
-  {
-   "name": "전기자동차 충전 기반조성 및 부대공사 실시설계 용역",
-   "org": "전북대학교",
-   "open": "2026-12-22 11:00:00",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01906270&bidPbancOrd=000",
-   "ord": "000",
-   "source": "나라장터",
-   "presmpt": 46702727.0,
-   "rec_price": 45637719,
-   "rec_rate": 100.95,
-   "bsis": 51373000.0,
-   "lower": 88.0,
-   "no": "R26BK01906270",
-   "rate": 99.65,
-   "win_rate": 88.108,
-   "winner": "(주)한국전력전문기술",
-   "cnt": 27,
-   "date": "2026-12-22",
-   "amt": 45105400,
-   "verdict": "낙찰가보다 높음",
-   "plan": 51192989
-  }
- ]
+ "outcomes": []
 }
