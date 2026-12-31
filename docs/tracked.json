@@ -25,39 +25,6 @@
   "source": "나라장터",
   "presmpt": 10000000.0
  },
- "R26BK01859395": {
-  "name": "도련일동 마을만들기(종합개발)사업『다목적 커뮤니티센터』 건축감리용역",
-  "org": "한국농어촌공사 제주지역본부",
-  "open": "2026-11-30 13:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01859395&bidPbancOrd=000",
-  "ord": "000",
-  "source": "나라장터",
-  "presmpt": 7044545.0,
-  "rec_price": 6972422,
-  "rec_rate": 100.26
- },
- "R26BK01863603": {
-  "name": "어은돌권역 거점개발사업 건축공사 감리용역",
-  "org": "한국농어촌공사 충남지역본부 서산.태안지사",
-  "open": "2026-11-30 13:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863603&bidPbancOrd=000",
-  "ord": "000",
-  "source": "나라장터",
-  "presmpt": 19909091.0,
-  "rec_price": 19705256,
-  "rec_rate": 100.26
- },
- "R26BK01851087": {
-  "name": "상주여자고등학교 공간재구조화 사업 설계의도 구현 용역 ",
-  "org": "경상북도교육청 경상북도김천교육지원청",
-  "open": "2026-11-30 15:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01851087&bidPbancOrd=000",
-  "ord": "000",
-  "source": "나라장터",
-  "presmpt": 22906364.0,
-  "rec_price": 22640184,
-  "rec_rate": 100.12
- },
  "R26BK01848338": {
   "name": "「신청사 건립 타당성 조사 및 기본구상 용역」 중 건축 기본구상 및 총사업비 추정 부문 용역",
   "org": "재단법인 대구정책연구원",
@@ -184,15 +151,6 @@
   "source": "나라장터",
   "presmpt": 672623273.0
  },
- "R26BK01847451": {
-  "name": "횡성군 서원면 기초생활거점조성사업 서원문화복지센터 세부설계 용역",
-  "org": "한국농어촌공사 강원지역본부 홍천.춘천지사",
-  "open": "2026-11-30 14:00:00",
-  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01847451&bidPbancOrd=001",
-  "ord": "001",
-  "source": "나라장터",
-  "presmpt": 165863636.0
- },
  "R26BK01864440": {
   "name": "한국인공지능고 기숙사 증축공사 설계공모",
   "org": "강원특별자치도교육청 강원특별자치도화천교육지원청",
@@ -210,14 +168,6 @@
   "ord": "000",
   "source": "나라장터",
   "presmpt": 10020545.0
- },
- "9259760-00": {
-  "name": "[지역제한]부산신항 기관사 숙소동 신축 기타공사 실시설계용역",
-  "org": "한국철도공사",
-  "open": "2026-11-30 11:00",
-  "url": "https://ebid.korail.com",
-  "ord": "00",
-  "source": "코레일 전자조달"
  },
  "SCL0011": {
   "name": "00학교 실내전투체력단련시설 신축 설계VE용역",
@@ -1603,5 +1553,128 @@
   "rec_rate": 100.63,
   "bsis": 117906000.0,
   "lower": 89.745
+ },
+ "R26BK01926874": {
+  "name": "[수의시담] 포천고 공간재구조화 건축물(본관동) 해체공사 감리용역 ",
+  "org": "경기도교육청 경기도포천교육지원청",
+  "open": "2026-12-31 11:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926874&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 31902727.0,
+  "rec_price": 31664282,
+  "rec_rate": 100.54
+ },
+ "R26BK01928191": {
+  "name": "2027년 농경문화전시관 리모델링 공사 실시설계 용역(건축,설비)",
+  "org": "경기도 용인시 농업기술센터",
+  "open": "2027-01-04 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928191&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 44600000.0,
+  "rec_price": 44266654,
+  "rec_rate": 100.54
+ },
+ "R26BK01930387": {
+  "name": "주택건설공사 감리자(건축) 모집공고(진도 예다음 아파트 신축공사))",
+  "org": "전남광주통합특별시 진도군",
+  "open": "2027-01-11 15:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930387&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 186833864.0,
+  "rec_price": 175634426,
+  "rec_rate": 100.6
+ },
+ "R26BK01929762": {
+  "name": "건국대학교 2027학년도 진로설계와 직업탐색 교과목 운영업체 선정",
+  "org": "건국대학교",
+  "open": "2027-01-18 16:30:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01929762&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 34545455.0
+ },
+ "R26BK01926717": {
+  "name": "한국해양과학기술원 해양과학AI연구센터 구축 설계용역(제안공모)",
+  "org": "한국해양과학기술원",
+  "open": "2027-01-26 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926717&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 665454545.0
+ },
+ "R26BK01924972": {
+  "name": "루원중 학교복합시설 건립공사 설계용역(공모)",
+  "org": "인천광역시 서해구",
+  "open": "2027-02-12 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924972&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 913406364.0
+ },
+ "R26BK01927474": {
+  "name": "거제종합운동장 개보수 사업 설계공모",
+  "org": "경상남도 거제시",
+  "open": "2027-01-07 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927474&bidPbancOrd=001",
+  "ord": "001",
+  "source": "나라장터",
+  "presmpt": 970363636.0
+ },
+ "R26BK01924999": {
+  "name": "[설계공모]시장활성화구역 공영주차장 확충 사업",
+  "org": "강원특별자치도 원주시",
+  "open": "2027-01-18 18:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924999&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 329090909.0
+ },
+ "R26BK01928919": {
+  "name": "[설계공모] 서산초등학교 공간재구조화 교사 개축공사 설계용역",
+  "org": "충청남도교육청 충청남도서산교육지원청",
+  "open": "2027-03-15 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928919&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 470616364.0
+ },
+ "R26BK01925077": {
+  "name": "강릉의료원 본관 및 신관 리모델링사업 기본 및 실시설계용역(건축설계공모)",
+  "org": "강원개발공사",
+  "open": "2027-02-17 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01925077&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 499090909.0
+ },
+ "R26BK01927193": {
+  "name": "순천매산중학교 공간재구조화 설계용역 제안공모",
+  "org": "전라남도순천교육청 순천매산중학교",
+  "open": "2027-01-27 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927193&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 385036364.0
+ },
+ "R26BK01930015": {
+  "name": "상주공업고등학교 생활관 증축공사 건축설계 제안공모",
+  "org": "경상북도교육청 상주공업고등학교",
+  "open": "2027-01-20 16:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930015&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 137915455.0
+ },
+ "R26BK01927559": {
+  "name": "서령고등학교 공간재구조화사업 본관A동 개축공사 및 리모델링공사 설계 제안공모",
+  "org": "충청남도교육청 서령고등학교",
+  "open": "2027-02-26 17:00:00",
+  "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927559&bidPbancOrd=000",
+  "ord": "000",
+  "source": "나라장터",
+  "presmpt": 486064545.0
  }
 }
